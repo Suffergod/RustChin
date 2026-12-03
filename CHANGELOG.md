@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.4.0] - 2026-12-03
+
+### Added
+- **7 New Supported AI Platforms (15 Total)**: Added dedicated, live-tested configs and official brand SVG icons for **Qwen** (`chat.qwen.ai`), **Grok** (`grok.com`), **Google AI Studio** (`aistudio.google.com`), **Z.ai** (`chat.z.ai`), **Duck.ai** (`duck.ai`), **T3 Chat** (`t3.chat`), and **Kimi** (`kimi.com` / `kimi.ai`).
+- **Compact 3-Column Popup, Space Grotesk Typography & Soft Ivory + Indigo Palette**: Redesigned the popup into a compact `488px` `5x3` grid where clicking a chatbot name opens the site directly, paired with refined lighter weights, **Space Grotesk** Latin UI typography, distinct per-platform brand switch colors/gradients, and the Soft Ivory, Royal Indigo, and Steel Blue palette (`#f8f5f5`, `#314275`, `#4b79b2`).
+- **One-Click "Request Site" Button in Popup & Settings**: Added a subtle pill button in the Supported Sites header that opens `rust-chin.ir/feedback?category=platform` (and passes only the active tab's hostname via `activeTab` when on an unsupported site) so users can suggest new AI tools effortlessly without needing a GitHub account or risking layout breakage from blind auto-injection.
+- **Actionable Feedback & Uninstall Diagnostics Context**: Added version, active platform, direction mode, and active font query parameters (`v`, `site`, `mode`, `font`) to feedback and uninstall URLs so bug reports arrive with reproduction context instead of empty "did not work" notes.
+- **Developer Guides & Clean Packaging Script**: Added `docs/ARCHITECTURE.md`, `docs/ADDING-A-SITE.md`, `docs/CWS-LISTING.md`, and `scripts/package.ps1` to keep repository organization clear and prevent zipping dev/scratch files.
+- **Chrome Web Store SEO Optimization**: Updated `_locales/en/messages.json` and `_locales/fa/messages.json` to include Persian keywords (`راست چین` and `راست‌چین`) alongside top AI platform names within Chrome's 132-character limit.
+
+### Fixed
+- **Clean `stop()` / `applyState()` Container Cache Reset**: Fixed a bug in `core/engine.js` where `processedContainers` was not re-instantiated in `stop()` or `applyState()`, which could leave already-visited message wrappers skipped when toggling RustChin OFF and back ON in the same tab.
+- **`Alt+Shift+X` Persistence Across Continued Typing**: Added `dataset.rcManualDir`, modifier `keyup` skip, and 120ms debounce in `core/engine.js` so manually toggled input direction holds steady while continuing to type.
+- **Copilot Modern Domain (`copilot.com`) & Selector Tightening**: Added `https://copilot.com/*` and `https://*.copilot.com/*` to match Microsoft's redirect target and removed overly broad `main` / `[class*='content' i]` containers.
+- **NotebookLM Ordered List Counter Fix & Perplexity Scope Tightening**: Enforced Persian counter isolation on `ol.bidi-scope-list[dir="rtl"] li.ordered-list-item::before`, removed broad `main` container from Perplexity, and styled Perplexity session history titles.
+
 ## [1.3.3] - 2026-10-25
 
 ### Performance & Optimization

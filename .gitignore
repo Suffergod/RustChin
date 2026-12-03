@@ -2,9 +2,18 @@
 *.crx
 *.pem
 *.zip
+releases/
+
+# Local archive & agent/audit scratch
+.archive/
+.claude/
+.impeccable/
+.playwright-mcp/
 
 # Dependencies
 node_modules/
+__pycache__/
+*.pyc
 
 # OS metadata
 .DS_Store
