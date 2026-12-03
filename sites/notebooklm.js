@@ -177,12 +177,21 @@ RustChin.start({
       text-align: right !important;
     }
 
-    /* Persian numbering for RTL ordered lists. */
+    /* Persian numbering for RTL ordered lists.
+       NotebookLM hides ::marker and renders numbers via li.ordered-list-item::before
+       with counter(list-item) ".". Override the counter style to persian and keep
+       the numeral isolated RTL so it renders as "۱." instead of ".1". */
     ol.bidi-scope-list[dir="rtl"],
     ol.bidi-scope-list[dir="rtl"] li {
       direction: rtl !important;
       text-align: right !important;
       list-style-type: persian !important;
+    }
+    ol.bidi-scope-list[dir="rtl"] li.ordered-list-item::before,
+    ol[dir="rtl"] li.ordered-list-item::before {
+      content: counter(list-item, persian) "." !important;
+      direction: rtl !important;
+      unicode-bidi: isolate !important;
     }
     ul.bidi-scope-list[dir="rtl"],
     ul.bidi-scope-list[dir="rtl"] li,

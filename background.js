@@ -15,8 +15,17 @@ const SUPPORTED_SITES = [
   "notebooklm.google.com",
   "chat.deepseek.com",
   "copilot.microsoft.com",
+  "copilot.com",
   "perplexity.ai",
-  "poe.com"
+  "poe.com",
+  "chat.qwen.ai",
+  "grok.com",
+  "aistudio.google.com",
+  "chat.z.ai",
+  "duck.ai",
+  "t3.chat",
+  "kimi.com",
+  "kimi.ai"
 ];
 
 const ICONS = {
@@ -85,7 +94,13 @@ chrome.runtime.onInstalled.addListener((details) => {
 // updates; the call is cheap and idempotent. Chrome opens this on its own
 // "RustChin has been removed" page, which is the only moment an ex-user will
 // ever answer a question about why they left.
-chrome.runtime.setUninstallURL("https://rust-chin.ir/goodbye");
+const EXT_VERSION =
+  chrome.runtime.getManifest ? chrome.runtime.getManifest().version : "";
+chrome.runtime.setUninstallURL(
+  EXT_VERSION
+    ? "https://rust-chin.ir/goodbye?v=" + encodeURIComponent(EXT_VERSION)
+    : "https://rust-chin.ir/goodbye"
+);
 
 // The action icon is session state, not stored state: Chrome discards what
 

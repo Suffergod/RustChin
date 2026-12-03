@@ -358,6 +358,10 @@
       if (config.extraSelector) {
         document.querySelectorAll(config.extraSelector).forEach(fixElement);
       }
+
+      // Keep active prompt boxes synchronized even if text was pasted before
+      // boot or the SPA swapped the input element after submitting a prompt.
+      scanEditables();
     }
 
     /**
@@ -369,6 +373,10 @@
       if (!active) return;
       nodes.forEach(function (node) {
         if (node.nodeType !== 1) return; // elements only
+        if (config.editableSelector && node.matches && node.matches(config.editableSelector)) {
+          syncEditable(node);
+          return;
+        }
         // Skip anything inside an editable surface (ProseMirror, textarea, input)
         if (node.isContentEditable || (node.matches && node.matches("input, textarea, select"))) return;
         if (node.closest && node.closest('[contenteditable="true"], textarea, input')) return;
@@ -424,9 +432,67 @@
       return null;
     }
 
+    function applyInputDirection(inputEl, dir) {
+      inputEl.setAttribute("dir", dir);
+      inputEl.style.setProperty("text-align", dir === "rtl" ? "right" : "left", "important");
+      inputEl.style.setProperty("direction", dir, "important");
+      if (dir === "rtl") {
+        inputEl.style.setProperty("font-family", "var(--rc-font)", "important");
+      } else {
+        inputEl.style.removeProperty("font-family");
+      }
+      if (!inputEl.classList.contains("rc-input")) {
+        inputEl.classList.add("rc-input");
+      }
+
+      // Gemini support: sync outer rich-textarea if present
+      var richParent = inputEl.closest ? inputEl.closest("rich-textarea") : null;
+      if (richParent && richParent !== inputEl) {
+        richParent.setAttribute("dir", dir);
+        richParent.style.setProperty("direction", dir, "important");
+        richParent.style.setProperty("text-align", dir === "rtl" ? "right" : "left", "important");
+        if (!richParent.classList.contains("rc-input")) {
+          richParent.classList.add("rc-input");
+        }
+      }
+    }
+
+    function syncEditable(inputEl) {
+      if (!inputEl || !active) return;
+      var text = (inputEl.value !== undefined && inputEl.value !== null && inputEl.tagName !== "DIV" && inputEl.tagName !== "P")
+        ? inputEl.value
+        : (inputEl.textContent || "");
+
+      if (!text.trim()) {
+        delete inputEl.dataset.rcManualDir;
+      }
+      var manualDir = inputEl.dataset.rcManualDir;
+      var dir = (manualDir === "rtl" || manualDir === "ltr")
+        ? manualDir
+        : getDirection(text, currentDirMode);
+
+      applyInputDirection(inputEl, dir);
+    }
+
+    function scanEditables() {
+      if (!active || !config.editableSelector) return;
+      document.querySelectorAll(config.editableSelector).forEach(function (el) {
+        if (config.exclude && el.matches && el.matches(config.exclude)) return;
+        if (config.exclude && el.closest && el.closest(config.exclude)) return;
+        if (el.getAttribute("aria-hidden") === "true" && el.getAttribute("tabindex") === "-1") return;
+        syncEditable(el);
+      });
+    }
+
+    var lastToggleAt = 0;
+
     // [PERF] Throttle to one check per animation frame while typing.
     function handleDynamicInput(e) {
       if (bailIfExtensionGone()) return;
+      // Do not overwrite manual direction right after Alt+Shift+X keyup
+      if (e && e.type === "keyup" && (e.altKey || e.shiftKey || e.ctrlKey || e.metaKey || e.key === "Alt" || e.key === "Shift" || e.key === "Control" || e.key === "Meta")) {
+        return;
+      }
       var target = e.target;
       var inputEl = resolveEditable(target);
       if (!inputEl) return;
@@ -435,31 +501,7 @@
       rafQueued = true;
       var update = function () {
         rafQueued = false;
-        // Avoid innerText forced reflows: textContent is ~90x faster and never triggers layout thrashing.
-        var text = (inputEl.value !== undefined && inputEl.value !== null && inputEl.tagName !== "DIV" && inputEl.tagName !== "P")
-          ? inputEl.value
-          : (inputEl.textContent || "");
-        var dir = getDirection(text, currentDirMode);
-
-        // Always set dir, text-align, and direction to guarantee right alignment
-        // even if host site or Quill already set dir="rtl" without text-align.
-        inputEl.setAttribute("dir", dir);
-        inputEl.style.setProperty("text-align", dir === "rtl" ? "right" : "left", "important");
-        inputEl.style.setProperty("direction", dir, "important");
-        if (!inputEl.classList.contains("rc-input")) {
-          inputEl.classList.add("rc-input");
-        }
-
-        // Gemini support: sync outer rich-textarea if present
-        var richParent = inputEl.closest ? inputEl.closest("rich-textarea") : null;
-        if (richParent && richParent !== inputEl) {
-          richParent.setAttribute("dir", dir);
-          richParent.style.setProperty("direction", dir, "important");
-          richParent.style.setProperty("text-align", dir === "rtl" ? "right" : "left", "important");
-          if (!richParent.classList.contains("rc-input")) {
-            richParent.classList.add("rc-input");
-          }
-        }
+        syncEditable(inputEl);
       };
       if (global.requestAnimationFrame) {
         requestAnimationFrame(update);
@@ -473,6 +515,10 @@
      */
     function toggleActiveInputDirection() {
       if (!active) return;
+      var now = Date.now();
+      if (now - lastToggleAt < 120) return;
+      lastToggleAt = now;
+
       var activeEl = document.activeElement;
       var inputEl = resolveEditable(activeEl);
       if (!inputEl) {
@@ -480,24 +526,10 @@
       }
       if (!inputEl) return;
 
-      var currentDir = inputEl.getAttribute("dir") || "ltr";
+      var currentDir = inputEl.getAttribute("dir") || getComputedStyle(inputEl).direction || "ltr";
       var nextDir = currentDir === "rtl" ? "ltr" : "rtl";
-      inputEl.setAttribute("dir", nextDir);
-      inputEl.style.setProperty("text-align", nextDir === "rtl" ? "right" : "left", "important");
-      inputEl.style.setProperty("direction", nextDir, "important");
-      if (!inputEl.classList.contains("rc-input")) {
-        inputEl.classList.add("rc-input");
-      }
-
-      var richParent = inputEl.closest ? inputEl.closest("rich-textarea") : null;
-      if (richParent && richParent !== inputEl) {
-        richParent.setAttribute("dir", nextDir);
-        richParent.style.setProperty("direction", nextDir, "important");
-        richParent.style.setProperty("text-align", nextDir === "rtl" ? "right" : "left", "important");
-        if (!richParent.classList.contains("rc-input")) {
-          richParent.classList.add("rc-input");
-        }
-      }
+      inputEl.dataset.rcManualDir = nextDir;
+      applyInputDirection(inputEl, nextDir);
     }
 
     function handleKeydown(e) {
@@ -571,8 +603,11 @@
 
       document.addEventListener("input", handleDynamicInput, true);
       document.addEventListener("keyup", handleDynamicInput, true);
+      document.addEventListener("paste", handleDynamicInput, true);
+      document.addEventListener("focusin", handleDynamicInput, true);
       document.addEventListener("compositionend", handleDynamicInput, true);
       document.addEventListener("keydown", handleKeydown, true);
+      scanEditables();
 
       // [PERF] Safety net: re-scan every 2s unconditionally. fixElement()
       // already memoizes per element (skips anything unchanged), so this is
@@ -609,6 +644,8 @@
       }
       document.removeEventListener("input", handleDynamicInput, true);
       document.removeEventListener("keyup", handleDynamicInput, true);
+      document.removeEventListener("paste", handleDynamicInput, true);
+      document.removeEventListener("focusin", handleDynamicInput, true);
       document.removeEventListener("compositionend", handleDynamicInput, true);
       document.removeEventListener("keydown", handleKeydown, true);
 
@@ -616,6 +653,7 @@
       // fresh. Old WeakSet/WeakMap are GC'd; can't iterate them to clear.
       processed = new WeakSet();
       processedLen = new WeakMap();
+      processedContainers = new WeakMap();
       rafQueued = false;
 
       // 1. Remove marker classes from containers and ancestors (no inline styles).
@@ -648,6 +686,8 @@
         el.removeAttribute("dir");
         el.style.removeProperty("text-align");
         el.style.removeProperty("direction");
+        el.style.removeProperty("font-family");
+        delete el.dataset.rcManualDir;
       });
 
       // 4. Revert tables and lists where dir was set.
@@ -705,6 +745,7 @@
           // Re-evaluate direction across the entire page when direction mode changes
           processed = new WeakSet();
           processedLen = new WeakMap();
+          processedContainers = new WeakMap();
           scanAll();
         } else {
           start();
@@ -765,77 +806,55 @@
     },
   };
 
-  function readBlobAsDataURL(blob) {
-    return new Promise(function (resolve, reject) {
-      var reader = new FileReader();
-      reader.onloadend = function () {
-        resolve(reader.result);
-      };
-      reader.onerror = reject;
-      reader.readAsDataURL(blob);
-    });
-  }
+  var FONT_SPECS = [
+    ["Vazirmatn", "fonts/Vazirmatn-Variable.woff2"],
+    ["Estedad", "fonts/Estedad-Variable.woff2"],
+    ["Sahel", "fonts/Sahel-Variable.woff2"],
+    ["Arad", "fonts/Arad-Variable.woff2"],
+    ["Mikhak", "fonts/Mikhak-Variable.woff2"],
+  ];
+  var FONT_UNICODE_RANGE =
+    "U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F";
 
-  function fetchFontAsDataURL(relativePath) {
+  function registerFontFace(family, relativePath) {
     var url = chrome.runtime.getURL(relativePath);
     return fetch(url)
       .then(function (r) {
         if (!r.ok) throw new Error("HTTP " + r.status + " for " + relativePath);
-        return r.blob();
+        return r.arrayBuffer();
       })
-      .then(readBlobAsDataURL);
+      .then(function (buf) {
+        var ff = new FontFace(family, buf, {
+          weight: "100 900",
+          style: "normal",
+          display: "swap",
+          unicodeRange: FONT_UNICODE_RANGE,
+        });
+        document.fonts.add(ff);
+        return ff.load();
+      });
   }
 
   function loadFontAndStart(engine, config) {
-    Promise.all([
-      fetchFontAsDataURL("fonts/Vazirmatn-Variable.woff2"),
-      fetchFontAsDataURL("fonts/Estedad-Variable.woff2"),
-      fetchFontAsDataURL("fonts/Sahel-Variable.woff2"),
-      fetchFontAsDataURL("fonts/Arad-Variable.woff2"),
-      fetchFontAsDataURL("fonts/Mikhak-Variable.woff2"),
-    ])
-      .then(function (results) {
-        var vazirBase64 = results[0];
-        var estedadBase64 = results[1];
-        var sahelBase64 = results[2];
-        var aradBase64 = results[3];
-        var mikhakBase64 = results[4];
-        var css = config.css
-          .split("{{VAZIR_FONT}}").join(vazirBase64)
-          .split("{{ESTEDAD_FONT}}").join(estedadBase64)
-          .split("{{SAHEL_FONT}}").join(sahelBase64)
-          .split("{{ARAD_FONT}}").join(aradBase64)
-          .split("{{MIKHAK_FONT}}").join(mikhakBase64)
-          .split("{{FONT}}").join(vazirBase64);
-        engine.setCSS(css);
-        engine.boot();
-      })
-      .catch(function (e) {
-        console.error("[RustChin] multi-font load failed, attempting fallback:", e);
-        fetchFontAsDataURL("fonts/Vazirmatn-Variable.woff2")
-          .then(function (vazirBase64) {
-            var css = config.css
-              .split("{{VAZIR_FONT}}").join(vazirBase64)
-              .split("{{ESTEDAD_FONT}}").join(vazirBase64)
-              .split("{{SAHEL_FONT}}").join(vazirBase64)
-              .split("{{ARAD_FONT}}").join(vazirBase64)
-              .split("{{MIKHAK_FONT}}").join(vazirBase64)
-              .split("{{FONT}}").join(vazirBase64);
-            engine.setCSS(css);
-            engine.boot();
-          })
-          .catch(function () {
-            engine.setCSS(
-              config.css
-                .split("{{VAZIR_FONT}}").join("")
-                .split("{{ESTEDAD_FONT}}").join("")
-                .split("{{SAHEL_FONT}}").join("")
-                .split("{{ARAD_FONT}}").join("")
-                .split("{{MIKHAK_FONT}}").join("")
-                .split("{{FONT}}").join("")
-            );
-            engine.boot();
-          });
-      });
+    // Boot immediately with direct extension font URLs so initial prompt inputs
+    // are styled before the user types or pastes, while binary FontFace
+    // registration loads in parallel (and bypasses strict font-src CSPs).
+    var css = config.css
+      .split("{{VAZIR_FONT}}").join(chrome.runtime.getURL("fonts/Vazirmatn-Variable.woff2"))
+      .split("{{ESTEDAD_FONT}}").join(chrome.runtime.getURL("fonts/Estedad-Variable.woff2"))
+      .split("{{SAHEL_FONT}}").join(chrome.runtime.getURL("fonts/Sahel-Variable.woff2"))
+      .split("{{ARAD_FONT}}").join(chrome.runtime.getURL("fonts/Arad-Variable.woff2"))
+      .split("{{MIKHAK_FONT}}").join(chrome.runtime.getURL("fonts/Mikhak-Variable.woff2"))
+      .split("{{FONT}}").join(chrome.runtime.getURL("fonts/Vazirmatn-Variable.woff2"));
+    engine.setCSS(css);
+    engine.boot();
+
+    if (typeof FontFace !== "undefined" && document.fonts && document.fonts.add) {
+      Promise.allSettled(
+        FONT_SPECS.map(function (spec) {
+          return registerFontFace(spec[0], spec[1]);
+        })
+      );
+    }
   }
 })(window);

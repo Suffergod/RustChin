@@ -457,4 +457,55 @@ document.querySelectorAll("table[dir], ol[dir]").forEach(function (el) {
 | `options/options.js` | Expanded SITES to 8 platforms, synchronized custom font name with live sandbox canvas | ✅ Applied |
 | `background.js` | Added new platforms to `SUPPORTED_SITES`, registered command listener and message relay | ✅ Applied |
 
+---
+
+## 2026-10-09 to 2026-10-25 - Sessions 4-6: v1.3.1 - v1.3.3 Polish & Performance
+
+### Issue 23: Smart vs Always RTL Toggle & Gemini Blockquote/List Anchoring (v1.3.1 - v1.3.2)
+
+- **v1.3.1:** Added `dirMode` (`smart` | `always`) segmented toggle to popup, restored Gemini blockquote dotted indicator (`inset-inline-start`), excluded `user-query-file-preview` and `user-query-file-carousel`, and removed `[dir="rtl"]` gating on `font-family` so Persian words inside English sentences render in the active variable font via `unicode-range`.
+- **v1.3.2:** Fixed Gemini `ol[dir="rtl"] li::before` marker anchoring (`right: 0; left: auto;`), shielded Gemini Canvas cards (`.inline-preview-container`, `immersive-entry-chip`, `inline-preview`, `gem-processing-card`) from RTL flexbox inversion, added `unicode-bidi: plaintext` to `.immersive-editor .ProseMirror`, harmonized DeepSeek/Claude font rules, and stabilized NotebookLM list item direction and citation flow.
+
+### Issue 24: Gemini Container Query Overhead & Synchronous Reflow (v1.3.3)
+
+**Symptom:** Noticeable streaming lag on long Gemini conversations and ~18ms per-keystroke layout thrashing inside Quill rich-text editors.
+
+**Root cause:**
+1. `sites/gemini.js` used broad wildcard selectors (`[class*='response']`, `[class*='query']`) matching 1,005+ elements.
+2. `handleDynamicInput` read `inputEl.innerText` on `contenteditable` fields, forcing synchronous style recalculation on every keystroke.
+3. `processContainer` re-queried unchanged finished messages on every 2-second scan.
+
+**Fix:**
+1. Narrowed Gemini `containers` to `message-content, user-query, .model-response-text, side-panel .markdown` (15 elements instead of 1,005+).
+2. Added `processedContainers` memoization in `core/engine.js` and leaf-node bypass in `scanNodes`.
+3. Switched `handleDynamicInput` from `innerText` to `textContent`.
+
+**Status:** ✅ Shipped in v1.3.3.
+
+---
+
+## 2026-12-03 - Session 7: v1.4.0 Audit, Bug Fixes & 7 New Platforms (15 Total)
+
+### Issue 25: `stop()` / `applyState()` Missing Container Cache Reset & `Alt+Shift+X` Clobbering
+
+**Symptom:** Toggling the extension OFF and back ON in an active tab left previously scanned containers skipped in `processContainer`, and continuing to type after `Alt+Shift+X` triggered `keyup` which immediately snapped the input back to auto-detected direction.
+
+**Root cause:** `processedContainers = new WeakMap()` was missing from `stop()` and `applyState()` in `core/engine.js`, and `handleDynamicInput` had no manual override flag or modifier-key guard.
+
+**Fix:**
+1. Reset `processedContainers = new WeakMap()` inside both `stop()` and `applyState()`.
+2. Extracted `applyInputDirection(inputEl, dir)`, recorded `inputEl.dataset.rcManualDir = nextDir` in `toggleActiveInputDirection()`, cleared `rcManualDir` only when the input becomes empty, and skipped `keyup` events involving modifier keys (`Alt`, `Shift`, `Control`, `Meta`).
+3. Added `copilot.com`, tightened `copilot.js` and `perplexity.js` selectors, and fixed `ol.bidi-scope-list[dir="rtl"] li.ordered-list-item::before` Persian counter formatting in `notebooklm.js`.
+
+### Enhancement: 7 New AI Platforms Added & Verified (Qwen, Grok, AI Studio, Z.ai, Duck.ai, T3 Chat, Kimi)
+
+**Details:**
+- Built dedicated adapters for `chat.qwen.ai` (GitHub Issue #3, handling `.qwen-markdown-paragraph` divs and `p.user-message-content`), `duck.ai` (flipping Tailwind `border-l-4` blockquotes and `list-inside` ordered lists), `chat.z.ai`, `aistudio.google.com` (shielding `.material-symbols-outlined` and `mat-icon`), `grok.com` (binary `FontFace` registration for strict `font-src` CSP + `<section>` + TipTap ProseMirror + `<aside>` button sidebar rows), `t3.chat` (excluding captcha response textareas + `[data-sidebar="content"]` threads), and `kimi.com` / `kimi.ai` (Lexical `.chat-input-editor`, `.markdown-container`, and `.segment-code` isolation).
+- Replaced 6 initial SVG logos and sourced official brand SVG icons for all 7 new platforms (`qwen.svg`, `grok.svg`, `aistudio.svg`, `zai.svg`, `duckai.svg`, `t3.svg`, `kimi.svg`), plus added instant initial-box typing calibration via eager `boot()` + `scanEditables()` in `core/engine.js`.
+- Expanded the popup to a `596px` 3-column grid (`5x3 = 15` platforms, zero vertical scroll) and applied the Soft Ivory + Royal Indigo + Steel Blue (`#f8f5f5`, `#314275`, `#4b79b2`) Palette #4 across the extension and website.
+- Added a "Request Site / پیشنهاد سایت" button in the popup and options dashboard opening `rust-chin.ir/feedback?category=platform` with optional `suggestedHost` prefill via `activeTab`, plus `v`, `site`, `mode`, and `font` context in support links.
+
+**Status:** ✅ Verified live in Chromium via Playwright across DOM + input + OFF/ON cycles.
+
+
 

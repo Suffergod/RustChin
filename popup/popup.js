@@ -10,11 +10,18 @@ const SITES = [
   { host: "chatgpt.com",           name: "ChatGPT",    nameFa: "چت جی‌پی‌تی", color: "#10A37F", logo: "../icons/chatgpt.svg",    siteId: "chatgpt" },
   { host: "claude.ai",             name: "Claude",     nameFa: "کلاود",      color: "#D97757", logo: "../icons/claude.svg",     siteId: "claude" },
   { host: "gemini.google.com",     name: "Gemini",     nameFa: "جمنای",      color: "#8E75B2", logo: "../icons/gemini.svg",     siteId: "gemini" },
-  { host: "notebook.google.com",   name: "Gemini Notebook", nameFa: "جمنای نوت‌بوک", color: "#3186FF", logo: "../icons/notebooklm.svg", siteId: "notebooklm", altHost: "notebooklm.google.com" },
+  { host: "notebook.google.com",   name: "NotebookLM", nameFa: "نوت‌بوک‌ال‌ام", color: "#34A853", logo: "../icons/notebooklm.svg", siteId: "notebooklm", altHost: "notebooklm.google.com" },
   { host: "chat.deepseek.com",     name: "DeepSeek",   nameFa: "دیپ سیک",    color: "#4D6BFE", logo: "../icons/deepseek.svg",   siteId: "deepseek" },
-  { host: "copilot.microsoft.com", name: "Copilot",    nameFa: "کوپایلت",   color: "#0078D4", logo: "../icons/copilot.svg",    siteId: "copilot" },
+  { host: "copilot.microsoft.com", name: "Copilot",    nameFa: "کوپایلت",   color: "#0EA5E9", logo: "../icons/copilot.svg",    siteId: "copilot", altHost: "copilot.com" },
   { host: "perplexity.ai",         name: "Perplexity", nameFa: "پرپلکسیتی", color: "#1FB8CD", logo: "../icons/perplexity.svg", siteId: "perplexity" },
-  { host: "poe.com",               name: "Poe",        nameFa: "پو",        color: "#5D5CDE", logo: "../icons/poe.svg",        siteId: "poe" },
+  { host: "poe.com",               name: "Poe",        nameFa: "پو",        color: "#A855F7", logo: "../icons/poe.svg",        siteId: "poe" },
+  { host: "chat.qwen.ai",          name: "Qwen",       nameFa: "کوئن",         color: "#082DFF", logo: "../icons/qwen.svg",       siteId: "qwen" },
+  { host: "grok.com",              name: "Grok",       nameFa: "گراک",         color: "#27272A", logo: "../icons/grok.svg",       siteId: "grok" },
+  { host: "aistudio.google.com",   name: "AI Studio",  nameFa: "ای‌آی استودیو", color: "#1A73E8", logo: "../icons/aistudio.svg",   siteId: "aistudio" },
+  { host: "chat.z.ai",             name: "Z.ai",       nameFa: "زد‌ای‌آی",      color: "#64748B", logo: "../icons/zai.svg",        siteId: "zai" },
+  { host: "duck.ai",               name: "Duck.ai",    nameFa: "داک‌ای‌آی",     color: "#DE5833", logo: "../icons/duckai.svg",     siteId: "duckai" },
+  { host: "t3.chat",               name: "T3 Chat",    nameFa: "تی‌۳ چت",      color: "#C0326E", logo: "../icons/t3.svg",         siteId: "t3" },
+  { host: "kimi.com",              name: "Kimi",       nameFa: "کیمی",         color: "#0891B2", logo: "../icons/kimi.svg",       siteId: "kimi", altHost: "kimi.ai" },
 ];
 
 const FONTS = {
@@ -28,8 +35,8 @@ const FONTS = {
 
 const VERSION =
   typeof chrome !== "undefined" && chrome.runtime && chrome.runtime.getManifest
-    ? chrome.runtime.getManifest()?.version || "1.3.3"
-    : "1.3.3";
+    ? chrome.runtime.getManifest()?.version || "1.4.0"
+    : "1.4.0";
 
 const I18N = {
   en: {
@@ -53,6 +60,9 @@ const I18N = {
     activeN: (n, t) => `${n}/${t} sites enabled`,
     disabled: "Paused",
     supported: "Supported sites",
+    requestSite: "Request site",
+    requestSiteTitle: "Suggest a new AI site to add to RustChin",
+    requestSiteFor: (host) => `Suggest adding ${host} to RustChin`,
     enableMasterFirst: "Enable RustChin to manage individual sites",
     zeroData: "Zero data collected",
     rate: "Rate", report: "Feedback",
@@ -83,6 +93,9 @@ const I18N = {
     activeN: (n, t) => `${n}/${t} سایت فعال`,
     disabled: "متوقف",
     supported: "سایت‌های پشتیبانی‌شده",
+    requestSite: "پیشنهاد سایت",
+    requestSiteTitle: "پیشنهاد افزودن وب‌سایت هوش مصنوعی جدید",
+    requestSiteFor: (host) => `پیشنهاد افزودن ${host} به راست‌چین`,
     enableMasterFirst: "برای مدیریت سایت‌ها، راست‌چین را فعال کنید",
     zeroData: "هیچ داده‌ای جمع‌آوری نمی‌شود",
     rate: "امتیاز", report: "بازخورد",
@@ -182,6 +195,7 @@ const themeSeg = document.getElementById("themeSeg");
 const dirModeSeg = document.getElementById("dirModeSeg");
 const langSeg = document.getElementById("langSeg");
 const dashboardLink = document.getElementById("dashboardLink");
+const requestSiteLink = document.getElementById("requestSiteLink");
 const rateLink = document.getElementById("rateLink");
 const reportLink = document.getElementById("reportLink");
 const versionBadge = document.getElementById("versionBadge");
@@ -220,19 +234,15 @@ function buildSites(state) {
     const text = document.createElement("div");
     text.className = "site-text";
 
-    const name = document.createElement("div");
+    const name = document.createElement("a");
     name.className = "site-name";
+    name.href = "https://" + site.host + "/";
+    name.target = "_blank";
+    name.rel = "noopener noreferrer";
+    name.title = site.host;
     name.textContent = lang === "fa" && site.nameFa ? site.nameFa : site.name;
 
-    const domain = document.createElement("a");
-    domain.className = "site-domain";
-    domain.href = "https://" + site.host + "/";
-    domain.target = "_blank";
-    domain.rel = "noopener noreferrer";
-    domain.textContent = site.host;
-
     text.appendChild(name);
-    text.appendChild(domain);
     info.appendChild(img);
     info.appendChild(text);
 
@@ -283,6 +293,10 @@ function buildSites(state) {
 }
 
 function updateStatus(state) {
+  if (!masterStatus) {
+    if (masterLabel) masterLabel.textContent = state.masterEnabled ? t.labelOn : t.labelOff;
+    return;
+  }
   if (!state.masterEnabled) {
     masterStatus.textContent = t.disabled;
     masterStatus.className = "master-status off";
@@ -320,6 +334,10 @@ function applyI18n() {
   if (reportLink) {
     reportLink.setAttribute("title", t.reportTitle || t.report);
     reportLink.setAttribute("aria-label", t.reportTitle || t.report);
+  }
+  if (requestSiteLink) {
+    requestSiteLink.setAttribute("title", t.requestSiteTitle || t.requestSite);
+    requestSiteLink.setAttribute("aria-label", t.requestSiteTitle || t.requestSite);
   }
   const smartBtn = dirModeSeg ? dirModeSeg.querySelector('[data-value="smart"]') : null;
   const alwaysBtn = dirModeSeg ? dirModeSeg.querySelector('[data-value="always"]') : null;
@@ -431,16 +449,63 @@ function render(state) {
   detectActiveTab();
 }
 
+function buildFeedbackParams(extra = {}) {
+  const params = new URLSearchParams();
+  Object.entries(extra).forEach(([k, v]) => {
+    if (v) params.set(k, v);
+  });
+  if (VERSION) params.set("v", VERSION);
+  if (currentState && currentState.dirMode) params.set("mode", currentState.dirMode);
+  if (currentState && currentState.font) params.set("font", currentState.font);
+  return params.toString();
+}
+
+function updateReportUrl(activeSiteId) {
+  if (!reportLink) return;
+  const qs = buildFeedbackParams({ site: activeSiteId });
+  reportLink.href = qs ? `${REPORT_URL}?${qs}` : REPORT_URL;
+}
+
+function updateRequestSiteUrl(suggestedHost) {
+  if (!requestSiteLink) return;
+  const qs = buildFeedbackParams({ category: "platform", suggestedHost });
+  requestSiteLink.href = qs ? `${REPORT_URL}?${qs}` : `${REPORT_URL}?category=platform`;
+  const title = suggestedHost && t.requestSiteFor ? t.requestSiteFor(suggestedHost) : (t.requestSiteTitle || t.requestSite);
+  requestSiteLink.setAttribute("title", title);
+  requestSiteLink.setAttribute("aria-label", title);
+}
+
+function getUnsupportedHostFromTab(tab) {
+  if (!tab || !tab.url) return "";
+  try {
+    const u = new URL(tab.url);
+    if (u.protocol !== "http:" && u.protocol !== "https:") return "";
+    const host = u.hostname.replace(/^www\./, "").toLowerCase();
+    if (!host || host === "rust-chin.ir" || host === "chromewebstore.google.com") return "";
+    const isSupported = SITES.some((s) =>
+      host === s.host || host.endsWith("." + s.host) ||
+      (s.altHost && (host === s.altHost || host.endsWith("." + s.altHost)))
+    );
+    return isSupported ? "" : host;
+  } catch {
+    return "";
+  }
+}
+
 /* ---------- Active Tab Detection & Glow ---------- */
 function detectActiveTab() {
+  updateReportUrl(null);
+  updateRequestSiteUrl("");
   chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
     const tab = tabs && tabs[0];
     if (!tab) return;
     chrome.tabs.sendMessage(tab.id, { type: "RC_PING" }, (resp) => {
       if (chrome.runtime.lastError || !resp) {
         clearActive();
+        updateRequestSiteUrl(getUnsupportedHostFromTab(tab));
         return;
       }
+      updateReportUrl(resp.siteId || null);
       highlightRow(resp.siteId, resp.active);
     });
   });
@@ -565,7 +630,7 @@ function makeToggleDraggable(toggleEl) {
   if (!input) return;
 
   const isMaster = !!toggleEl.closest(".master");
-  const TRAVEL = isMaster ? 18 : 16;
+  const TRAVEL = isMaster ? 18 : 13;
   let isDown = false;
   let isDragging = false;
   let hasMoved = false;

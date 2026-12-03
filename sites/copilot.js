@@ -6,8 +6,9 @@
 RustChin.start({
   siteId: "copilot",
   host: "copilot.microsoft.com",
+  altHost: "copilot.com",
   containers:
-    "main, [data-content='user-message'], [data-content='ai-message'], .prose, [class*='prose']:not([class*='not-prose']):not(pre):not(code), .markdown, [class*='message' i], [class*='content' i], [data-testid*='message']",
+    "[data-content='user-message'], [data-content='ai-message'], .prose, [class*='prose']:not([class*='not-prose']):not(pre):not(code), .markdown, [class*='message' i], [data-testid*='message']",
   extraSelector:
     "[class*='title' i], [class*='history' i] span, [class*='thread' i] span, nav a span",
   exclude:

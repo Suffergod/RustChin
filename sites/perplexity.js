@@ -7,9 +7,9 @@ RustChin.start({
   siteId: "perplexity",
   host: "perplexity.ai",
   containers:
-    "main, .prose, [class*='prose']:not([class*='not-prose']):not(pre):not(code), [class*='text-content'], [class*='query'], [class*='answer'], [data-testid*='thread']",
+    ".prose, [class*='prose']:not([class*='not-prose']):not(pre):not(code), [class*='text-content'], [class*='query'], [class*='answer'], [data-testid*='thread']",
   extraSelector:
-    "#ask-input, [id='ask-input'], [class*='title' i], [class*='history' i] span, nav a span",
+    "#ask-input, [id='ask-input'], a[href*='/session/'] span, [class*='title' i], [class*='history' i] span, nav a span",
   exclude:
     "pre, code, .katex, .math, [class*='math' i], [class*='not-prose']",
   editableSelector:
@@ -146,6 +146,13 @@ RustChin.start({
     .rc-done[dir="rtl"] {
       direction: rtl !important;
       text-align: right !important;
+    }
+
+    /* Sidebar session titles: keep RTL truncation clean without clipping letters */
+    a[href*="/session/"] span.rc-done[dir="rtl"] {
+      direction: rtl !important;
+      text-align: right !important;
+      unicode-bidi: isolate !important;
     }
 
     .bidi-scope ol[dir="rtl"],

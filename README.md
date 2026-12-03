@@ -9,7 +9,7 @@
 <h1 align="center">راست‌چین | RustChin</h1>
 
 <p align="center">
-  <b>راست‌چین‌سازی هوشمند، ۸ سرویس هوش مصنوعی، ۵ فونت متغیر فارسی و شماره‌گذاری خودکار</b><br>
+  <b>راست‌چین‌سازی هوشمند، ۱۵ سرویس هوش مصنوعی، ۵ فونت متغیر فارسی و شماره‌گذاری خودکار</b><br>
   سبک، پرسرعت، کاملاً متن‌باز و با امنیت ۱۰۰٪ بدون ارسال حتی یک بایت داده.
 </p>
 
@@ -21,7 +21,7 @@
 
 <p align="center">
   <a href="https://rust-chin.ir/"><img src="https://img.shields.io/badge/website-rust--chin.ir-blueviolet?style=flat-square" alt="Official Website"></a>
-  <img src="https://img.shields.io/badge/version-1.3.3-blue?style=flat-square" alt="Version 1.3.3">
+  <img src="https://img.shields.io/badge/version-1.4.0-blue?style=flat-square" alt="Version 1.4.0">
   <img src="https://img.shields.io/badge/manifest-v3-orange?style=flat-square" alt="Manifest V3">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="MIT License"></a>
   <a href="PRIVACY.md"><img src="https://img.shields.io/badge/privacy-zero%20data-brightgreen?style=flat-square" alt="Zero Data"></a>
@@ -92,8 +92,12 @@
       <td align="right">تغییر فونت یا خاموش/روشن کردن افزونه فوراً و بدون نیاز به بازخوانی صفحه در تمام زبانه‌های باز اعمال می‌شود.</td>
     </tr>
     <tr>
-      <td align="right">🟢 <b>کلیدهای لمسی با فیزیک اپل</b></td>
-      <td align="right">سوییچ‌های قابل درگ با انیمیشن فنری Apple HIG که با رنگ اختصاصی هر چت‌بات (سبز، خاکی، آبی و نیلی) روشن می‌شوند.</td>
+      <td align="right">🟢 <b>کلیدهای لمسی با هویت رنگی هر پلتفرم</b></td>
+      <td align="right">سوییچ‌های قابل درگ با انیمیشن فنری Apple HIG که هرکدام با رنگ یا گرادیانت اختصاصی برند خود چت‌بات روشن می‌شوند و در پاپ‌آپ فشرده ۳ ستونه (۴۸۸ پیکسل) همراه با لینک مستقیم باز کردن هر سایت قرار دارند.</td>
+    </tr>
+    <tr>
+      <td align="right">✨ <b>رابط کاربری تایپوگرافیک و دکمه پیشنهاد سایت</b></td>
+      <td align="right">طراحی‌شده با پالت رنگی سرمه‌ای و عاجی، فونت <b>Space Grotesk</b> برای متون انگلیسی رابط کاربری و دکمه سریع <b>پیشنهاد سایت</b> برای درخواست پشتیبانی از سرویس‌های هوش مصنوعی جدید.</td>
     </tr>
     <tr>
       <td align="right">🌗 <b>هماهنگی با پوسته تیره و روشن</b></td>
@@ -147,9 +151,9 @@
       <td align="center">✅ سازگار کامل (شامل ویرایشگر چندخطی Quill)</td>
     </tr>
     <tr>
-      <td align="right"><img src="icons/notebooklm.svg" width="20" align="center"> <b>Gemini Notebook</b> (NotebookLM)</td>
+      <td align="right"><img src="icons/notebooklm.svg" width="20" align="center"> <b>NotebookLM</b></td>
       <td align="center"><code>notebook.google.com</code></td>
-      <td align="center"><img src="https://img.shields.io/badge/%20-3186FF?style=flat-square" alt="#3186FF"></td>
+      <td align="center"><img src="https://img.shields.io/badge/Mint--Sky-Gradient-34A853?style=flat-square" alt="Mint-Sky Gradient"></td>
       <td align="center">✅ سازگار کامل (شامل دامنه جدید و قدیم)</td>
     </tr>
     <tr>
@@ -161,7 +165,7 @@
     <tr>
       <td align="right"><img src="icons/copilot.svg" width="20" align="center"> <b>Microsoft Copilot</b></td>
       <td align="center"><code>copilot.microsoft.com</code></td>
-      <td align="center"><img src="https://img.shields.io/badge/%20-0078D4?style=flat-square" alt="#0078D4"></td>
+      <td align="center"><img src="https://img.shields.io/badge/Ribbon-Gradient-0EA5E9?style=flat-square" alt="Copilot Gradient"></td>
       <td align="center">✅ سازگار کامل (شامل ورودی پیام و تاریخچه)</td>
     </tr>
     <tr>
@@ -173,8 +177,50 @@
     <tr>
       <td align="right"><img src="icons/poe.svg" width="20" align="center"> <b>Poe</b></td>
       <td align="center"><code>poe.com</code></td>
-      <td align="center"><img src="https://img.shields.io/badge/%20-5D5CDE?style=flat-square" alt="#5D5CDE"></td>
+      <td align="center"><img src="https://img.shields.io/badge/%20-A855F7?style=flat-square" alt="#A855F7"></td>
       <td align="center">✅ سازگار کامل (شامل بات‌های اختصاصی و پیام‌ها)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/qwen.svg" width="20" align="center"> <b>Qwen</b></td>
+      <td align="center"><code>chat.qwen.ai</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/%20-082DFF?style=flat-square" alt="#082DFF"></td>
+      <td align="center">✅ سازگار کامل (شامل پاراگراف‌ها، فهرست، جدول و کد)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/grok.svg" width="20" align="center"> <b>Grok</b></td>
+      <td align="center"><code>grok.com</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/%20-27272A?style=flat-square" alt="#27272A"></td>
+      <td align="center">✅ سازگار کامل (شامل پیام‌ها و کادر تایپ)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/aistudio.svg" width="20" align="center"> <b>Google AI Studio</b></td>
+      <td align="center"><code>aistudio.google.com</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/%20-1A73E8?style=flat-square" alt="#1A73E8"></td>
+      <td align="center">✅ سازگار کامل (شامل چت Playground و محافظت از آیکون‌ها)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/zai.svg" width="20" align="center"> <b>Z.ai</b></td>
+      <td align="center"><code>chat.z.ai</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/%20-64748B?style=flat-square" alt="#64748B"></td>
+      <td align="center">✅ سازگار کامل (شامل پاسخ‌های مدل GLM و کادر ورودی)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/duckai.svg" width="20" align="center"> <b>Duck.ai</b></td>
+      <td align="center"><code>duck.ai</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/%20-DE5833?style=flat-square" alt="#DE5833"></td>
+      <td align="center">✅ سازگار کامل (شامل نقل‌قول راست‌چین، فهرست و جدول)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/t3.svg" width="20" align="center"> <b>T3 Chat</b></td>
+      <td align="center"><code>t3.chat</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/%20-C0326E?style=flat-square" alt="#C0326E"></td>
+      <td align="center">✅ سازگار کامل (شامل پیام‌ها، کد و سایدبار)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/kimi.svg" width="20" align="center"> <b>Kimi</b></td>
+      <td align="center"><code>kimi.com</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/Cyan--Sky-Gradient-0891B2?style=flat-square" alt="Cyan-Sky Gradient"></td>
+      <td align="center">✅ سازگار کامل (شامل ادیتور Lexical و پاسخ‌های Markdown)</td>
     </tr>
   </tbody>
 </table>
@@ -318,16 +364,28 @@ chrome://extensions
 RustChin/
 ├── core/
 │   └── engine.js              # MutationObserver engine, direction detection, DOM isolation
-├── sites/                     # Declarative chatbot targets
+├── sites/                     # Declarative chatbot targets (15 platforms)
 │   ├── chatgpt.js
 │   ├── claude.js
 │   ├── gemini.js
 │   ├── notebooklm.js
-│   └── deepseek.js
+│   ├── deepseek.js
+│   ├── copilot.js
+│   ├── perplexity.js
+│   ├── poe.js
+│   ├── qwen.js
+│   ├── grok.js
+│   ├── aistudio.js
+│   ├── zai.js
+│   ├── duckai.js
+│   ├── t3.js
+│   └── kimi.js
 ├── fonts/                     # Bundled variable font assets (WOFF2)
 ├── icons/                     # Brand SVG vectors & Solar UI icons
 ├── popup/                     # Quick action popover with drag-toggles
 ├── options/                   # Full settings studio & typography sandbox
+├── docs/                      # Architecture & platform onboarding guides
+├── scripts/                   # Packaging & asset utilities
 ├── background.js              # Extension service worker (MV3)
 └── manifest.json              # Extension manifest specifications
 ```
@@ -343,6 +401,8 @@ RustChin/
   - زنده‌یاد **صابر راستی‌کردار** برای آفرینش ماندگار وزیرمتن و ساحل
   - **امین عابدی** برای خلق قلم‌های نوآورانه استعداد و میخک
   - **مصطفی درویشی** برای طراحی فونت مدرن آراد
+  - **فلوریان کارستن (Florian Karsten)** برای فونت لاتین Space Grotesk در رابط کاربری
+- **همکاران کد:** از تمامی توسعه‌دهندگان متن‌باز برای گزارش باگ‌ها و پیشنهاد قابلیت‌ها سپاسگزاریم.
 
 ---
 

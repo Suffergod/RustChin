@@ -39,9 +39,11 @@ local fonts) on supported AI chat websites. To do this it:
    local storage. This stays on your device.
 4. **First-run setup and feedback links:** Upon first install only, the
    extension opens `https://rust-chin.ir/welcome` to guide you through pinning
-   the toolbar icon. If uninstalled, Chrome offers an optional survey at
-   `https://rust-chin.ir/goodbye`. Neither page receives any user data,
-   conversations, or device identifiers.
+   the toolbar icon. If uninstalled, Chrome opens `https://rust-chin.ir/goodbye`
+   with only the extension version (`?v=...`). When you click Feedback from the
+   popup, only non-identifying extension preferences (`site`, `v`, `mode`, `font`)
+   are prefilled in the form URL. Nothing is ever sent automatically; data is
+   only submitted if you explicitly fill out and submit the website form.
 
 ## What RustChin does NOT do
 
