@@ -1,0 +1,10 @@
+{
+  "appName": {
+    "message": "RustChin - محاذاة RTL وخطوط عربية وفارسية لـ ChatGPT و Gemini",
+    "description": "اسم الإضافة."
+  },
+  "appDesc": {
+    "message": "محاذاة ذكية من اليمين لليسار (RTL) وعزل البرمجة والمعادلات مع 5 خطوط عالية الوضوح لـ ChatGPT و Gemini و Claude. آمن 100%.",
+    "description": "الوصف المختصر للإضافة."
+  }
+}

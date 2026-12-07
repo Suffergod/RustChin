@@ -10,7 +10,7 @@ const SITES = [
   { host: "chatgpt.com",           name: "ChatGPT",    nameFa: "چت جی‌پی‌تی", color: "#10A37F", logo: "../icons/chatgpt.svg",    siteId: "chatgpt" },
   { host: "claude.ai",             name: "Claude",     nameFa: "کلاود",      color: "#D97757", logo: "../icons/claude.svg",     siteId: "claude" },
   { host: "gemini.google.com",     name: "Gemini",     nameFa: "جمنای",      color: "#8E75B2", logo: "../icons/gemini.svg",     siteId: "gemini" },
-  { host: "notebook.google.com",   name: "NotebookLM", nameFa: "نوت‌بوک‌ال‌ام", color: "#34A853", logo: "../icons/notebooklm.svg", siteId: "notebooklm", altHost: "notebooklm.google.com" },
+  { host: "notebook.google.com",   name: "Gemini Notebook", nameFa: "جمنای نوت‌بوک", color: "#34A853", logo: "../icons/notebooklm.svg", siteId: "notebooklm", altHost: "notebooklm.google.com" },
   { host: "chat.deepseek.com",     name: "DeepSeek",   nameFa: "دیپ سیک",    color: "#4D6BFE", logo: "../icons/deepseek.svg",   siteId: "deepseek" },
   { host: "copilot.microsoft.com", name: "Copilot",    nameFa: "کوپایلت",   color: "#0EA5E9", logo: "../icons/copilot.svg",    siteId: "copilot", altHost: "copilot.com" },
   { host: "perplexity.ai",         name: "Perplexity", nameFa: "پرپلکسیتی", color: "#1FB8CD", logo: "../icons/perplexity.svg", siteId: "perplexity" },
@@ -35,8 +35,8 @@ const FONTS = {
 
 const VERSION =
   typeof chrome !== "undefined" && chrome.runtime && chrome.runtime.getManifest
-    ? chrome.runtime.getManifest()?.version || "1.4.0"
-    : "1.4.0";
+    ? chrome.runtime.getManifest()?.version || "1.4.1"
+    : "1.4.1";
 
 const I18N = {
   en: {
@@ -66,6 +66,8 @@ const I18N = {
     enableMasterFirst: "Enable RustChin to manage individual sites",
     zeroData: "Zero data collected",
     rate: "Rate", report: "Feedback",
+    rateCta: "Rate us",
+    rateDismissLabel: "Hide prompt",
     rateTitle: "Rate on Chrome Web Store",
     reportTitle: "Send feedback to the RustChin team",
     reloadHint: "Reload this tab to activate RustChin on it.",
@@ -99,6 +101,8 @@ const I18N = {
     enableMasterFirst: "برای مدیریت سایت‌ها، راست‌چین را فعال کنید",
     zeroData: "هیچ داده‌ای جمع‌آوری نمی‌شود",
     rate: "امتیاز", report: "بازخورد",
+    rateCta: "امتیاز ۵ ستاره",
+    rateDismissLabel: "بستن",
     rateTitle: "ثبت امتیاز در فروشگاه کروم",
     reportTitle: "ارسال انتقاد و پیشنهاد",
     reloadHint: "برای فعال‌سازی راست‌چین، این زبانه را بازخوانی کنید.",
@@ -116,6 +120,7 @@ function resolveLang(pref) {
 }
 
 const STORE_URL = "https://chromewebstore.google.com/detail/rustchin-persian-rtl-vazi/mhmnoojpobfgkpdkdmaaejiimolgagck";
+const REVIEW_URL = STORE_URL + "/reviews";
 // The site's feedback page, not the raw GitHub issue list. It asks the
 // questions that make a report actionable (which platform, which layout, what
 // the text looked like), copies the write-up to the clipboard, and only then
@@ -197,6 +202,10 @@ const langSeg = document.getElementById("langSeg");
 const dashboardLink = document.getElementById("dashboardLink");
 const requestSiteLink = document.getElementById("requestSiteLink");
 const rateLink = document.getElementById("rateLink");
+const rateLabelLink = document.getElementById("rateLabelLink");
+const rateWrap = document.getElementById("rateWrap");
+const rateStars = document.getElementById("rateStars");
+const rateDismissBtn = document.getElementById("rateDismissBtn");
 const reportLink = document.getElementById("reportLink");
 const versionBadge = document.getElementById("versionBadge");
 
@@ -330,6 +339,10 @@ function applyI18n() {
   if (rateLink) {
     rateLink.setAttribute("title", t.rateTitle || t.rate);
     rateLink.setAttribute("aria-label", t.rateTitle || t.rate);
+  }
+  if (rateDismissBtn) {
+    rateDismissBtn.setAttribute("title", t.rateDismissLabel || "Hide");
+    rateDismissBtn.setAttribute("aria-label", t.rateDismissLabel || "Hide");
   }
   if (reportLink) {
     reportLink.setAttribute("title", t.reportTitle || t.report);
@@ -496,6 +509,7 @@ function getUnsupportedHostFromTab(tab) {
 function detectActiveTab() {
   updateReportUrl(null);
   updateRequestSiteUrl("");
+  if (typeof chrome === "undefined" || !chrome.tabs || !chrome.tabs.query) return;
   chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
     const tab = tabs && tabs[0];
     if (!tab) return;
@@ -738,14 +752,82 @@ if (dashboardLink) {
   });
 }
 
-if (rateLink) rateLink.href = STORE_URL;
+if (rateLink) rateLink.href = REVIEW_URL;
+if (rateLabelLink) rateLabelLink.href = REVIEW_URL;
 if (reportLink) reportLink.href = REPORT_URL;
 if (versionBadge) versionBadge.textContent = "v" + VERSION;
+
+/* ---------- Interactive 5-Star Rating Widget ---------- */
+function applyRateQuietState(rated, muted) {
+  if (!rateWrap) return;
+  rateWrap.classList.toggle("is-quiet", Boolean(rated || muted));
+  rateWrap.classList.toggle("is-rated", Boolean(rated));
+}
+
+function initRateWidget() {
+  if (!rateWrap || !rateStars) return;
+  const starLinks = [...rateStars.querySelectorAll(".rate-star-item")];
+
+  const lightUpTo = (count, hoveredIndex = 0) => {
+    starLinks.forEach((el, idx) => {
+      const num = idx + 1;
+      el.classList.toggle("is-lit", num <= count);
+      el.classList.toggle("is-hovered", num === hoveredIndex);
+    });
+  };
+
+  lightUpTo(5, 0);
+
+  starLinks.forEach((starEl) => {
+    const val = Number(starEl.dataset.star) || 5;
+    starEl.href = REVIEW_URL;
+    starEl.addEventListener("mouseenter", () => {
+      lightUpTo(val, val);
+    });
+    starEl.addEventListener("focus", () => {
+      lightUpTo(val, val);
+    });
+    starEl.addEventListener("click", () => {
+      applyRateQuietState(true, false);
+      if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.local) {
+        chrome.storage.local.set({ rcRated: true });
+      }
+    });
+  });
+
+  rateStars.addEventListener("mouseleave", () => {
+    lightUpTo(5, 0);
+  });
+
+  if (rateLabelLink) {
+    rateLabelLink.addEventListener("click", () => {
+      applyRateQuietState(true, false);
+      if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.local) {
+        chrome.storage.local.set({ rcRated: true });
+      }
+    });
+  }
+
+  if (rateDismissBtn) {
+    rateDismissBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      rateWrap.classList.add("is-dismissed-hover");
+      applyRateQuietState(false, true);
+      if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.local) {
+        chrome.storage.local.set({ rcRateMuted: true });
+      }
+      setTimeout(() => rateWrap.classList.remove("is-dismissed-hover"), 300);
+    });
+  }
+}
+
+initRateWidget();
 
 /* ---------- Boot ---------- */
 function initBoot() {
   if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.local) {
-    chrome.storage.local.get("state", (data) => {
+    chrome.storage.local.get(["state", "rcRated", "rcRateMuted"], (data) => {
       currentState = data.state || defaultState();
       if (!currentState.sites) currentState.sites = {};
       SITES.forEach((s) => {
@@ -753,6 +835,7 @@ function initBoot() {
           currentState.sites[s.host] = true;
         }
       });
+      applyRateQuietState(Boolean(data.rcRated), Boolean(data.rcRateMuted));
       applyTheme(currentState.theme || "auto");
       lang = resolveLang(currentState.lang || "auto");
       t = I18N[lang];

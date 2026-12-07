@@ -139,7 +139,6 @@ RustChin.start({
 
     /* Prompt/textarea and Canvas/ProseMirror: Pure CSS styling avoids mutating editor DOM */
     .rc-input[dir="rtl"],
-    .rc-input[dir="rtl"] *,
     .ProseMirror[dir="rtl"],
     .ProseMirror[dir="rtl"] *:not(pre):not(code):not(pre *):not(code *):not(.katex):not(.katex *):not(math):not(.math),
     [contenteditable="true"][dir="rtl"],
