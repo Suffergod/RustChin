@@ -433,26 +433,37 @@
     }
 
     function applyInputDirection(inputEl, dir) {
-      inputEl.setAttribute("dir", dir);
-      inputEl.style.setProperty("text-align", dir === "rtl" ? "right" : "left", "important");
-      inputEl.style.setProperty("direction", dir, "important");
-      if (dir === "rtl") {
-        inputEl.style.setProperty("font-family", "var(--rc-font)", "important");
-      } else {
-        inputEl.style.removeProperty("font-family");
-      }
-      if (!inputEl.classList.contains("rc-input")) {
-        inputEl.classList.add("rc-input");
+      var needsUpdate =
+        inputEl.getAttribute("dir") !== dir ||
+        inputEl.style.direction !== dir ||
+        !inputEl.classList.contains("rc-input") ||
+        inputEl.dataset.rcAppliedDir !== dir;
+
+      if (needsUpdate) {
+        inputEl.setAttribute("dir", dir);
+        inputEl.dataset.rcAppliedDir = dir;
+        inputEl.style.setProperty("text-align", dir === "rtl" ? "right" : "left", "important");
+        inputEl.style.setProperty("direction", dir, "important");
+        if (dir === "rtl") {
+          inputEl.style.setProperty("font-family", "var(--rc-font)", "important");
+        } else {
+          inputEl.style.removeProperty("font-family");
+        }
+        if (!inputEl.classList.contains("rc-input")) {
+          inputEl.classList.add("rc-input");
+        }
       }
 
       // Gemini support: sync outer rich-textarea if present
       var richParent = inputEl.closest ? inputEl.closest("rich-textarea") : null;
       if (richParent && richParent !== inputEl) {
-        richParent.setAttribute("dir", dir);
-        richParent.style.setProperty("direction", dir, "important");
-        richParent.style.setProperty("text-align", dir === "rtl" ? "right" : "left", "important");
-        if (!richParent.classList.contains("rc-input")) {
-          richParent.classList.add("rc-input");
+        if (richParent.getAttribute("dir") !== dir || !richParent.classList.contains("rc-input")) {
+          richParent.setAttribute("dir", dir);
+          richParent.style.setProperty("direction", dir, "important");
+          richParent.style.setProperty("text-align", dir === "rtl" ? "right" : "left", "important");
+          if (!richParent.classList.contains("rc-input")) {
+            richParent.classList.add("rc-input");
+          }
         }
       }
     }
@@ -569,7 +580,11 @@
           }
         } else if (m.type === "characterData") {
           var p = m.target.parentElement;
-          if (p && !p.isContentEditable) {
+          if (
+            p &&
+            !p.isContentEditable &&
+            (!p.closest || !p.closest('[contenteditable="true"], textarea, input'))
+          ) {
             batchNodes.push(p);
           }
         }
@@ -602,7 +617,6 @@
       observer.observe(document.body, { childList: true, characterData: true, subtree: true });
 
       document.addEventListener("input", handleDynamicInput, true);
-      document.addEventListener("keyup", handleDynamicInput, true);
       document.addEventListener("paste", handleDynamicInput, true);
       document.addEventListener("focusin", handleDynamicInput, true);
       document.addEventListener("compositionend", handleDynamicInput, true);
@@ -643,7 +657,6 @@
         intervalId = null;
       }
       document.removeEventListener("input", handleDynamicInput, true);
-      document.removeEventListener("keyup", handleDynamicInput, true);
       document.removeEventListener("paste", handleDynamicInput, true);
       document.removeEventListener("focusin", handleDynamicInput, true);
       document.removeEventListener("compositionend", handleDynamicInput, true);
@@ -688,6 +701,7 @@
         el.style.removeProperty("direction");
         el.style.removeProperty("font-family");
         delete el.dataset.rcManualDir;
+        delete el.dataset.rcAppliedDir;
       });
 
       // 4. Revert tables and lists where dir was set.

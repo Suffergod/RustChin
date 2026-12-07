@@ -21,7 +21,7 @@
 
 <p align="center">
   <a href="https://rust-chin.ir/"><img src="https://img.shields.io/badge/website-rust--chin.ir-blueviolet?style=flat-square" alt="Official Website"></a>
-  <img src="https://img.shields.io/badge/version-1.4.0-blue?style=flat-square" alt="Version 1.4.0">
+  <img src="https://img.shields.io/badge/version-1.4.1-blue?style=flat-square" alt="Version 1.4.1">
   <img src="https://img.shields.io/badge/manifest-v3-orange?style=flat-square" alt="Manifest V3">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="MIT License"></a>
   <a href="PRIVACY.md"><img src="https://img.shields.io/badge/privacy-zero%20data-brightgreen?style=flat-square" alt="Zero Data"></a>
@@ -151,7 +151,7 @@
       <td align="center">✅ سازگار کامل (شامل ویرایشگر چندخطی Quill)</td>
     </tr>
     <tr>
-      <td align="right"><img src="icons/notebooklm.svg" width="20" align="center"> <b>NotebookLM</b></td>
+      <td align="right"><img src="icons/notebooklm.svg" width="20" align="center"> <b>Gemini Notebook (NotebookLM سابق)</b></td>
       <td align="center"><code>notebook.google.com</code></td>
       <td align="center"><img src="https://img.shields.io/badge/Mint--Sky-Gradient-34A853?style=flat-square" alt="Mint-Sky Gradient"></td>
       <td align="center">✅ سازگار کامل (شامل دامنه جدید و قدیم)</td>

@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.4.1] - 2026-12-07
+
+### Added
+- **Inline 5-Star Rating Pill in Popup Footer**: Added a compact frosted-glass rating capsule (`امتیاز ۵ ستاره` / `Rate us`) integrated into the popup footer with horizontal star expansion (`1..5`), direct Chrome Web Store `/reviews` link, and one-click dismiss (`rcRated` / `rcRateMuted` persistence).
+- **Firefox AMO (MV3) Build Target (`scripts/package.ps1`)**: Generates `RustChin-v1.4.1-firefox.zip` alongside the Chrome Web Store package with `background.scripts` and `browser_specific_settings.gecko` (`strict_min_version: 140.0`, `data_collection_permissions.required: ["none"]`).
+- **Store Discovery Locale (`_locales/ar/messages.json`)**: Added Arabic Web Store metadata for search indexing while keeping the extension popup UI clean (`Auto | EN | فا`).
+
+### Changed
+- **Gemini Notebook Branding**: Updated `NotebookLM` display labels across popup, options dashboard, and CWS listing docs to **Gemini Notebook** (`جمنای نوت‌بوک`) with crisp spacing at `524px` popup width so no title truncates.
+- **Permission Parity Guard**: Kept `manifest.json` `permissions` and content script `matches` identical to `v1.4.0` so existing Chrome users receive seamless silent updates.
+
+### Fixed
+- **ChatGPT Typing & Composition Responsiveness (`core/engine.js`, `sites/chatgpt.js`)**: Guarded redundant inline style writes via `dataset.rcAppliedDir`, removed redundant `keyup` & universal `.rc-input *` selectors in ChatGPT ProseMirror, skipped `characterData` mutations inside active editors, and cleared `dataset.rcAppliedDir` cleanly in `stop()`.
+- **Popup File-Preview Safety (`popup/popup.js`)**: Guarded `chrome.tabs.query` when opening `popup.html` outside extension context.
+
 ## [1.4.0] - 2026-12-03
 
 ### Added
