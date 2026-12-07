@@ -20,7 +20,7 @@ RustChin (راست‌چین) is a fast, open-source, 100% private extension for 
 
 Why RustChin?
 • Smart Per-Paragraph Direction: Automatically detects Persian, Arabic, and other RTL scripts separately from English paragraphs so brackets, periods, numbers, and mixed technical terms stay readable.
-• 15 Supported AI Platforms: Works seamlessly across major AI chat assistants and developer workspaces (see the complete supported list at https://rust-chin.ir/en).
+• 15 Supported AI Platforms: Works seamlessly across ChatGPT, Claude, Gemini, DeepSeek, and more (see the complete supported list at https://rust-chin.ir/en).
 • 5 Bundled Offline Variable Fonts + Custom Font Support: Vazirmatn, Estedad, Sahel, Arad, and Mikhak bundled locally (zero external requests), plus an option to apply any font installed on your computer (e.g. IRANSans, Shabnam).
 • Tables & Persian Numbered Lists: Flips Markdown tables cleanly to RTL and styles ordered lists accurately while leaving English lists untouched.
 • Strict Code & Math Isolation: Fenced code blocks (<pre>/<code>), inline code snippets, URLs, and KaTeX mathematical formulas remain strictly Left-to-Right (LTR) and uncorrupted.
@@ -54,7 +54,7 @@ Open source (MIT): https://github.com/Suffergod/RustChin
 چرا راست‌چین رو نصب کنی؟
 راست‌چین هوشمند و حالت همیشه: جهت هر پاراگراف رو بر اساس زبانش دقیق تشخیص می‌ده تا دیگه نقطه، پرانتز و کلمات انگلیسی وسط جمله‌های فارسی جابه‌جا نشن
 
-پشتیبانی از ۱۵ سرویس هوش مصنوعی: با محبوب‌ترین ابزارهای چت و کدنویسی هوش مصنوعی کاملاً جوره.
+پشتیبانی از ۱۵ سرویس هوش مصنوعی: با محبوب‌ترین ابزارهای چت و کدنویسی مثل چت‌جی‌پی‌تی، کلاد، جمنای، دیپ‌سیک و سایر سرویس‌ها کاملاً جوره.
 لیست کاملشون رو می‌تونی توی سایت خودمون ببینی
 https://rust-chin.ir
 
@@ -97,7 +97,7 @@ https://rust-chin.ir/feedback
 لماذا تثبّت الإضافة؟
 المحاذاة الذكية والوضع الدائم: تتعرف على اتجاه كل فقرة تلقائياً حسب لغتها حتى لا تتبعثر النقاط والأقواس والمصطلحات الإنجليزية وسط الجمل العربية
 
-دعم خمسة عشر منصة ذكاء اصطناعي: متوافقة مع أشهر أدوات المحادثة والبرمجة بالذكاء الاصطناعي.
+دعم خمسة عشر منصة ذكاء اصطناعي: متوافقة مع أشهر أدوات المحادثة والبرمجة مثل شات جي بي تي وكلود وجيمناي وديب سيك وغيرها.
 يمكنك الاطلاع على القائمة الكاملة في موقعنا الرسمي
 https://rust-chin.ir/en
 
