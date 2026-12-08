@@ -1,10 +1,10 @@
 {
   "appName": {
-    "message": "RustChin راست چین - Persian & Arabic RTL, Fonts for ChatGPT, Gemini",
+    "message": "RustChin راست چین - Persian RTL & Fonts for ChatGPT, Gemini, Claude & more",
     "description": "The name of the extension."
   },
   "appDesc": {
-    "message": "Smart RTL, tables, lists, 5 variable fonts & zero lag for Persian & Arabic in ChatGPT, Gemini, Claude, DeepSeek. 100% private.",
+    "message": "Smart RTL, tables, lists, 5 Persian variable fonts & zero lag for ChatGPT, Gemini, Claude, DeepSeek and more. 100% private.",
     "description": "The short description of the extension."
   }
 }
