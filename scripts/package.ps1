@@ -43,15 +43,36 @@ function New-StagedCopy([string]$stagingDir) {
     }
 }
 
-# 1. Chrome Web Store MV3 package
-$chromeZip = Join-Path $OutputDir "RustChin-v$version.zip"
-if (Test-Path $chromeZip) {
-    Remove-Item $chromeZip -Force
+function New-PosixZip([string]$sourceDir, [string]$zipPath) {
+    Add-Type -AssemblyName System.IO.Compression
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    if (Test-Path $zipPath) {
+        Remove-Item $zipPath -Force
+    }
+    $resolvedRoot = (Resolve-Path $sourceDir).Path.TrimEnd('\', '/')
+    $zip = [System.IO.Compression.ZipFile]::Open($zipPath, [System.IO.Compression.ZipArchiveMode]::Create)
+    try {
+        $files = Get-ChildItem -Path $resolvedRoot -Recurse -File
+        foreach ($file in $files) {
+            $relPath = $file.FullName.Substring($resolvedRoot.Length + 1).Replace('\', '/')
+            [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
+                $zip,
+                $file.FullName,
+                $relPath,
+                [System.IO.Compression.CompressionLevel]::Optimal
+            ) | Out-Null
+        }
+    }
+    finally {
+        $zip.Dispose()
+    }
 }
 
+# 1. Chrome Web Store MV3 package
+$chromeZip = Join-Path $OutputDir "RustChin-v$version.zip"
 $chromeStaging = Join-Path $env:TEMP "rustchin_pkg_chrome_$version"
 New-StagedCopy $chromeStaging
-Compress-Archive -Path (Join-Path $chromeStaging "*") -DestinationPath $chromeZip -CompressionLevel Optimal
+New-PosixZip $chromeStaging $chromeZip
 Remove-Item $chromeStaging -Recurse -Force
 
 $chromeKB = [Math]::Round((Get-Item $chromeZip).Length / 1KB, 1)
@@ -60,10 +81,6 @@ Write-Output "Created Chrome Web Store package: $chromeZip ($chromeKB KB)"
 # 2. Firefox Add-ons (AMO) MV3 package
 if (-not $SkipFirefox) {
     $fxZip = Join-Path $OutputDir "RustChin-v$version-firefox.zip"
-    if (Test-Path $fxZip) {
-        Remove-Item $fxZip -Force
-    }
-
     $fxStaging = Join-Path $env:TEMP "rustchin_pkg_firefox_$version"
     New-StagedCopy $fxStaging
 
@@ -86,7 +103,7 @@ if (-not $SkipFirefox) {
     $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
     [System.IO.File]::WriteAllText((Join-Path $fxStaging "manifest.json"), $fxJson + "`n", $utf8NoBom)
 
-    Compress-Archive -Path (Join-Path $fxStaging "*") -DestinationPath $fxZip -CompressionLevel Optimal
+    New-PosixZip $fxStaging $fxZip
     Remove-Item $fxStaging -Recurse -Force
 
     $fxKB = [Math]::Round((Get-Item $fxZip).Length / 1KB, 1)
