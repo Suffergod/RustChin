@@ -1081,35 +1081,14 @@ html[lang="en"] .site-row[data-site-id="notebooklm"] .site-name {
   margin-inline-start: 4px;
 }
 
-/* Active site: pulsing live-dot with subtle highlight border */
+/* Active site: brand-colored border and soft glow (no dot stealing label width) */
 .site-row.active {
-  background: color-mix(in srgb, var(--site-color, var(--accent)) 8%, var(--panel-solid));
-  border-color: color-mix(in srgb, var(--site-color, var(--accent)) 40%, var(--panel-border));
-  box-shadow: 0 2px 8px -2px color-mix(in srgb, var(--site-color, var(--accent)) 25%, transparent);
+  background: color-mix(in srgb, var(--site-color, var(--accent)) 9%, var(--panel-solid));
+  border-color: color-mix(in srgb, var(--site-color, var(--accent)) 52%, var(--panel-border));
+  box-shadow: 0 2px 10px -2px color-mix(in srgb, var(--site-color, var(--accent)) 30%, transparent);
 }
 .site-row.active .site-icon {
   opacity: 1;
-}
-
-.live-dot {
-  width: 5px;
-  height: 5px;
-  min-width: 5px;
-  min-height: 5px;
-  aspect-ratio: 1 / 1;
-  border-radius: 50%;
-  flex-shrink: 0;
-  display: inline-block;
-  background: var(--site-color, var(--accent));
-  box-shadow: 0 0 0 0 var(--site-color, var(--accent));
-  animation: pulse 1.8s cubic-bezier(0.2, 0, 0.3, 1) infinite;
-  transform: translateZ(0);
-  will-change: box-shadow;
-}
-@keyframes pulse {
-  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--site-color, var(--accent)) 85%, transparent); }
-  70%  { box-shadow: 0 0 0 5px color-mix(in srgb, var(--site-color, var(--accent)) 0%, transparent); }
-  100% { box-shadow: 0 0 0 0 transparent; }
 }
 
 /* Paused on this site: muted highlight. */
