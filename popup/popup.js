@@ -263,10 +263,6 @@ function buildSites(state) {
     tag.style.display = "none";
     tag.textContent = t.pausedOnSite;
 
-    const dot = document.createElement("span");
-    dot.className = "live-dot";
-    dot.style.display = "none";
-
     const toggle = document.createElement("label");
     toggle.className = "toggle";
 
@@ -284,7 +280,6 @@ function buildSites(state) {
     toggle.appendChild(slider);
     makeToggleDraggable(toggle);
     right.appendChild(tag);
-    right.appendChild(dot);
     right.appendChild(toggle);
 
     row.appendChild(info);
@@ -528,9 +523,7 @@ function detectActiveTab() {
 function clearActive() {
   sitesList.querySelectorAll(".site-row").forEach((r) => {
     r.classList.remove("active", "paused");
-    const dot = r.querySelector(".live-dot");
     const tag = r.querySelector(".paused-tag");
-    if (dot) dot.style.display = "none";
     if (tag) tag.style.display = "none";
   });
   if (reloadHint) reloadHint.classList.remove("show");
@@ -546,8 +539,6 @@ function highlightRow(siteId, engineActive) {
 
   if (engineActive) {
     row.classList.add("active");
-    const dot = row.querySelector(".live-dot");
-    if (dot) dot.style.display = "inline-block";
   } else if (masterOn && siteOn) {
     row.classList.add("paused");
     const tag = row.querySelector(".paused-tag");
