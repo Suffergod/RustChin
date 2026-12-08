@@ -668,7 +668,7 @@ function finishInit() {
   lang = resolveLang(currentState.lang || "auto");
   t = I18N[lang];
   if (langSeg) {
-    langSeg.querySelectorAll(".seg-item").forEach(b => b.classList.toggle("active", b.dataset.value === (currentState.lang || "auto")));
+    langSeg.querySelectorAll(".seg-item").forEach(b => b.classList.toggle("active", b.dataset.value === lang));
   }
   applyI18n();
 

@@ -68,62 +68,64 @@
 
 :root {
   --rc-font: "Vazirmatn", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-  --accent: #3b679e;
-  --accent-soft: rgba(75, 121, 178, 0.15);
-  --accent-hover: #314275;
+  --accent: #1d4ed8;
+  --accent-solid: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.12);
+  --accent-hover: #1e40af;
 
-  /* Light Theme - Soft Ivory & Royal Indigo */
-  --bg-page: #f4f1f3;
+  /* Light Theme - Crisp Neutral Slate */
+  --bg-page: #f8fafc;
   --surface: #ffffff;
-  --surface-alt: #ede9ed;
-  --border: rgba(49, 66, 117, 0.12);
-  --text-1: #314275;
-  --text-2: #4a5783;
-  --text-3: #7682a6;
-  --code-bg: #1e294b;
-  --code-text: #f8f5f5;
-  --toggle-off: #c8ccd9;
-  --toggle-on: var(--accent);
-  --slider-track-bg: #dfe2ec;
-  --card-shadow: 0 1px 4px rgba(49, 66, 117, 0.05), 0 4px 12px rgba(49, 66, 117, 0.04);
+  --surface-alt: #eef2f7;
+  --border: rgba(15, 23, 42, 0.12);
+  --text-1: #0f172a;
+  --text-2: #334155;
+  --text-3: #475569;
+  --code-bg: #0f172a;
+  --code-text: #f8fafc;
+  --toggle-off: #cbd5e1;
+  --slider-track-bg: #e2e8f0;
+  --card-shadow: 0 1px 4px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.04);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]):not([data-theme="dark"]) {
-    --bg-page: #1b2544;
-    --surface: #25335e;
-    --surface-alt: #314275;
-    --border: rgba(248, 245, 245, 0.11);
-    --text-1: #f8f5f5;
-    --text-2: #cdd2e3;
-    --text-3: #96a2c4;
-    --code-bg: #131b33;
-    --code-text: #f8f5f5;
-    --toggle-off: #44568d;
-    --slider-track-bg: #1d284b;
-    --accent: #6e9cd6;
-    --accent-soft: rgba(75, 121, 178, 0.24);
-    --accent-hover: #89b3e6;
-    --card-shadow: 0 4px 20px rgba(10, 15, 34, 0.45);
+    --bg-page: #0b1120;
+    --surface: #131d33;
+    --surface-alt: #1e2c4d;
+    --border: rgba(226, 232, 240, 0.12);
+    --text-1: #f8fafc;
+    --text-2: #cbd5e1;
+    --text-3: #94a3b8;
+    --code-bg: #090e1a;
+    --code-text: #f8fafc;
+    --toggle-off: #334155;
+    --slider-track-bg: #1e2c4d;
+    --accent: #7cb3ff;
+    --accent-solid: #2563eb;
+    --accent-soft: rgba(59, 130, 246, 0.18);
+    --accent-hover: #93c5fd;
+    --card-shadow: 0 4px 20px rgba(2, 6, 23, 0.45);
   }
 }
 
 :root[data-theme="dark"] {
-  --bg-page: #1b2544;
-  --surface: #25335e;
-  --surface-alt: #314275;
-  --border: rgba(248, 245, 245, 0.11);
-  --text-1: #f8f5f5;
-  --text-2: #cdd2e3;
-  --text-3: #96a2c4;
-  --code-bg: #131b33;
-  --code-text: #f8f5f5;
-  --toggle-off: #44568d;
-  --slider-track-bg: #1d284b;
-  --accent: #6e9cd6;
-  --accent-soft: rgba(75, 121, 178, 0.24);
-  --accent-hover: #89b3e6;
-  --card-shadow: 0 4px 20px rgba(10, 15, 34, 0.45);
+  --bg-page: #0b1120;
+  --surface: #131d33;
+  --surface-alt: #1e2c4d;
+  --border: rgba(226, 232, 240, 0.12);
+  --text-1: #f8fafc;
+  --text-2: #cbd5e1;
+  --text-3: #94a3b8;
+  --code-bg: #090e1a;
+  --code-text: #f8fafc;
+  --toggle-off: #334155;
+  --slider-track-bg: #1e2c4d;
+  --accent: #7cb3ff;
+  --accent-solid: #2563eb;
+  --accent-soft: rgba(59, 130, 246, 0.18);
+  --accent-hover: #93c5fd;
+  --card-shadow: 0 4px 20px rgba(2, 6, 23, 0.45);
 }
 
 body {
@@ -200,8 +202,9 @@ button, input, select, textarea {
   font-weight: 600;
   padding: 2px 8px;
   border-radius: 100px;
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text-2);
   font-variant-numeric: tabular-nums;
 }
 
@@ -246,33 +249,30 @@ button, input, select, textarea {
   display: block;
   overflow: visible;
   pointer-events: none;
-}
-
-.seg-item svg g {
-  transform-origin: 12px 12px;
-  transition: transform 0.35s cubic-bezier(0.2, 0, 0, 1);
+  transform-origin: center;
+  transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .seg-item:hover {
   color: var(--text-1);
 }
 
-.seg-item[data-value="light"]:hover svg g {
+.seg-item[data-value="light"]:hover svg {
   transform: rotate(45deg);
 }
 
-.seg-item[data-value="dark"]:hover svg g {
+.seg-item[data-value="dark"]:hover svg {
   transform: rotate(-15deg);
 }
 
-.seg-item[data-value="auto"]:hover svg g {
+.seg-item[data-value="auto"]:hover svg {
   transform: rotate(-8deg);
 }
 
 .seg-item.active {
-  background: var(--surface);
-  color: var(--accent);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  background: var(--accent-solid);
+  color: #ffffff;
+  box-shadow: 0 1px 3px rgba(2, 6, 23, 0.2);
 }
 
 .seg-text .seg-item {
@@ -410,8 +410,8 @@ button, input, select, textarea {
 
 .font-card.active {
   border-color: var(--accent);
-  background: var(--surface);
-  box-shadow: 0 0 0 1.5px var(--accent), 0 6px 20px rgba(33, 136, 202, 0.16);
+  background: var(--surface-alt);
+  box-shadow: 0 0 0 1px var(--accent);
 }
 
 .font-title-specimen {
@@ -425,7 +425,7 @@ button, input, select, textarea {
 }
 
 .font-card.active .font-title-specimen {
-  color: var(--accent);
+  color: var(--text-1);
 }
 
 .font-card-meta {
@@ -452,8 +452,8 @@ button, input, select, textarea {
 }
 
 .font-card.active .font-badge {
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--accent-solid);
+  color: #ffffff;
 }
 
 .font-designer {

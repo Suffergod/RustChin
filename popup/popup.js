@@ -35,8 +35,8 @@ const FONTS = {
 
 const VERSION =
   typeof chrome !== "undefined" && chrome.runtime && chrome.runtime.getManifest
-    ? chrome.runtime.getManifest()?.version || "1.4.1"
-    : "1.4.1";
+    ? chrome.runtime.getManifest()?.version || "1.4.2"
+    : "1.4.2";
 
 const I18N = {
   en: {
@@ -365,7 +365,7 @@ function renderPrefs(state) {
       btn.classList.toggle("active", btn.dataset.value === dirModePref);
     });
   }
-  const langPref = state.lang || "auto";
+  const langPref = resolveLang(state.lang || "auto");
   langSeg.querySelectorAll(".seg-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.value === langPref);
   });
