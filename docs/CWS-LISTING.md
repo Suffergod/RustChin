@@ -8,10 +8,10 @@ Ready-to-paste copy for the Chrome Web Store Developer Dashboard (`Store listing
 ## English Store Listing
 
 **Extension Name (from `_locales/en/messages.json`):**
-`RustChin راست چین - Persian RTL & Fonts for ChatGPT, Gemini, Claude & more`
+`RustChin راست چین - Persian & Arabic RTL, Fonts for ChatGPT, Gemini`
 
-**Short Summary (125/132 chars, from `_locales/en/messages.json`):**
-`Smart RTL, tables, lists, 5 Persian variable fonts & zero lag for ChatGPT, Gemini, Claude, DeepSeek and more. 100% private.`
+**Short Summary (130/132 chars, from `_locales/en/messages.json`):**
+`Smart RTL, tables, lists, 5 variable fonts & zero lag for Persian & Arabic in ChatGPT, Gemini, Claude, DeepSeek. 100% private.`
 
 **Detailed Description (Overview):**
 
@@ -40,7 +40,7 @@ Open source (MIT): https://github.com/Suffergod/RustChin
 ## Persian Store Listing (فارسی)
 
 **نام افزونه (از `_locales/fa/messages.json`):**
-`RustChin راست چین - Persian RTL & Fonts for ChatGPT, Gemini, Claude & more`
+`راست‌چین (RustChin) - راست چین و فونت فارسی ChatGPT، جمنای، کلاد`
 
 **توضیح کوتاه (۱۱۶ از ۱۳۲ کاراکتر، از `_locales/fa/messages.json`):**
 `راست‌چین هوشمند، جدول، لیست و ۵ فونت متغیر فارسی برای چت‌جی‌پی‌تی، جمنای، کلاد و دیپ‌سیک. تایپ بدون لگ و ۱۰۰٪ امن.`
