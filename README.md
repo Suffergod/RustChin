@@ -28,6 +28,10 @@
   <a href="https://www.linkedin.com/in/mahancn/"><img src="https://img.shields.io/badge/🎨_logo-MahanCN-blue?style=flat-square&logo=linkedin&logoColor=white" alt="Logo by MahanCN"></a>
 </p>
 
+<p align="center">
+  <img src="screenshots/banner.png" alt="راست‌چین | RustChin - چیدمان صحیح و راست‌چین‌سازی متون فارسی" width="100%">
+</p>
+
 ---
 
 ## چرا راست‌چین؟
@@ -384,8 +388,8 @@ RustChin/
 ├── icons/                     # Brand SVG vectors & Solar UI icons
 ├── popup/                     # Quick action popover with drag-toggles
 ├── options/                   # Full settings studio & typography sandbox
-├── docs/                      # Architecture & platform onboarding guides
-├── scripts/                   # Packaging & asset utilities
+├── screenshots/               # Showcase banner & before/after comparisons
+├── scripts/                   # Extension packaging script
 ├── background.js              # Extension service worker (MV3)
 └── manifest.json              # Extension manifest specifications
 ```

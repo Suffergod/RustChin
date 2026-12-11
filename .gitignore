@@ -10,6 +10,15 @@ releases/
 .impeccable/
 .playwright-mcp/
 
+# Internal notes, marketing assets & local screenshots
+DEBUG-LOG.md
+promo_assets/
+docs/
+screenshots/*.png
+!screenshots/before.png
+!screenshots/after.png
+!screenshots/banner.png
+
 # Dependencies
 node_modules/
 __pycache__/
