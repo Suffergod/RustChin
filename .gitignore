@@ -14,6 +14,8 @@ releases/
 DEBUG-LOG.md
 promo_assets/
 docs/
+scripts/export_promo_assets.py
+scripts/render_slide.py
 screenshots/*.png
 !screenshots/before.png
 !screenshots/after.png
