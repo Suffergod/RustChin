@@ -22,7 +22,34 @@ const SITES = [
   { host: "duck.ai",               name: "Duck.ai",    nameFa: "داک‌ای‌آی",     color: "#DE5833", logo: "../icons/duckai.svg",     siteId: "duckai" },
   { host: "t3.chat",               name: "T3 Chat",    nameFa: "تی‌۳ چت",      color: "#C0326E", logo: "../icons/t3.svg",         siteId: "t3" },
   { host: "kimi.com",              name: "Kimi",       nameFa: "کیمی",         color: "#0891B2", logo: "../icons/kimi.svg",       siteId: "kimi", altHost: "kimi.ai" },
+  { host: "app.infinall.ai",       name: "Infinall",   nameFa: "اینفینال",     color: "#6C4DFF", logo: "../icons/infinall.svg",   siteId: "infinall",   optional: true, origins: ["https://app.infinall.ai/*"] },
+  { host: "chat.mistral.ai",       name: "Mistral",    nameFa: "میسترال",      color: "#FA500F", gradient: "linear-gradient(135deg, #FFD800 0%, #FF8205 55%, #E10500 100%)", logo: "../icons/mistral.svg",    siteId: "mistral",    optional: true, origins: ["https://chat.mistral.ai/*"] },
+  { host: "openrouter.ai",         name: "OpenRouter", nameFa: "اوپن‌روتر",     color: "#6466F1", logo: "../icons/openrouter.svg", siteId: "openrouter", optional: true, origins: ["https://openrouter.ai/*"] },
+  { host: "manus.im",              name: "Manus",      nameFa: "مانوس",        color: "#334155", logo: "../icons/manus.svg",      siteId: "manus",      optional: true, origins: ["https://manus.im/*", "https://*.manus.im/*"] },
+  { host: "www.meta.ai",           name: "Meta AI",    nameFa: "متا ای‌آی",     color: "#0081FB", gradient: "linear-gradient(135deg, #00C2FF 0%, #0082FB 50%, #0064E0 100%)", logo: "../icons/meta.svg",       siteId: "meta",       altHost: "meta.ai", optional: true, origins: ["https://www.meta.ai/*", "https://meta.ai/*"] },
+  { host: "arena.ai",              name: "Arena",      nameFa: "آرنا",         color: "#475569", logo: "../icons/arena.svg",      siteId: "arena",      altHost: "lmarena.ai", optional: true, origins: ["https://arena.ai/*", "https://*.arena.ai/*", "https://lmarena.ai/*", "https://*.lmarena.ai/*"] },
+  { host: "lovable.dev",           name: "Lovable",    nameFa: "لاوبل",        color: "#EC4899", gradient: "linear-gradient(135deg, #4F46E5 0%, #EC4899 55%, #FF6B2B 100%)", logo: "../icons/lovable.svg",    siteId: "lovable",    optional: true, origins: ["https://lovable.dev/*", "https://*.lovable.dev/*"] },
+  { host: "flow.google.com",       name: "Google Flow",  nameFa: "گوگل فلو",     color: "#4285F4", gradient: "linear-gradient(135deg, #4285F4 0%, #9B72CF 45%, #34A853 80%, #FBBC05 100%)", logo: "../icons/flow.png",      siteId: "flow",       optional: true, origins: ["https://flow.google.com/*"] },
+  { host: "scite.ai",              name: "Scite",        nameFa: "سایت",         color: "#1D4ED8", logo: "../icons/scite.png",     siteId: "scite",      optional: true, origins: ["https://scite.ai/*"] },
+  { host: "monica.im",             name: "Monica",     nameFa: "مونیکا",       color: "#8B5CF6", gradient: "linear-gradient(135deg, #4F46E5 0%, #8B5CF6 60%, #D946EF 100%)", logo: "../icons/monica.svg",     siteId: "monica",     optional: true, origins: ["https://monica.im/*", "https://*.monica.im/*"] },
+  { host: "consensus.app",         name: "Consensus",  nameFa: "کانسنسس",      color: "#0369A1", logo: "../icons/consensus.svg",  siteId: "consensus",  optional: true, origins: ["https://consensus.app/*", "https://*.consensus.app/*"] },
+  { host: "bolt.new",              name: "Bolt.new",   nameFa: "بولت",         color: "#1389FD", gradient: "linear-gradient(135deg, #1E293B 0%, #1389FD 100%)", logo: "../icons/bolt.svg",       siteId: "bolt",       optional: true, origins: ["https://bolt.new/*", "https://*.bolt.new/*"] },
+  { host: "v0.app",                name: "v0",         nameFa: "وی‌زیرو",      color: "#09090B", logo: "../icons/v0.svg",         siteId: "v0",         altHost: "v0.dev", optional: true, origins: ["https://v0.app/*", "https://v0.dev/*"] },
+  { host: "app.base44.com",        name: "Base44",     nameFa: "بیس۴۴",        color: "#F97316", gradient: "linear-gradient(135deg, #EA580C 0%, #FB923C 100%)", logo: "../icons/base44.svg",     siteId: "base44",     altHost: "base44.com", optional: true, origins: ["https://app.base44.com/*", "https://base44.com/*"] },
+  { host: "app.emergent.sh",       name: "Emergent",   nameFa: "امرجنت",       color: "#059669", logo: "../icons/emergent.svg",   siteId: "emergent",   altHost: "emergent.sh", optional: true, origins: ["https://app.emergent.sh/*", "https://emergent.sh/*"] },
+  { host: "www.genspark.ai",       name: "Genspark",   nameFa: "جنسپارک",      color: "#2563EB", gradient: "linear-gradient(135deg, #1D4ED8 0%, #38BDF8 100%)", logo: "../icons/genspark.svg",   siteId: "genspark",   altHost: "genspark.ai", optional: true, origins: ["https://www.genspark.ai/*", "https://genspark.ai/*"] },
+  { host: "felo.ai",               name: "Felo",       nameFa: "فلو",          color: "#0284C7", gradient: "linear-gradient(135deg, #00B4DB 0%, #0083B0 100%)", logo: "../icons/felo.svg",       siteId: "felo",       optional: true, origins: ["https://felo.ai/*", "https://*.felo.ai/*"] },
+  { host: "www.getmerlin.in",      name: "Merlin",     nameFa: "مرلین",        color: "#7C3AED", logo: "../icons/merlin.svg",     siteId: "merlin",     altHost: "getmerlin.in", optional: true, origins: ["https://www.getmerlin.in/*", "https://getmerlin.in/*"] },
+  { host: "pi.ai",                 name: "Pi",         nameFa: "پای",          color: "#15803D", logo: "../icons/pi.svg",         siteId: "pi",         optional: true, origins: ["https://pi.ai/*"] },
+  { host: "sider.ai",              name: "Sider",        nameFa: "سایدر",        color: "#9333EA", gradient: "linear-gradient(135deg, #6366F1 0%, #9333EA 50%, #EC4899 100%)", logo: "../icons/sider.png",     siteId: "sider",      optional: true, origins: ["https://sider.ai/*"] },
+  { host: "character.ai",          name: "Character.AI", nameFa: "کاراکتر ای‌آی", color: "#1C1C21", logo: "../icons/character.svg", siteId: "character",  optional: true, origins: ["https://character.ai/*", "https://*.character.ai/*"] },
 ];
+
+let grantedOrigins = new Set();
+function hasSitePermission(site) {
+  if (!site.optional || !site.origins) return true;
+  return site.origins.some((o) => grantedOrigins.has(o));
+}
 
 const FONTS = {
   vazirmatn: { nameFa: "وزیرمتن", cls: "font-vazir", family: "'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif" },
@@ -30,13 +57,14 @@ const FONTS = {
   sahel:     { nameFa: "ساحل",    cls: "font-sahel", family: "'Sahel', -apple-system, BlinkMacSystemFont, sans-serif" },
   arad:      { nameFa: "آراد",     cls: "font-arad", family: "'Arad', -apple-system, BlinkMacSystemFont, sans-serif" },
   mikhak:    { nameFa: "میخک",    cls: "font-mikhak", family: "'Mikhak', -apple-system, BlinkMacSystemFont, sans-serif" },
+  dastkhat:  { nameFa: "دستخط",   cls: "font-dastkhat", family: "'Dastkhat', -apple-system, BlinkMacSystemFont, sans-serif" },
   custom:    { nameFa: "فونت دلخواه", cls: "font-custom", family: "inherit" },
 };
 
 const VERSION =
   typeof chrome !== "undefined" && chrome.runtime && chrome.runtime.getManifest
-    ? chrome.runtime.getManifest()?.version || "1.4.2"
-    : "1.4.2";
+    ? chrome.runtime.getManifest()?.version || "1.5.0"
+    : "1.5.0";
 
 const I18N = {
   en: {
@@ -70,6 +98,21 @@ const I18N = {
     rateDismissLabel: "Hide prompt",
     rateTitle: "Rate on Chrome Web Store",
     reportTitle: "Send feedback to the RustChin team",
+    dashboardTitle: "Settings & Studio",
+    themeLightTitle: "Light theme",
+    themeDarkTitle: "Dark theme",
+    modeSmartTitle: "Smart: Balanced RTL for mixed text",
+    modeAlwaysTitle: "Always RTL: Force RTL on any Persian text",
+    weightTitle: "Font weight",
+    weightDecTitle: "Lighter weight",
+    weightIncTitle: "Bolder weight",
+    lhTitle: "Line height",
+    lhDecTitle: "Tighter lines",
+    lhIncTitle: "Airier lines",
+    fsTitle: "Font size",
+    fsDecTitle: "Smaller font",
+    fsIncTitle: "Larger font",
+    zeroDataTitle: "RustChin never reads, stores, or transmits your conversations.",
     reloadHint: "Reload this tab to activate RustChin on it.",
     pausedOnSite: "Paused here",
     dir: "ltr",
@@ -78,6 +121,9 @@ const I18N = {
     name: "RustChin", subtitle: "راست‌چین و فونت‌های فارسی برای هوش مصنوعی",
     font: "فونت",
     dashboard: "داشبورد",
+    dashboardTitle: "تنظیمات و استودیو فونت",
+    themeLightTitle: "تم روشن",
+    themeDarkTitle: "تم تیره",
     badgeStandard: "استاندارد",
     badgeModern: "مدرن",
     badgeClean: "روان",
@@ -88,7 +134,17 @@ const I18N = {
     modeSmart: "هوشمند",
     modeAlways: "همیشه",
     modeSmartTitle: "هوشمند: تشخیص متعادل جهت متن",
-    modeAlwaysTitle: "همیشه: راست‌چین کردن هر متنی که فارسی دارد",
+    modeAlwaysTitle: "همیشه: راست‌چین کردن هر متنی که فارسی داره",
+    weightTitle: "وزن فونت",
+    weightDecTitle: "نازک‌تر",
+    weightIncTitle: "ضخیم‌تر",
+    lhTitle: "فاصله خطوط",
+    lhDecTitle: "فاصله کمتر",
+    lhIncTitle: "فاصله بیشتر",
+    fsTitle: "اندازه فونت",
+    fsDecTitle: "فونت کوچک‌تر",
+    fsIncTitle: "فونت بزرگ‌تر",
+    zeroDataTitle: "راست‌چین هیچ‌وقت پیام‌هات رو نمی‌خونه، ذخیره نمی‌کنه یا جایی نمی‌فرسته.",
     enable: "فعال",
     labelOn: "روشن",
     labelOff: "خاموش",
@@ -99,13 +155,13 @@ const I18N = {
     requestSiteTitle: "پیشنهاد افزودن وب‌سایت هوش مصنوعی جدید",
     requestSiteFor: (host) => `پیشنهاد افزودن ${host} به راست‌چین`,
     enableMasterFirst: "برای مدیریت سایت‌ها، راست‌چین را فعال کنید",
-    zeroData: "هیچ داده‌ای جمع‌آوری نمی‌شود",
+    zeroData: "هیچ داده‌ای جمع‌آوری نمی‌شه",
     rate: "امتیاز", report: "بازخورد",
     rateCta: "امتیاز ۵ ستاره",
     rateDismissLabel: "بستن",
     rateTitle: "ثبت امتیاز در فروشگاه کروم",
     reportTitle: "ارسال انتقاد و پیشنهاد",
-    reloadHint: "برای فعال‌سازی راست‌چین، این زبانه را بازخوانی کنید.",
+    reloadHint: "برای فعال‌سازی راست‌چین، این تب را رفرش کن.",
     pausedOnSite: "متوقف در این سایت",
     dir: "rtl",
   },
@@ -117,6 +173,11 @@ let t = I18N.en;
 function resolveLang(pref) {
   if (pref === "en" || pref === "fa") return pref;
   return (navigator.language || "en").toLowerCase().startsWith("fa") ? "fa" : "en";
+}
+
+function resolveTheme(pref) {
+  if (pref === "light" || pref === "dark") return pref;
+  return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
 const STORE_URL = "https://chromewebstore.google.com/detail/rustchin-persian-rtl-vazi/mhmnoojpobfgkpdkdmaaejiimolgagck";
@@ -131,7 +192,7 @@ const REPORT_URL = "https://rust-chin.ir/feedback";
 function defaultState() {
   const sites = {};
   SITES.forEach((s) => { sites[s.host] = true; });
-  return { masterEnabled: true, sites, theme: "auto", lang: "auto", font: "vazirmatn", fontSize: 15, lineHeight: 1.8, customFont: "", dirMode: "smart" };
+  return { masterEnabled: true, sites, theme: "auto", lang: "auto", font: "estedad", fontSize: 15, lineHeight: 1.8, fontWeight: 400, customFont: "", dirMode: "smart" };
 }
 
 let currentState = defaultState();
@@ -142,9 +203,10 @@ function getStateFromUI() {
     sites: {},
     theme: currentState.theme || "auto",
     lang: currentState.lang || "auto",
-    font: currentState.font || "vazirmatn",
+    font: currentState.font || "estedad",
     fontSize: currentState.fontSize || 15,
     lineHeight: currentState.lineHeight || 1.8,
+    fontWeight: currentState.fontWeight || 400,
     customFont: currentState.customFont || "",
     dirMode: currentState.dirMode || "smart",
   };
@@ -184,6 +246,8 @@ const masterToggle = document.getElementById("masterToggle");
 const masterStatus = document.getElementById("masterStatus");
 const masterLabel = document.getElementById("masterLabel");
 const sitesList = document.getElementById("sitesList");
+const sitesScrollbar = document.getElementById("sitesScrollbar");
+const sitesScrollThumb = document.getElementById("sitesScrollThumb");
 const sitesLock = document.getElementById("sitesLock");
 const reloadHint = document.getElementById("reloadHint");
 const fontPicker = document.getElementById("fontPicker");
@@ -196,10 +260,15 @@ const fontSizeVal = document.getElementById("fontSizeVal");
 const lineHeightDecBtn = document.getElementById("lineHeightDecBtn");
 const lineHeightIncBtn = document.getElementById("lineHeightIncBtn");
 const lineHeightVal = document.getElementById("lineHeightVal");
+const fontWeightDecBtn = document.getElementById("fontWeightDecBtn");
+const fontWeightIncBtn = document.getElementById("fontWeightIncBtn");
+const fontWeightVal = document.getElementById("fontWeightVal");
 const themeSeg = document.getElementById("themeSeg");
 const dirModeSeg = document.getElementById("dirModeSeg");
 const langSeg = document.getElementById("langSeg");
 const dashboardLink = document.getElementById("dashboardLink");
+const enableAllSitesBtn = document.getElementById("enableAllSitesBtn");
+const enableAllSitesLabel = document.getElementById("enableAllSitesLabel");
 const requestSiteLink = document.getElementById("requestSiteLink");
 const rateLink = document.getElementById("rateLink");
 const rateLabelLink = document.getElementById("rateLabelLink");
@@ -225,12 +294,13 @@ function buildSites(state) {
   if (sitesLock) sitesLock.hidden = !locked;
 
   SITES.forEach((site) => {
-    const enabled = state.sites[site.host] !== false;
+    const enabled = state.sites[site.host] !== false && hasSitePermission(site);
     const row = document.createElement("div");
     row.className = "site-row" + (enabled ? "" : " dim");
     row.dataset.host = site.host;
     row.dataset.siteId = site.siteId;
     row.style.setProperty("--site-color", site.color);
+    if (site.gradient) row.style.setProperty("--site-bg", site.gradient);
 
     const info = document.createElement("div");
     info.className = "site-info";
@@ -286,6 +356,24 @@ function buildSites(state) {
     row.appendChild(right);
 
     input.addEventListener("change", () => {
+      if (input.checked && site.optional && site.origins && typeof chrome !== "undefined" && chrome.permissions) {
+        chrome.permissions.request({ origins: site.origins }, (granted) => {
+          if (!granted) {
+            input.checked = false;
+            row.classList.add("dim");
+            return;
+          }
+          site.origins.forEach((o) => grantedOrigins.add(o));
+          const nextState = getStateFromUI();
+          clearActive();
+          row.classList.toggle("dim", nextState.sites[site.host] === false);
+          saveState(nextState, { render: false });
+          chrome.runtime.sendMessage({ type: "SYNC_OPTIONAL_SCRIPTS", injectSiteId: site.siteId }, () => {
+            void chrome.runtime.lastError;
+          });
+        });
+        return;
+      }
       const nextState = getStateFromUI();
       clearActive();
       row.classList.toggle("dim", nextState.sites[site.host] === false);
@@ -294,6 +382,148 @@ function buildSites(state) {
 
     sitesList.appendChild(row);
   });
+
+  syncSitesScrollbar();
+  syncEnableAllButton();
+}
+
+function getMissingOptionalSites() {
+  return SITES.filter((s) => s.optional && !hasSitePermission(s));
+}
+
+function syncEnableAllButton() {
+  if (!enableAllSitesBtn) return;
+  const missing = getMissingOptionalSites();
+  if (missing.length === 0) {
+    enableAllSitesBtn.hidden = true;
+    return;
+  }
+  enableAllSitesBtn.hidden = false;
+  if (enableAllSitesLabel) {
+    const n = formatLocaleDigits(missing.length);
+    enableAllSitesLabel.textContent = lang === "fa"
+      ? `فعال‌سازی ${n} سایت جدید`
+      : `Enable ${n} new sites`;
+  }
+}
+
+if (enableAllSitesBtn) {
+  enableAllSitesBtn.addEventListener("click", () => {
+    const missing = getMissingOptionalSites();
+    if (missing.length === 0) {
+      enableAllSitesBtn.hidden = true;
+      return;
+    }
+    const allOrigins = [...new Set(missing.flatMap((s) => s.origins || []))];
+    if (typeof chrome === "undefined" || !chrome.permissions) return;
+    chrome.permissions.request({ origins: allOrigins }, (granted) => {
+      if (!granted) return;
+      allOrigins.forEach((o) => grantedOrigins.add(o));
+      missing.forEach((s) => {
+        currentState.sites[s.host] = true;
+        if (s.altHost) currentState.sites[s.altHost] = true;
+      });
+      saveState(currentState, { render: true });
+      chrome.runtime.sendMessage({ type: "SYNC_OPTIONAL_SCRIPTS", injectAll: true }, () => {
+        void chrome.runtime.lastError;
+      });
+    });
+  });
+}
+
+/* ---------- Custom Overlay Scrollbar & Edge Masks ---------- */
+let scrollSyncRaf = 0;
+
+function syncSitesScrollbar() {
+  if (!sitesList) return;
+  const viewH = sitesList.clientHeight;
+  const totalH = sitesList.scrollHeight;
+  const maxScroll = Math.max(0, totalH - viewH);
+  const canScroll = maxScroll > 2;
+
+  const top = sitesList.scrollTop;
+  sitesList.classList.toggle("can-scroll-top", canScroll && top > 3);
+  sitesList.classList.toggle("can-scroll-bottom", canScroll && top < maxScroll - 3);
+
+  if (!sitesScrollbar || !sitesScrollThumb) return;
+  sitesScrollbar.hidden = !canScroll;
+  if (!canScroll) return;
+
+  const trackH = sitesScrollbar.clientHeight || viewH;
+  const thumbH = Math.max(28, Math.round((viewH / totalH) * trackH));
+  const maxThumbTop = Math.max(0, trackH - thumbH);
+  const thumbTop = maxScroll > 0 ? (top / maxScroll) * maxThumbTop : 0;
+
+  sitesScrollThumb.style.height = `${thumbH}px`;
+  sitesScrollThumb.style.transform = `translate3d(0, ${thumbTop.toFixed(1)}px, 0)`;
+}
+
+if (sitesList) {
+  sitesList.addEventListener("scroll", () => {
+    if (scrollSyncRaf) return;
+    scrollSyncRaf = requestAnimationFrame(() => {
+      scrollSyncRaf = 0;
+      syncSitesScrollbar();
+    });
+  }, { passive: true });
+
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(() => syncSitesScrollbar()).observe(sitesList);
+  }
+}
+
+if (sitesScrollbar && sitesScrollThumb && sitesList) {
+  let dragStartY = 0;
+  let dragStartScroll = 0;
+  let dragging = false;
+
+  sitesScrollbar.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    const viewH = sitesList.clientHeight;
+    const totalH = sitesList.scrollHeight;
+    const maxScroll = totalH - viewH;
+    if (maxScroll <= 0) return;
+
+    const thumbRect = sitesScrollThumb.getBoundingClientRect();
+    const trackRect = sitesScrollbar.getBoundingClientRect();
+
+    // Clicking the track outside the thumb jumps smoothly to that position
+    if (e.target !== sitesScrollThumb) {
+      const ratio = Math.max(0, Math.min(1, (e.clientY - trackRect.top - thumbRect.height / 2) / Math.max(1, trackRect.height - thumbRect.height)));
+      sitesList.scrollTo({ top: ratio * maxScroll, behavior: "smooth" });
+      return;
+    }
+
+    dragging = true;
+    dragStartY = e.clientY;
+    dragStartScroll = sitesList.scrollTop;
+    sitesScrollbar.classList.add("is-dragging");
+    sitesScrollbar.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+
+  sitesScrollbar.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const viewH = sitesList.clientHeight;
+    const totalH = sitesList.scrollHeight;
+    const maxScroll = totalH - viewH;
+    const trackH = sitesScrollbar.clientHeight;
+    const thumbH = sitesScrollThumb.clientHeight;
+    const maxThumbTop = Math.max(1, trackH - thumbH);
+    const dy = e.clientY - dragStartY;
+    sitesList.scrollTop = dragStartScroll + (dy / maxThumbTop) * maxScroll;
+  });
+
+  const stopDrag = (e) => {
+    if (!dragging) return;
+    dragging = false;
+    sitesScrollbar.classList.remove("is-dragging");
+    if (sitesScrollbar.hasPointerCapture(e.pointerId)) {
+      sitesScrollbar.releasePointerCapture(e.pointerId);
+    }
+  };
+  sitesScrollbar.addEventListener("pointerup", stopDrag);
+  sitesScrollbar.addEventListener("pointercancel", stopDrag);
 }
 
 function updateStatus(state) {
@@ -315,6 +545,8 @@ function updateStatus(state) {
   }
 }
 
+let uploadedCustomFontName = "";
+
 function applyTheme(theme) {
   if (theme === "light" || theme === "dark") {
     document.documentElement.dataset.theme = theme;
@@ -330,6 +562,13 @@ function applyI18n() {
     const key = el.dataset.i18n;
     if (key === "enable" && el === masterLabel) return;
     if (t[key] !== undefined) el.textContent = t[key];
+  });
+  document.querySelectorAll("[data-i18n-title]").forEach((el) => {
+    const key = el.dataset.i18nTitle;
+    if (t[key] !== undefined) {
+      el.setAttribute("title", t[key]);
+      if (el.hasAttribute("aria-label")) el.setAttribute("aria-label", t[key]);
+    }
   });
   if (rateLink) {
     rateLink.setAttribute("title", t.rateTitle || t.rate);
@@ -355,7 +594,7 @@ function applyI18n() {
 }
 
 function renderPrefs(state) {
-  const theme = state.theme || "auto";
+  const theme = resolveTheme(state.theme || "auto");
   themeSeg.querySelectorAll(".seg-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.value === theme);
   });
@@ -370,19 +609,26 @@ function renderPrefs(state) {
     btn.classList.toggle("active", btn.dataset.value === langPref);
   });
 
-  const fontPref = state.font || "vazirmatn";
-  let fontData = FONTS[fontPref] || FONTS.vazirmatn;
-  if (fontPref === "custom" && state.customFont) {
-    fontData = { nameFa: state.customFont, cls: "font-custom", family: `'${state.customFont}', 'Vazirmatn', sans-serif` };
+  syncAllSegThumbs();
+
+  const fontPref = state.font || "estedad";
+  const customDisplayName = uploadedCustomFontName || state.customFont || "";
+  let fontData = FONTS[fontPref] || FONTS.estedad;
+  if (fontPref === "custom" && customDisplayName) {
+    fontData = {
+      nameFa: customDisplayName,
+      cls: "font-custom",
+      family: uploadedCustomFontName ? "'Estedad', sans-serif" : `'${state.customFont}', 'Estedad', sans-serif`,
+    };
   }
-  document.documentElement.style.setProperty("--rc-font", fontData.family || "'Vazirmatn', sans-serif");
+  document.documentElement.style.setProperty("--rc-font", fontData.family || "'Estedad', sans-serif");
   if (fontPickerCurrent) {
     fontPickerCurrent.textContent = fontData.nameFa;
     fontPickerCurrent.className = "font-picker-current " + fontData.cls;
   }
   const customDisplay = document.getElementById("customFontNameDisplay");
-  if (customDisplay && state.customFont) {
-    customDisplay.textContent = state.customFont;
+  if (customDisplay && customDisplayName) {
+    customDisplay.textContent = customDisplayName;
   }
   if (fontDropdown) {
     fontDropdown.querySelectorAll(".font-option").forEach((opt) => {
@@ -393,11 +639,19 @@ function renderPrefs(state) {
   }
   updateFontSizeUI(state.fontSize || 15);
   updateLineHeightUI(state.lineHeight || 1.8);
+  updateFontWeightUI(state.fontWeight || 400);
+}
+
+function formatLocaleDigits(val) {
+  const s = String(val);
+  return lang === "fa"
+    ? s.replace(/\./g, "٫").replace(/[0-9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d])
+    : s;
 }
 
 function updateFontSizeUI(size) {
   const sz = Number(size) || 15;
-  if (fontSizeVal) fontSizeVal.textContent = sz + "px";
+  if (fontSizeVal) fontSizeVal.textContent = formatLocaleDigits(sz);
   if (fontDecBtn) fontDecBtn.disabled = sz <= 12;
   if (fontIncBtn) fontIncBtn.disabled = sz >= 24;
 }
@@ -426,7 +680,7 @@ function formatLineHeight(lh) {
 
 function updateLineHeightUI(value) {
   const lh = Number(value) || 1.8;
-  if (lineHeightVal) lineHeightVal.textContent = formatLineHeight(lh);
+  if (lineHeightVal) lineHeightVal.textContent = formatLocaleDigits(formatLineHeight(lh));
   if (lineHeightDecBtn) lineHeightDecBtn.disabled = lh <= 1.4;
   if (lineHeightIncBtn) lineHeightIncBtn.disabled = lh >= 2.6;
 }
@@ -447,6 +701,28 @@ if (lineHeightDecBtn) {
 
 if (lineHeightIncBtn) {
   lineHeightIncBtn.addEventListener("click", () => stepLineHeight(0.1));
+}
+
+function updateFontWeightUI(value) {
+  const w = Number(value) || 400;
+  if (fontWeightVal) fontWeightVal.textContent = formatLocaleDigits(w);
+  if (fontWeightDecBtn) fontWeightDecBtn.disabled = w <= 100;
+  if (fontWeightIncBtn) fontWeightIncBtn.disabled = w >= 900;
+}
+
+function stepFontWeight(delta) {
+  const w = Math.min(900, Math.max(100, Math.round(((currentState.fontWeight || 400) + delta) / 50) * 50));
+  currentState.fontWeight = w;
+  updateFontWeightUI(w);
+  saveState(currentState, { render: false });
+}
+
+if (fontWeightDecBtn) {
+  fontWeightDecBtn.addEventListener("click", () => stepFontWeight(-50));
+}
+
+if (fontWeightIncBtn) {
+  fontWeightIncBtn.addEventListener("click", () => stepFontWeight(50));
 }
 
 function render(state) {
@@ -550,10 +826,47 @@ function highlightRow(siteId, engineActive) {
 }
 
 /* ---------- Setup Controls ---------- */
+function ensureSegThumb(segEl) {
+  if (!segEl) return null;
+  let thumb = segEl.querySelector(".seg-thumb");
+  if (!thumb) {
+    thumb = document.createElement("span");
+    thumb.className = "seg-thumb";
+    thumb.setAttribute("aria-hidden", "true");
+    segEl.insertBefore(thumb, segEl.firstChild);
+    segEl.classList.add("has-thumb");
+  }
+  return thumb;
+}
+
+function syncSegThumb(segEl) {
+  if (!segEl) return;
+  const thumb = ensureSegThumb(segEl);
+  const activeBtn = segEl.querySelector(".seg-btn.active");
+  if (!thumb || !activeBtn) return;
+  const segRect = segEl.getBoundingClientRect();
+  const btnRect = activeBtn.getBoundingClientRect();
+  if (!btnRect.width) return;
+  thumb.style.width = `${btnRect.width}px`;
+  thumb.style.transform = `translateX(${btnRect.left - segRect.left}px)`;
+  if (!segEl.classList.contains("seg-ready")) {
+    requestAnimationFrame(() => segEl.classList.add("seg-ready"));
+  }
+}
+
+function syncAllSegThumbs() {
+  [themeSeg, dirModeSeg, langSeg].forEach(syncSegThumb);
+}
+
 function setupSeg(segEl, onPick) {
   if (!segEl) return;
+  ensureSegThumb(segEl);
   segEl.querySelectorAll(".seg-btn").forEach((btn) => {
-    btn.addEventListener("click", () => onPick(btn.dataset.value));
+    btn.addEventListener("click", () => {
+      segEl.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      syncSegThumb(segEl);
+      onPick(btn.dataset.value);
+    });
   });
 }
 
@@ -562,6 +875,15 @@ setupSeg(themeSeg, (value) => {
   currentState.theme = value;
   saveState(currentState);
 });
+
+if (window.matchMedia) {
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+    if ((currentState.theme || "auto") === "auto") {
+      applyTheme("auto");
+      renderPrefs(currentState);
+    }
+  });
+}
 
 setupSeg(dirModeSeg, (value) => {
   currentState.dirMode = value;
@@ -604,15 +926,14 @@ if (fontDropdown) {
     opt.addEventListener("click", () => {
       const val = opt.dataset.value;
       if (val === "custom") {
-        const currentCustom = currentState.customFont || "";
-        const entered = prompt(t.customFontPrompt, currentCustom);
-        if (entered !== null && entered.trim()) {
-          currentState.customFont = entered.trim();
+        if (uploadedCustomFontName) {
           currentState.font = "custom";
-        } else if (!currentState.customFont) {
-          return;
         } else {
-          currentState.font = "custom";
+          if (typeof chrome !== "undefined" && chrome.tabs && chrome.runtime && chrome.runtime.getURL) {
+            chrome.tabs.create({ url: chrome.runtime.getURL("options/options.html#custom-font") });
+            window.close();
+          }
+          return;
         }
       } else {
         currentState.font = val;
@@ -818,8 +1139,11 @@ initRateWidget();
 /* ---------- Boot ---------- */
 function initBoot() {
   if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.local) {
-    chrome.storage.local.get(["state", "rcRated", "rcRateMuted"], (data) => {
+    chrome.storage.local.get(["state", "rcRated", "rcRateMuted", "customFontFile"], (data) => {
       currentState = data.state || defaultState();
+      uploadedCustomFontName = (data.customFontFile && data.customFontFile.name)
+        ? data.customFontFile.name.replace(/\.(woff2?|ttf|otf)$/i, "")
+        : "";
       if (!currentState.sites) currentState.sites = {};
       SITES.forEach((s) => {
         if (currentState.sites[s.host] === undefined) {
@@ -831,7 +1155,14 @@ function initBoot() {
       lang = resolveLang(currentState.lang || "auto");
       t = I18N[lang];
       applyI18n();
-      render(currentState);
+      if (chrome.permissions && chrome.permissions.getAll) {
+        chrome.permissions.getAll((perms) => {
+          grantedOrigins = new Set((perms && perms.origins) || []);
+          render(currentState);
+        });
+      } else {
+        render(currentState);
+      }
     });
   } else {
     currentState = defaultState();

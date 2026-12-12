@@ -111,7 +111,26 @@
       if (styleEl || !cssText) return;
       styleEl = document.createElement("style");
       styleEl.id = "rustchin-style-" + config.siteId;
-      styleEl.textContent = cssText;
+      styleEl.textContent = cssText + `
+        :root { --rc-font-weight: 400; }
+        .bidi-scope .rc-done p:not(pre *):not(code *),
+        .bidi-scope .rc-done li:not(pre *):not(code *),
+        .bidi-scope .rc-done blockquote:not(pre *):not(code *),
+        .bidi-scope .rc-done td:not(pre *):not(code *),
+        .bidi-scope p.rc-done:not(pre *):not(code *),
+        .bidi-scope li.rc-done:not(pre *):not(code *),
+        .bidi-scope blockquote.rc-done:not(pre *):not(code *),
+        .rc-input[dir="rtl"],
+        .ProseMirror[dir="rtl"],
+        [contenteditable="true"][dir="rtl"] {
+          font-weight: var(--rc-font-weight, 400) !important;
+        }
+        .bidi-scope .rc-done strong,
+        .bidi-scope .rc-done b,
+        .bidi-scope .rc-done th {
+          font-weight: clamp(600, calc(var(--rc-font-weight, 400) + 250), 900) !important;
+        }
+      `;
       (document.head || document.documentElement).appendChild(styleEl);
     }
 
@@ -422,11 +441,17 @@
 
     /* ---------- Live input direction (per keystroke) ---------- */
 
+    var MODAL_INPUT_SEL = 'input[type="text"], input:not([type]), input[type="search"]';
+
+    function getEditableSelector() {
+      return config.editableSelector ? (config.editableSelector + ", " + MODAL_INPUT_SEL) : MODAL_INPUT_SEL;
+    }
+
     function resolveEditable(target) {
       if (!target) return null;
       if (target.nodeType === 3) target = target.parentElement;
       if (!target || target.nodeType !== 1) return null;
-      var sel = config.editableSelector;
+      var sel = getEditableSelector();
       if (target.matches && target.matches(sel)) return target;
       if (target.closest) return target.closest(sel);
       return null;
@@ -486,8 +511,8 @@
     }
 
     function scanEditables() {
-      if (!active || !config.editableSelector) return;
-      document.querySelectorAll(config.editableSelector).forEach(function (el) {
+      if (!active) return;
+      document.querySelectorAll(getEditableSelector()).forEach(function (el) {
         if (config.exclude && el.matches && el.matches(config.exclude)) return;
         if (config.exclude && el.closest && el.closest(config.exclude)) return;
         if (el.getAttribute("aria-hidden") === "true" && el.getAttribute("tabindex") === "-1") return;
@@ -715,16 +740,49 @@
       document.documentElement.removeAttribute("data-rc-font");
       document.documentElement.style.removeProperty("--rc-font-size");
       document.documentElement.style.removeProperty("--rc-line-height");
+      document.documentElement.style.removeProperty("--rc-font-weight");
       document.documentElement.style.removeProperty("--rc-custom-font");
     }
 
     /* ---------- Boot: load font, read state, maybe start ---------- */
 
+    var latestState = null;
+    var hasUploadedFont = false;
+    var uploadedFontFace = null;
+
+    function syncUploadedFont(fileObj) {
+      if (uploadedFontFace && document.fonts && document.fonts.delete) {
+        try { document.fonts.delete(uploadedFontFace); } catch (e) {}
+        uploadedFontFace = null;
+      }
+      hasUploadedFont = false;
+      if (!fileObj || !fileObj.dataBase64 || typeof FontFace === "undefined" || !document.fonts || !document.fonts.add) {
+        return;
+      }
+      try {
+        var bin = atob(fileObj.dataBase64);
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        var ff = new FontFace("RustChinCustomUploaded", bytes.buffer, {
+          weight: "100 900",
+          style: "normal",
+          display: "swap",
+        });
+        document.fonts.add(ff);
+        uploadedFontFace = ff;
+        hasUploadedFont = true;
+        ff.load().catch(function () {});
+      } catch (e) {
+        hasUploadedFont = false;
+      }
+    }
+
     function applyState(state) {
+      latestState = state;
       var prevDirMode = currentDirMode;
       currentDirMode = (state && state.dirMode) || "smart";
 
-      var fontPref = (state && state.font) || "vazirmatn";
+      var fontPref = (state && state.font) || "estedad";
       if (fontPref && fontPref !== "vazirmatn") {
         document.documentElement.setAttribute("data-rc-font", fontPref);
       } else {
@@ -733,14 +791,19 @@
 
       var fontSize = (state && state.fontSize) ? Number(state.fontSize) : 15;
       var lineHeight = (state && state.lineHeight) ? Number(state.lineHeight) : 1.8;
+      var fontWeight = (state && state.fontWeight) ? Number(state.fontWeight) : 400;
       var customFont = (state && state.customFont) ? String(state.customFont).trim() : "";
 
       document.documentElement.style.setProperty("--rc-font-size", fontSize + "px");
       document.documentElement.style.setProperty("--rc-line-height", String(lineHeight));
+      document.documentElement.style.setProperty("--rc-font-weight", String(fontWeight));
 
-      if (customFont) {
-        var sanitizedFont = customFont.replace(/['";\\]/g, "");
-        document.documentElement.style.setProperty("--rc-custom-font", "'" + sanitizedFont + "', 'Vazirmatn', sans-serif");
+      if (hasUploadedFont || customFont) {
+        var parts = [];
+        if (hasUploadedFont) parts.push("'RustChinCustomUploaded'");
+        if (customFont) parts.push("'" + customFont.replace(/['";\\]/g, "") + "'");
+        parts.push("'Estedad'", "'Vazirmatn'", "sans-serif");
+        document.documentElement.style.setProperty("--rc-custom-font", parts.join(", "));
       } else {
         document.documentElement.style.removeProperty("--rc-custom-font");
       }
@@ -770,9 +833,19 @@
     }
 
     function boot() {
-      chrome.storage.local.get("state", function (data) {
+      chrome.storage.local.get(["state", "customFontFile"], function (data) {
         var state = data.state || { masterEnabled: true, sites: {} };
+        syncUploadedFont(data.customFontFile || null);
         applyState(state);
+      });
+    }
+
+    if (chrome.storage && chrome.storage.onChanged) {
+      chrome.storage.onChanged.addListener(function (changes, area) {
+        if (area === "local" && changes.customFontFile) {
+          syncUploadedFont(changes.customFontFile.newValue || null);
+          if (latestState) applyState(latestState);
+        }
       });
     }
 
@@ -805,13 +878,135 @@
 
   /* ---------- Public API ---------- */
 
+  function buildDefaultCSS(extraCss) {
+    return `
+      @font-face {
+        font-family: 'Vazirmatn';
+        src: url({{VAZIR_FONT}}) format('woff2');
+        font-weight: 100 900; font-style: normal; font-display: swap;
+        unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+      }
+      @font-face {
+        font-family: 'Estedad';
+        src: url({{ESTEDAD_FONT}}) format('woff2');
+        font-weight: 100 900; font-style: normal; font-display: swap;
+        unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+      }
+      @font-face {
+        font-family: 'Sahel';
+        src: url({{SAHEL_FONT}}) format('woff2');
+        font-weight: 100 900; font-style: normal; font-display: swap;
+        unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+      }
+      @font-face {
+        font-family: 'Arad';
+        src: url({{ARAD_FONT}}) format('woff2');
+        font-weight: 100 900; font-style: normal; font-display: swap;
+        unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+      }
+      @font-face {
+        font-family: 'Mikhak';
+        src: url({{MIKHAK_FONT}}) format('woff2');
+        font-weight: 100 900; font-style: normal; font-display: swap;
+        unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+      }
+      @font-face {
+        font-family: 'Dastkhat';
+        src: url({{DASTKHAT_FONT}}) format('woff2');
+        font-weight: 100 900; font-style: normal; font-display: swap;
+        unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+      }
+      :root {
+        --rc-font: 'Estedad', system-ui, sans-serif;
+        --rc-font-size: 15px;
+        --rc-line-height: 1.8;
+        --rc-font-weight: 400;
+      }
+      :root[data-rc-font="vazirmatn"] { --rc-font: 'Vazirmatn', system-ui, sans-serif; }
+      :root[data-rc-font="sahel"]     { --rc-font: 'Sahel', system-ui, sans-serif; }
+      :root[data-rc-font="arad"]      { --rc-font: 'Arad', system-ui, sans-serif; }
+      :root[data-rc-font="mikhak"]    { --rc-font: 'Mikhak', system-ui, sans-serif; }
+      :root[data-rc-font="dastkhat"]  { --rc-font: 'Dastkhat', system-ui, sans-serif; }
+      :root[data-rc-font="custom"]    { --rc-font: var(--rc-custom-font, 'Estedad'), system-ui, sans-serif; }
+
+      .bidi-scope .rc-done:not(code):not(pre):not(.hljs):not(.katex):not(.katex *):not(.math):not(.math *):not(i):not([class*="devicon"]):not([class*="codicon"]):not([role="img"]),
+      .bidi-scope .rc-done :not(svg):not(code):not(code *):not(pre):not(pre *):not(.hljs):not(.hljs *):not(.katex):not(.katex *):not(.math):not(.math *):not(i):not([class*="devicon"]):not([class*="codicon"]):not([class*="material-"]):not([role="img"]),
+      .rc-done:not(code):not(pre):not(.hljs):not(.katex):not(.katex *):not(.math):not(.math *):not(i):not([class*="devicon"]):not([class*="codicon"]):not([role="img"]),
+      .rc-done :not(svg):not(code):not(code *):not(pre):not(pre *):not(.hljs):not(.hljs *):not(.katex):not(.katex *):not(.math):not(.math *):not(i):not([class*="devicon"]):not([class*="codicon"]):not([class*="material-"]):not([role="img"]) {
+        font-family: var(--rc-font) !important;
+      }
+      .bidi-scope p.rc-done[dir="rtl"],
+      .bidi-scope li.rc-done[dir="rtl"],
+      .bidi-scope blockquote.rc-done[dir="rtl"],
+      .rc-input[dir="rtl"] {
+        font-size: var(--rc-font-size) !important;
+        line-height: var(--rc-line-height) !important;
+        font-weight: var(--rc-font-weight) !important;
+      }
+      .bidi-scope .rc-done[dir="rtl"],
+      .rc-done[dir="rtl"],
+      .rc-input[dir="rtl"] {
+        direction: rtl !important;
+        text-align: right !important;
+        unicode-bidi: normal !important;
+      }
+      .bidi-scope .rc-done[dir="ltr"],
+      .rc-done[dir="ltr"],
+      .rc-input[dir="ltr"] {
+        direction: ltr !important;
+        text-align: left !important;
+      }
+      .bidi-scope ul.bidi-scope-list[dir="rtl"],
+      .bidi-scope ol.bidi-scope-list[dir="rtl"],
+      .bidi-scope ul[dir="rtl"],
+      .bidi-scope ol[dir="rtl"] {
+        padding-right: 1.6em !important;
+        padding-left: 0 !important;
+        margin-right: 0 !important;
+      }
+      .bidi-scope ol.bidi-scope-list[dir="rtl"],
+      .bidi-scope ol[dir="rtl"] { list-style: decimal !important; list-style-position: outside !important; }
+      .bidi-scope ul.bidi-scope-list[dir="rtl"],
+      .bidi-scope ul[dir="rtl"] { list-style: disc !important; list-style-position: outside !important; }
+      .bidi-scope blockquote.rc-done[dir="rtl"] {
+        border-right: 3px solid rgba(148, 163, 184, 0.4) !important;
+        border-left: none !important;
+        padding-right: 1em !important;
+        padding-left: 0 !important;
+      }
+      .bidi-scope table[dir="rtl"] {
+        direction: rtl !important;
+        margin-right: 0 !important;
+        margin-left: auto !important;
+      }
+      .bidi-scope th.rc-done[dir="rtl"],
+      .bidi-scope td.rc-done[dir="rtl"] { text-align: right !important; }
+      .bidi-scope th.rc-done[dir="ltr"],
+      .bidi-scope td.rc-done[dir="ltr"] { text-align: left !important; }
+      .bidi-scope pre,
+      .bidi-scope code,
+      .bidi-scope .katex,
+      .bidi-scope .math,
+      pre, code, .katex, .math {
+        direction: ltr !important;
+        text-align: left !important;
+        unicode-bidi: isolate !important;
+      }
+      ${extraCss || ""}
+    `;
+  }
+
   global.RustChin = {
+    buildDefaultCSS: buildDefaultCSS,
     /**
      * Called by each sites/<x>.js with its config.
      * Loads the bundled fonts as base64 data URLs (page CSP blocks external
      * font URLs, so we embed once and cache), then boots the engine.
      */
     start: function (config) {
+      if (config && !config.css) {
+        config.css = buildDefaultCSS(config.extraCss || "");
+      }
       var engine = createEngine(config);
 
       chrome.runtime.getURL
@@ -826,6 +1021,7 @@
     ["Sahel", "fonts/Sahel-Variable.woff2"],
     ["Arad", "fonts/Arad-Variable.woff2"],
     ["Mikhak", "fonts/Mikhak-Variable.woff2"],
+    ["Dastkhat", "fonts/Dastkhat-Variable.woff2"],
   ];
   var FONT_UNICODE_RANGE =
     "U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F";
@@ -859,6 +1055,7 @@
       .split("{{SAHEL_FONT}}").join(chrome.runtime.getURL("fonts/Sahel-Variable.woff2"))
       .split("{{ARAD_FONT}}").join(chrome.runtime.getURL("fonts/Arad-Variable.woff2"))
       .split("{{MIKHAK_FONT}}").join(chrome.runtime.getURL("fonts/Mikhak-Variable.woff2"))
+      .split("{{DASTKHAT_FONT}}").join(chrome.runtime.getURL("fonts/Dastkhat-Variable.woff2"))
       .split("{{FONT}}").join(chrome.runtime.getURL("fonts/Vazirmatn-Variable.woff2"));
     engine.setCSS(css);
     engine.boot();

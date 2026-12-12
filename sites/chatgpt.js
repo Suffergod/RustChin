@@ -68,6 +68,14 @@ RustChin.start({
       unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF,
         U+FE70-FEFF, U+200C-200F;
     }
+    @font-face {
+      font-family: 'Dastkhat';
+      src: url({{DASTKHAT_FONT}}) format('woff2');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+      unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+    }
 
     :root {
       --rc-font: 'Vazirmatn', ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -85,6 +93,9 @@ RustChin.start({
     }
     :root[data-rc-font="mikhak"] {
       --rc-font: 'Mikhak', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    }
+    :root[data-rc-font="dastkhat"] {
+      --rc-font: 'Dastkhat', ui-sans-serif, system-ui, -apple-system, sans-serif;
     }
     :root[data-rc-font="custom"] {
       --rc-font: var(--rc-custom-font, 'Vazirmatn'), ui-sans-serif, system-ui, -apple-system, sans-serif;

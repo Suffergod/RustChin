@@ -14,19 +14,17 @@ source code is open under the MIT license.
 - **No remote server.** The extension has no API endpoint and sends no analytics,
   no telemetry, no "phone home", and no error reporting to any server. All
   processing happens locally in your browser.
-- **Two minimal permissions:**
-  - `storage`: remembers your on/off preferences locally on your device.
-  - `activeTab`: lets the popup detect which supported site you're currently
-    viewing, so it can show a live/paused status indicator. No conversation
-    content is read for this: it is a simple ping that checks whether the
-    RustChin engine is running on that tab.
+- **Minimal, transparent permissions:**
+  - `storage`: stores your preferences (`font`, `fontSize`, `lineHeight`, `fontWeight`, `dirMode`, `theme`, `lang`, per-site toggles, and optional user-uploaded local font data) strictly on your device.
+  - `activeTab`: lets the popup detect which supported site you're currently viewing, so it can show a live/paused status indicator. No conversation content is read for this.
+  - `scripting` & `optional_host_permissions`: enables RustChin to inject its RTL engine on 21 optional AI platforms **only** after you explicitly grant permission for a site in the popup, keeping updates seamless for existing users without requesting broad access.
 - **Fully auditable.** Every line of code is public.
 
 ## What RustChin does
 
 RustChin fixes right-to-left (RTL) text rendering and applies high-quality
-Persian variable fonts (Vazirmatn, Estedad, Sahel, Arad, Mikhak, or user-selected
-local fonts) on supported AI chat websites. To do this it:
+Persian variable fonts (Estedad, Vazirmatn, Dastkhat, Sahel, Arad, Mikhak, or
+user-selected local font files) on supported AI chat websites. To do this it:
 
 1. **Reads the text of message elements in the page** (locally, in your
    browser) to decide whether each paragraph should be right- or
@@ -50,28 +48,31 @@ local fonts) on supported AI chat websites. To do this it:
 - ❌ Does **not** read, log, or store the content of your conversations.
 - ❌ Does **not** send any data to any server. There is no backend.
 - ❌ Does **not** use analytics, telemetry, or tracking of any kind.
-- ❌ Does **not** request permissions beyond `storage` and `activeTab`.
+- ❌ Does **not** request permissions beyond `storage`, `activeTab`, `scripting`, and explicit per-site `optional_host_permissions`.
 - ❌ Does **not** sell, share, or transfer any data (because there is no data).
 
 ## Permissions
 
 | Permission | Why |
 |---|---|
-| `storage` | Remember your master on/off toggle, per-site toggles, theme, and language preference locally. |
-| `activeTab` | When you open the popup, lets RustChin detect which supported site you're on so the UI can show whether the engine is live or paused on that tab. No conversation content is read. |
+| `storage` | Remember your master on/off toggle, per-site toggles, typography settings, optional local font file, theme, and language preference locally. |
+| `activeTab` | When you open the popup, lets RustChin detect which supported site you're on so the UI can show whether the engine is live or paused on that tab (or pre-fill the domain if you click "Request Site"). No conversation content is read. |
+| `scripting` | Dynamically injects `core/engine.js` and the matching `sites/<id>.js` script on optional AI platforms after you click to grant permission. |
+| `optional_host_permissions` | Lists the 21 optional AI platforms so RustChin never requests blanket access to websites and only runs on sites you explicitly enable. |
 
 The extension does **not** request `tabs`, `history`, `cookies`,
-`webRequest`, `scripting` (programmatic injection), or `host_permissions`.
-The minimal permission footprint is itself a privacy guarantee: the extension
-has no API access that would let it read or transmit your data.
+`webRequest`, or `<all_urls>`.
+The minimal, consent-first permission footprint is itself a privacy guarantee:
+the extension has no network backend and cannot transmit your data.
 
 ## The bundled fonts
 
-RustChin ships with five open-source variable Persian fonts:
+RustChin ships with six open-source variable Persian fonts:
+- [Estedad](https://github.com/aminabedi68/Estedad) (by Amin Abedi — default)
 - [Vazirmatn](https://github.com/rastikerdar/vazirmatn) (by Saber Rastikerdar / Saeed Bahmanabad)
-- [Estedad](https://github.com/aminabedi68/Estedad) (by Amin Abedi)
+- [Dastkhat](https://github.com/dastyar-io/dastkhat-font) (by Dastyar)
 - [Sahel](https://github.com/rastikerdar/sahel-font) (by Saber Rastikerdar)
-- [Arad](https://github.com/rastikerdar/arad-font) (by Saber Rastikerdar)
+- [Arad](https://github.com/MDarvishi5124/Arad) (by Mostafa Darvishi)
 - [Mikhak](https://github.com/aminabedi68/mikhak) (by Amin Abedi)
 
 All fonts are loaded locally from the extension package, never fetched over the network. When a user selects a custom local font file, it is processed entirely inside the browser's local memory and stays on the device.
@@ -83,7 +84,7 @@ Because the code is open source, you don't have to take our word for it:
 - Search the codebase for `fetch`, `XMLHttpRequest`, `navigator.sendBeacon`,
   or `WebSocket`; you will find **none** used to contact any server. The only
   `fetch` call retrieves the locally-bundled font file.
-- Review `manifest.json`: `permissions` contains only `["storage", "activeTab"]`.
+- Review `manifest.json`: `permissions` contains only `["storage", "activeTab", "scripting"]` paired with explicit per-site `optional_host_permissions`.
 
 ## Changes to this policy
 

@@ -19,7 +19,34 @@ const SITES = [
   { host: "duck.ai",               name: "Duck.ai",    nameFa: "داک‌ای‌آی",     color: "#DE5833", logo: "../icons/duckai.svg" },
   { host: "t3.chat",               name: "T3 Chat",    nameFa: "تی‌۳ چت",      color: "#C0326E", logo: "../icons/t3.svg" },
   { host: "kimi.com",              name: "Kimi",       nameFa: "کیمی",         color: "#0891B2", logo: "../icons/kimi.svg", altHost: "kimi.ai" },
+  { host: "app.infinall.ai",       name: "Infinall",   nameFa: "اینفینال",     color: "#6C4DFF", logo: "../icons/infinall.svg",   siteId: "infinall",   optional: true, origins: ["https://app.infinall.ai/*"] },
+  { host: "chat.mistral.ai",       name: "Mistral",    nameFa: "میسترال",      color: "#FA500F", gradient: "linear-gradient(135deg, #FFD800 0%, #FF8205 55%, #E10500 100%)", logo: "../icons/mistral.svg",    siteId: "mistral",    optional: true, origins: ["https://chat.mistral.ai/*"] },
+  { host: "openrouter.ai",         name: "OpenRouter", nameFa: "اوپن‌روتر",     color: "#6466F1", logo: "../icons/openrouter.svg", siteId: "openrouter", optional: true, origins: ["https://openrouter.ai/*"] },
+  { host: "manus.im",              name: "Manus",      nameFa: "مانوس",        color: "#334155", logo: "../icons/manus.svg",      siteId: "manus",      optional: true, origins: ["https://manus.im/*", "https://*.manus.im/*"] },
+  { host: "www.meta.ai",           name: "Meta AI",    nameFa: "متا ای‌آی",     color: "#0081FB", gradient: "linear-gradient(135deg, #00C2FF 0%, #0082FB 50%, #0064E0 100%)", logo: "../icons/meta.svg",       siteId: "meta",       altHost: "meta.ai", optional: true, origins: ["https://www.meta.ai/*", "https://meta.ai/*"] },
+  { host: "arena.ai",              name: "Arena",      nameFa: "آرنا",         color: "#475569", logo: "../icons/arena.svg",      siteId: "arena",      altHost: "lmarena.ai", optional: true, origins: ["https://arena.ai/*", "https://*.arena.ai/*", "https://lmarena.ai/*", "https://*.lmarena.ai/*"] },
+  { host: "lovable.dev",           name: "Lovable",    nameFa: "لاوبل",        color: "#EC4899", gradient: "linear-gradient(135deg, #4F46E5 0%, #EC4899 55%, #FF6B2B 100%)", logo: "../icons/lovable.svg",    siteId: "lovable",    optional: true, origins: ["https://lovable.dev/*", "https://*.lovable.dev/*"] },
+  { host: "flow.google.com",       name: "Google Flow",  nameFa: "گوگل فلو",     color: "#4285F4", gradient: "linear-gradient(135deg, #4285F4 0%, #9B72CF 45%, #34A853 80%, #FBBC05 100%)", logo: "../icons/flow.png",      siteId: "flow",       optional: true, origins: ["https://flow.google.com/*"] },
+  { host: "scite.ai",              name: "Scite",        nameFa: "سایت",         color: "#1D4ED8", logo: "../icons/scite.png",     siteId: "scite",      optional: true, origins: ["https://scite.ai/*"] },
+  { host: "monica.im",             name: "Monica",     nameFa: "مونیکا",       color: "#8B5CF6", gradient: "linear-gradient(135deg, #4F46E5 0%, #8B5CF6 60%, #D946EF 100%)", logo: "../icons/monica.svg",     siteId: "monica",     optional: true, origins: ["https://monica.im/*", "https://*.monica.im/*"] },
+  { host: "consensus.app",         name: "Consensus",  nameFa: "کانسنسس",      color: "#0369A1", logo: "../icons/consensus.svg",  siteId: "consensus",  optional: true, origins: ["https://consensus.app/*", "https://*.consensus.app/*"] },
+  { host: "bolt.new",              name: "Bolt.new",   nameFa: "بولت",         color: "#1389FD", gradient: "linear-gradient(135deg, #1E293B 0%, #1389FD 100%)", logo: "../icons/bolt.svg",       siteId: "bolt",       optional: true, origins: ["https://bolt.new/*", "https://*.bolt.new/*"] },
+  { host: "v0.app",                name: "v0",         nameFa: "وی‌زیرو",      color: "#09090B", logo: "../icons/v0.svg",         siteId: "v0",         altHost: "v0.dev", optional: true, origins: ["https://v0.app/*", "https://v0.dev/*"] },
+  { host: "app.base44.com",        name: "Base44",     nameFa: "بیس۴۴",        color: "#F97316", gradient: "linear-gradient(135deg, #EA580C 0%, #FB923C 100%)", logo: "../icons/base44.svg",     siteId: "base44",     altHost: "base44.com", optional: true, origins: ["https://app.base44.com/*", "https://base44.com/*"] },
+  { host: "app.emergent.sh",       name: "Emergent",   nameFa: "امرجنت",       color: "#059669", logo: "../icons/emergent.svg",   siteId: "emergent",   altHost: "emergent.sh", optional: true, origins: ["https://app.emergent.sh/*", "https://emergent.sh/*"] },
+  { host: "www.genspark.ai",       name: "Genspark",   nameFa: "جنسپارک",      color: "#2563EB", gradient: "linear-gradient(135deg, #1D4ED8 0%, #38BDF8 100%)", logo: "../icons/genspark.svg",   siteId: "genspark",   altHost: "genspark.ai", optional: true, origins: ["https://www.genspark.ai/*", "https://genspark.ai/*"] },
+  { host: "felo.ai",               name: "Felo",       nameFa: "فلو",          color: "#0284C7", gradient: "linear-gradient(135deg, #00B4DB 0%, #0083B0 100%)", logo: "../icons/felo.svg",       siteId: "felo",       optional: true, origins: ["https://felo.ai/*", "https://*.felo.ai/*"] },
+  { host: "www.getmerlin.in",      name: "Merlin",     nameFa: "مرلین",        color: "#7C3AED", logo: "../icons/merlin.svg",     siteId: "merlin",     altHost: "getmerlin.in", optional: true, origins: ["https://www.getmerlin.in/*", "https://getmerlin.in/*"] },
+  { host: "pi.ai",                 name: "Pi",         nameFa: "پای",          color: "#15803D", logo: "../icons/pi.svg",         siteId: "pi",         optional: true, origins: ["https://pi.ai/*"] },
+  { host: "sider.ai",              name: "Sider",        nameFa: "سایدر",        color: "#9333EA", gradient: "linear-gradient(135deg, #6366F1 0%, #9333EA 50%, #EC4899 100%)", logo: "../icons/sider.png",     siteId: "sider",      optional: true, origins: ["https://sider.ai/*"] },
+  { host: "character.ai",          name: "Character.AI", nameFa: "کاراکتر ای‌آی", color: "#1C1C21", logo: "../icons/character.svg", siteId: "character",  optional: true, origins: ["https://character.ai/*", "https://*.character.ai/*"] },
 ];
+
+let grantedOrigins = new Set();
+function hasSitePermission(site) {
+  if (!site.optional || !site.origins) return true;
+  return site.origins.some((o) => grantedOrigins.has(o));
+}
 
 const FONTS = {
   vazirmatn: { nameFa: "وزیرمتن", nameEn: "Vazirmatn", family: "'Vazirmatn', sans-serif" },
@@ -27,6 +54,7 @@ const FONTS = {
   sahel:     { nameFa: "ساحل",    nameEn: "Sahel",     family: "'Sahel', sans-serif" },
   arad:      { nameFa: "آراد",     nameEn: "Arad",      family: "'Arad', sans-serif" },
   mikhak:    { nameFa: "میخک",    nameEn: "Mikhak",    family: "'Mikhak', sans-serif" },
+  dastkhat:  { nameFa: "دستخط",   nameEn: "Dastkhat",  family: "'Dastkhat', sans-serif" },
   custom:    { nameFa: "فونت دلخواه", nameEn: "Custom Font", family: "inherit" },
 };
 
@@ -43,12 +71,16 @@ const I18N = {
     badgeGeometric: "Geometric",
     badgeCasual: "Casual",
     badgeCustom: "Custom",
-    customFontLabel: "Local System Font",
+    customFontLabel: "System or Uploaded Font",
+    uploadFontBtn: "Upload .woff2 / .ttf",
+    uploadFontTooLarge: "Font file must be under 3 MB.",
+    uploadFontInvalid: "Please select a .woff2, .woff, .ttf, or .otf font file.",
     vazirmatnDesc: "Balanced legibility across screen sizes. Clean proportioned letterforms optimized for modern digital displays.",
     estedadDesc: "Sharp contemporary sans-serif with high stroke clarity. Crisp geometry suited for technical text and chat streams.",
     sahelDesc: "Designed for continuous reading with open counters and clear diacritic dots. Ultra-lightweight 38 KB footprint.",
     aradDesc: "Distinct geometric rhythm and modern curvature. Strong visual presence tailored for contemporary digital workspaces.",
     mikhakDesc: "Approachable semi-handwritten aesthetic. Comfortable tone and organic flow for extended conversational reading.",
+    dastkhatDesc: "Modern UI-focused Persian typeface by Dastyar with smooth geometry and 9 variable weights.",
     workbenchHeading: "Typography Calibration & Live Sandbox",
     workbenchSub: "Adjust metrics and test custom text rendering in real time with complete LTR code isolation.",
     testerTitle: "Interactive Text Tester",
@@ -56,13 +88,20 @@ const I18N = {
     metricsTitle: "Typography Metrics",
     fontSize: "Font Scale",
     lineHeight: "Line Height",
+    fontWeight: "Font Weight",
     resetDefaults: "Default",
     defaultBadge: "Default",
     platformsHeading: "Supported AI Platforms",
     platformsSub: "Toggle extension behavior independently per service or control all simultaneously via the master switch.",
     activeN: (n, t) => `${n}/${t} sites enabled`,
     privacyTitle: "100% Private, Secure & Free Forever",
-    privacyBody: "RustChin operates strictly inside your local browser instance. It contains zero analytics, zero external network requests, zero telemetry, and zero tracking. Your conversations, prompts, and personal data are never read, stored, or transmitted anywhere.",
+    privacyBody: "RustChin operates strictly inside your browser. It contains zero analytics, zero external network requests, zero telemetry, and zero tracking. Your conversations, prompts, and personal data are never read, stored, or transmitted anywhere.",
+    linkGithub: "GitHub Repository",
+    linkLicense: "MIT License",
+    linkFeedback: "Send Feedback",
+    linkRequest: "Request Site",
+    linkGuide: "Setup Guide",
+    footerText: "RustChin • Open Source Persian Typography & RTL Engine • Zero Telemetry",
     dir: "ltr",
   },
   fa: {
@@ -70,33 +109,44 @@ const I18N = {
     studioSubtitle: "مجموعه فونت‌های فارسی و راست‌چین برای هوش مصنوعی",
     storeLink: "فروشگاه افزونه",
     typographyHeading: "مجموعه فونت‌های اصیل فارسی",
-    typographySub: "فونت دلخواه خود را انتخاب کنید. تغییرات فوراً و بدون نیاز به بارگذاری مجدد در تمام زبانه‌های فعال اعمال می‌شود.",
+    typographySub: "فونت دلخواهت رو انتخاب کن؛ تغییرات همون لحظه و بدون نیاز به رفرش تو تمام تب‌های باز اعمال می‌شه.",
     badgeStandard: "استاندارد",
     badgeModern: "مدرن",
     badgeClean: "روان",
     badgeGeometric: "هندسی",
     badgeCasual: "صمیمی",
     badgeCustom: "شخصی",
-    customFontLabel: "فونت سیستم‌عامل",
+    customFontLabel: "فایل فونت دلخواه (.woff2 / .ttf)",
+    uploadFontBtn: "انتخاب فایل فونت",
+    uploadFontTooLarge: "حجم فایل فونت باید کمتر از ۳ مگابایت باشه.",
+    uploadFontInvalid: "لطفاً یک فایل فونت با فرمت woff2، woff، ttf یا otf انتخاب کن.",
     vazirmatnDesc: "خوانایی فوق‌العاده در تمام اندازه‌ها. خطوط متعادل و هماهنگ، بهینه‌سازی‌شده برای نمایشگرهای مدرن.",
     estedadDesc: "سن‌سریف معاصر و شفاف با خوانایی بالا. ساختار هندسی واضح و مناسب برای مکالمات فنی و کدنویسی.",
     sahelDesc: "طراحی‌شده برای مطالعه طولانی با فضاهای باز و نقطه‌های خوانا. حجم بسیار کم و سبک (۳۸ کیلوبایت).",
     aradDesc: "انحناها و ریتم هندسی متمایز و امروزی. گزینه‌ای جذاب برای محیط‌های کاربری و ابزارهای مدرن هوش مصنوعی.",
     mikhakDesc: "سبک نیمه‌دست‌نویس و صمیمی. ایجاد حس راحتی و آرامش بصری در هنگام خواندن پاسخ‌های طولانی.",
+    dastkhatDesc: "فونت مدرن و خوش‌خوان دستخط از تیم دستیار، طراحی‌شده مخصوص رابط کاربری با ۹ وزن کامل.",
     workbenchHeading: "تنظیم ابعاد و میز کار آزمایشی زنده",
-    workbenchSub: "ابعاد قلم را تنظیم کنید و متن دلخواه خود را به‌صورت زنده همراه با تفکیک کدهای لاتین بررسی نمایید.",
+    workbenchSub: "ابعاد قلم رو تنظیم کن و متن دلخواهت رو زنده همراه با تفکیک کدهای لاتین تست کن.",
     testerTitle: "آزمایش زنده متن دلخواه",
     resetBtn: "بازنشانی",
     metricsTitle: "تنظیم ابعاد تایپوگرافی",
     fontSize: "اندازه قلم",
     lineHeight: "فاصله خطوط",
+    fontWeight: "وزن فونت",
     resetDefaults: "پیش‌فرض",
     defaultBadge: "پیش‌فرض",
     platformsHeading: "پلتفرم‌های پشتیبانی‌شده",
-    platformsSub: "فعال‌سازی اختصاصی در هر سایت یا کنترل کلیه سرویس‌ها از طریق کلید اصلی.",
-    activeN: (n, t) => `${n}/${t} سایت فعال`,
+    platformsSub: "می‌تونی هر سایت رو جداگانه روشن و خاموش کنی یا همه رو با کلید اصلی کنترل کنی.",
+    activeN: (n, t) => `${formatLocaleDigits(n)}/${formatLocaleDigits(t)} سایت فعال`,
     privacyTitle: "۱۰۰٪ خصوصی، امن و رایگان برای همیشه",
-    privacyBody: "راست‌چین تماماً در مرورگر محلی شما اجرا می‌شود. این افزونه شامل هیچ‌گونه ابزار آمارگیر، درخواست به سرورهای خارجی یا ردیابی نمی‌باشد. مکالمات، پرامپت‌ها و اطلاعات شما هرگز ذخیره یا به جایی ارسال نمی‌گردند.",
+    privacyBody: "راست‌چین کاملاً تو مرورگر خودت اجرا می‌شه و متن‌باز هست؛ هیچ آمارگیر، درخواست خارجی یا ردیابی نداره و پیام‌ها و اطلاعاتت هیچ‌جا ذخیره یا فرستاده نمی‌شن.",
+    linkGithub: "مخزن گیت‌هاب",
+    linkLicense: "لایسنس MIT",
+    linkFeedback: "ارسال بازخورد",
+    linkRequest: "پیشنهاد سایت",
+    linkGuide: "راهنمای نصب",
+    footerText: "راست‌چین • موتور متن‌باز تایپوگرافی فارسی و راست‌چین • بدون ردیابی",
     dir: "rtl",
   },
 };
@@ -109,10 +159,15 @@ function resolveLang(pref) {
   return (navigator.language || "en").toLowerCase().startsWith("fa") ? "fa" : "en";
 }
 
+function resolveTheme(pref) {
+  if (pref === "light" || pref === "dark") return pref;
+  return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
 function defaultState() {
   const sites = {};
   SITES.forEach((s) => { sites[s.host] = true; });
-  return { masterEnabled: true, sites, theme: "auto", lang: "auto", font: "vazirmatn", fontSize: 15, lineHeight: 1.8, customFont: "", dirMode: "smart" };
+  return { masterEnabled: true, sites, theme: "auto", lang: "auto", font: "estedad", fontSize: 15, lineHeight: 1.8, fontWeight: 400, customFont: "", dirMode: "smart" };
 }
 
 let currentState = defaultState();
@@ -124,10 +179,20 @@ const fontGrid = document.getElementById("fontGrid");
 const sandboxView = document.getElementById("sandboxView");
 const customFontInput = document.getElementById("customFontInput");
 const customSpecimen = document.getElementById("customSpecimen");
+const customFontFileInput = document.getElementById("customFontFileInput");
+const uploadFontBtn = document.getElementById("uploadFontBtn");
+const removeFontBtn = document.getElementById("removeFontBtn");
+const customFontFileNameEl = document.getElementById("customFontFileName");
+const fontWeightControl = document.getElementById("fontWeightControl");
+let uploadedFontFile = null;
+let studioUploadedFontFace = null;
+let weightProbeContainer = null;
 const fontSizeSlider = document.getElementById("fontSizeSlider");
 const fontSizeVal = document.getElementById("fontSizeVal");
 const lineHeightSlider = document.getElementById("lineHeightSlider");
 const lineHeightVal = document.getElementById("lineHeightVal");
+const fontWeightSlider = document.getElementById("fontWeightSlider");
+const fontWeightVal = document.getElementById("fontWeightVal");
 const sitesGrid = document.getElementById("sitesGrid");
 const masterToggle = document.getElementById("masterToggle");
 const masterStatusLabel = document.getElementById("masterStatusLabel");
@@ -143,8 +208,16 @@ const versionBadge = document.getElementById("versionBadge");
 // Reading the manifest is the only version string that cannot drift. The
 // markup still carries a version as the no-chrome fallback for a plain file://
 // preview, which is why this only overwrites when the API is actually there.
-if (versionBadge && typeof chrome !== "undefined" && chrome.runtime && chrome.runtime.getManifest) {
-  versionBadge.textContent = "v" + chrome.runtime.getManifest().version;
+const EXT_VERSION =
+  (typeof chrome !== "undefined" && chrome.runtime && chrome.runtime.getManifest)
+    ? (chrome.runtime.getManifest()?.version || "1.5.0")
+    : "1.5.0";
+
+function updateVersionBadge() {
+  if (!versionBadge) return;
+  versionBadge.textContent = lang === "fa"
+    ? `نسخه ${formatLocaleDigits(EXT_VERSION)}`
+    : `v${EXT_VERSION}`;
 }
 
 const DEFAULT_PARAGRAPH = "رندر صحیح زبان‌های راست‌چین مانند فارسی در بستر وب نیازمند رعایت چند اصل بنیادی است: محاسبه دقیق نسبت کاراکترهای راست‌به‌چپ، استفاده از فونت متغیر بهینه‌سازی‌شده برای صفحه نمایش و ایزولاسیون کامل کلمات لاتین مانند async / await یا متغیرهای فنی.";
@@ -166,8 +239,17 @@ function applyI18n() {
     if (t[key] !== undefined) el.textContent = t[key];
   });
   updateSitesUI();
-  updateSliderProgress(fontSizeSlider);
-  updateSliderProgress(lineHeightSlider);
+  updateVersionBadge();
+  document.querySelectorAll("[data-tick]").forEach((el) => {
+    el.textContent = formatLocaleDigits(el.dataset.tick);
+  });
+  if (typeof currentState !== "undefined" && currentState) {
+    applyMetrics(currentState.fontSize || 15, currentState.lineHeight || 1.8, currentState.fontWeight || 400);
+  } else {
+    updateSliderProgress(fontSizeSlider);
+    updateSliderProgress(lineHeightSlider);
+    updateSliderProgress(fontWeightSlider);
+  }
 }
 
 /* ---------- State Save & Relay ---------- */
@@ -182,11 +264,102 @@ function saveState(state) {
   }
 }
 
+function syncStudioUploadedFont(fileObj) {
+  uploadedFontFile = fileObj || null;
+  if (studioUploadedFontFace && document.fonts && document.fonts.delete) {
+    try { document.fonts.delete(studioUploadedFontFace); } catch (e) {}
+    studioUploadedFontFace = null;
+  }
+  if (uploadedFontFile && uploadedFontFile.dataBase64 && typeof FontFace !== "undefined" && document.fonts) {
+    try {
+      const bin = atob(uploadedFontFile.dataBase64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const ff = new FontFace("RustChinCustomUploaded", bytes.buffer, {
+        weight: "100 900",
+        style: "normal",
+        display: "swap",
+      });
+      document.fonts.add(ff);
+      studioUploadedFontFace = ff;
+      ff.load().catch(() => {});
+    } catch (e) {}
+  }
+  if (removeFontBtn) removeFontBtn.hidden = !uploadedFontFile;
+  if (customFontFileNameEl) {
+    if (uploadedFontFile && uploadedFontFile.name) {
+      customFontFileNameEl.textContent = uploadedFontFile.name;
+      customFontFileNameEl.hidden = false;
+    } else {
+      customFontFileNameEl.textContent = "";
+      customFontFileNameEl.hidden = true;
+    }
+  }
+}
+
+function detectFontHasWeights(fontFamily) {
+  if (!document.body) return true;
+  if (!weightProbeContainer) {
+    weightProbeContainer = document.createElement("div");
+    weightProbeContainer.setAttribute("aria-hidden", "true");
+    weightProbeContainer.style.cssText =
+      "position:fixed;left:-9999px;top:-9999px;visibility:hidden;pointer-events:none;white-space:nowrap;font-size:32px;font-synthesis:none;";
+    document.body.appendChild(weightProbeContainer);
+  }
+  const weights = [200, 400, 700, 900];
+  const sampleText = "بسیار خوب و خوانا برای تست وزن فونت فارسی در چت‌بات‌های هوش مصنوعی";
+  weightProbeContainer.innerHTML = "";
+  const spans = weights.map((w) => {
+    const s = document.createElement("span");
+    s.style.fontFamily = fontFamily;
+    s.style.fontWeight = String(w);
+    s.textContent = sampleText;
+    weightProbeContainer.appendChild(s);
+    return s;
+  });
+  const widths = spans.map((s) => s.getBoundingClientRect().width);
+  const minW = Math.min(...widths);
+  const maxW = Math.max(...widths);
+  return maxW - minW >= 0.5;
+}
+
+function updateWeightControlVisibility(fontKey, family) {
+  if (!fontWeightControl) return;
+  if (fontKey !== "custom") {
+    fontWeightControl.hidden = false;
+    return;
+  }
+  const hasUploaded = Boolean(uploadedFontFile && uploadedFontFile.dataBase64);
+  const customName = currentState.customFont ? currentState.customFont.trim() : "";
+  if (!hasUploaded && !customName) {
+    fontWeightControl.hidden = true;
+    return;
+  }
+  const probeFamily = hasUploaded ? "'RustChinCustomUploaded'" : `'${customName}'`;
+  const check = () => {
+    const supported = detectFontHasWeights(probeFamily);
+    fontWeightControl.hidden = !supported;
+  };
+  if (studioUploadedFontFace && hasUploaded) {
+    studioUploadedFontFace.loaded.then(check).catch(check);
+  } else if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(check).catch(check);
+  } else {
+    check();
+  }
+}
+
 /* ---------- Typography Calibration ---------- */
 function applyFont(fontKey) {
   let family = "'Vazirmatn', sans-serif";
-  if (fontKey === "custom" && currentState.customFont) {
-    family = `'${currentState.customFont.replace(/['";\\]/g, "")}', 'Vazirmatn', sans-serif`;
+  const hasUploaded = Boolean(uploadedFontFile && uploadedFontFile.dataBase64);
+  const customName = currentState.customFont ? currentState.customFont.replace(/['";\\]/g, "") : "";
+  if (fontKey === "custom" && (hasUploaded || customName)) {
+    const parts = [];
+    if (hasUploaded) parts.push("'RustChinCustomUploaded'");
+    if (customName) parts.push(`'${customName}'`);
+    parts.push("'Estedad'", "'Vazirmatn'", "sans-serif");
+    family = parts.join(", ");
   } else if (FONTS[fontKey]) {
     family = FONTS[fontKey].family;
   }
@@ -196,9 +369,12 @@ function applyFont(fontKey) {
   }
 
   if (customSpecimen) {
-    if (currentState.customFont) {
+    if (hasUploaded) {
+      customSpecimen.textContent = uploadedFontFile.name.replace(/\.(woff2?|ttf|otf)$/i, "");
+      customSpecimen.style.fontFamily = "'RustChinCustomUploaded', 'Estedad', sans-serif";
+    } else if (customName) {
       customSpecimen.textContent = currentState.customFont;
-      customSpecimen.style.fontFamily = `'${currentState.customFont.replace(/['";\\]/g, "")}', sans-serif`;
+      customSpecimen.style.fontFamily = `'${customName}', sans-serif`;
     } else {
       customSpecimen.textContent = lang === "fa" ? "فونت دلخواه" : "Custom Font";
       customSpecimen.style.removeProperty("font-family");
@@ -212,6 +388,8 @@ function applyFont(fontKey) {
       card.setAttribute("aria-checked", isActive ? "true" : "false");
     });
   }
+
+  updateWeightControlVisibility(fontKey, family);
 }
 
 function pulseBadge(badgeEl) {
@@ -231,14 +409,24 @@ function updateSliderProgress(slider, explicitVal) {
   slider.style.setProperty("--slider-fill", `${pct.toFixed(2)}%`);
 }
 
-function applyMetrics(size, lh) {
+function formatLocaleDigits(val) {
+  const s = String(val);
+  return lang === "fa"
+    ? s.replace(/\./g, "٫").replace(/[0-9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d])
+    : s;
+}
+
+function applyMetrics(size, lh, weight = 400) {
+  const w = Number(weight) || 400;
   if (sandboxView) {
     sandboxView.style.setProperty("--preview-size", size + "px");
     sandboxView.style.setProperty("--preview-line-height", lh);
+    sandboxView.style.setProperty("--preview-font-weight", String(w));
   }
-  if (fontSizeVal) fontSizeVal.textContent = size + "px";
+  if (fontSizeVal) fontSizeVal.textContent = formatLocaleDigits(size);
   const formattedLh = (lh % 1 === 0) ? lh.toFixed(1) : String(lh);
-  if (lineHeightVal) lineHeightVal.textContent = formattedLh;
+  if (lineHeightVal) lineHeightVal.textContent = formatLocaleDigits(formattedLh);
+  if (fontWeightVal) fontWeightVal.textContent = formatLocaleDigits(w);
   if (fontSizeSlider) {
     fontSizeSlider.value = size;
     fontSizeSlider.setAttribute("aria-valuenow", size);
@@ -251,6 +439,12 @@ function applyMetrics(size, lh) {
     lineHeightSlider.setAttribute("aria-valuetext", formattedLh);
     updateSliderProgress(lineHeightSlider, lh);
   }
+  if (fontWeightSlider) {
+    fontWeightSlider.value = w;
+    fontWeightSlider.setAttribute("aria-valuenow", String(w));
+    fontWeightSlider.setAttribute("aria-valuetext", String(w));
+    updateSliderProgress(fontWeightSlider, w);
+  }
 }
 
 function initFontGrid() {
@@ -258,6 +452,10 @@ function initFontGrid() {
   fontGrid.querySelectorAll(".font-card").forEach((card) => {
     const pick = () => {
       const fontKey = card.dataset.font;
+      if (fontKey === "custom" && !uploadedFontFile) {
+        if (customFontFileInput) customFontFileInput.click();
+        return;
+      }
       currentState.font = fontKey;
       applyFont(fontKey);
       saveState(currentState);
@@ -316,7 +514,7 @@ function initFontGrid() {
       updateSliderProgress(fontSizeSlider);
       if (snapped !== currentState.fontSize) {
         currentState.fontSize = snapped;
-        if (fontSizeVal) fontSizeVal.textContent = snapped + "px";
+        if (fontSizeVal) fontSizeVal.textContent = formatLocaleDigits(snapped);
         fontSizeSlider.setAttribute("aria-valuenow", snapped);
         fontSizeSlider.setAttribute("aria-valuetext", `${snapped}px`);
         pulseBadge(fontSizeVal);
@@ -377,7 +575,7 @@ function initFontGrid() {
       if (Math.abs(snapped - (currentState.lineHeight || 1.8)) > 0.001) {
         currentState.lineHeight = snapped;
         const formatted = (snapped % 1 === 0) ? snapped.toFixed(1) : String(snapped);
-        if (lineHeightVal) lineHeightVal.textContent = formatted;
+        if (lineHeightVal) lineHeightVal.textContent = formatLocaleDigits(formatted);
         lineHeightSlider.setAttribute("aria-valuenow", formatted);
         lineHeightSlider.setAttribute("aria-valuetext", formatted);
         pulseBadge(lineHeightVal);
@@ -398,13 +596,36 @@ function initFontGrid() {
     lineHeightSlider.addEventListener("pointerup", snapAndSaveLineHeight);
   }
 
+  if (fontWeightSlider) {
+    fontWeightSlider.addEventListener("input", () => {
+      const w = Math.min(900, Math.max(100, Math.round(parseInt(fontWeightSlider.value, 10) / 50) * 50));
+      currentState.fontWeight = w;
+      updateSliderProgress(fontWeightSlider, w);
+      if (fontWeightVal) fontWeightVal.textContent = formatLocaleDigits(w);
+      fontWeightSlider.setAttribute("aria-valuenow", String(w));
+      fontWeightSlider.setAttribute("aria-valuetext", String(w));
+      pulseBadge(fontWeightVal);
+      if (sandboxView) sandboxView.style.setProperty("--preview-font-weight", String(w));
+    });
+    const commitWeight = () => {
+      const w = Math.min(900, Math.max(100, Math.round(parseInt(fontWeightSlider.value, 10) / 50) * 50));
+      currentState.fontWeight = w;
+      applyMetrics(currentState.fontSize || 15, currentState.lineHeight || 1.8, w);
+      saveState(currentState);
+    };
+    fontWeightSlider.addEventListener("change", commitWeight);
+    fontWeightSlider.addEventListener("pointerup", commitWeight);
+  }
+
   if (resetMetricsBtn) {
     resetMetricsBtn.addEventListener("click", () => {
       currentState.fontSize = 15;
       currentState.lineHeight = 1.8;
-      applyMetrics(15, 1.8);
+      currentState.fontWeight = 400;
+      applyMetrics(15, 1.8, 400);
       pulseBadge(fontSizeVal);
       pulseBadge(lineHeightVal);
+      pulseBadge(fontWeightVal);
       saveState(currentState);
     });
   }
@@ -415,14 +636,81 @@ function initFontGrid() {
       const val = e.target.value.trim();
       currentState.customFont = val;
       currentState.font = "custom";
+      if (val && uploadedFontFile) {
+        syncStudioUploadedFont(null);
+        if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.local) {
+          chrome.storage.local.remove("customFontFile", () => saveState(currentState));
+        } else {
+          saveState(currentState);
+        }
+      } else {
+        saveState(currentState);
+      }
       applyFont("custom");
-      saveState(currentState);
     });
     customFontInput.addEventListener("click", (e) => {
       e.stopPropagation();
       currentState.font = "custom";
       applyFont("custom");
       saveState(currentState);
+    });
+  }
+
+  if (uploadFontBtn && customFontFileInput) {
+    uploadFontBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      customFontFileInput.click();
+    });
+    customFontFileInput.addEventListener("click", (e) => e.stopPropagation());
+    customFontFileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = "";
+      if (!file) return;
+      if (!/\.(woff2?|ttf|otf)$/i.test(file.name)) {
+        alert(t.uploadFontInvalid);
+        return;
+      }
+      if (file.size > 3 * 1024 * 1024) {
+        alert(t.uploadFontTooLarge);
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const bytes = new Uint8Array(reader.result);
+        let bin = "";
+        const chunk = 0x8000;
+        for (let i = 0; i < bytes.length; i += chunk) {
+          bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+        }
+        const fileObj = { name: file.name, dataBase64: btoa(bin) };
+        syncStudioUploadedFont(fileObj);
+        currentState.customFont = "";
+        if (customFontInput) customFontInput.value = "";
+        currentState.font = "custom";
+        applyFont("custom");
+        if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.local) {
+          chrome.storage.local.set({ customFontFile: fileObj }, () => saveState(currentState));
+        } else {
+          saveState(currentState);
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    });
+  }
+
+  if (removeFontBtn) {
+    removeFontBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      syncStudioUploadedFont(null);
+      if (!currentState.customFont && currentState.font === "custom") {
+        currentState.font = "estedad";
+      }
+      applyFont(currentState.font || "estedad");
+      if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.local) {
+        chrome.storage.local.remove("customFontFile", () => saveState(currentState));
+      } else {
+        saveState(currentState);
+      }
     });
   }
 }
@@ -539,11 +827,13 @@ function buildSitesList() {
   const isMasterOn = currentState.masterEnabled !== false;
 
   SITES.forEach((site) => {
-    const enabled = isMasterOn && currentState.sites[site.host] !== false;
+    const permitted = hasSitePermission(site);
+    const enabled = isMasterOn && currentState.sites[site.host] !== false && permitted;
     const card = document.createElement("div");
     card.className = "platform-card" + (enabled ? " active" : " dim");
     card.dataset.host = site.host;
     card.style.setProperty("--site-color", site.color);
+    if (site.gradient) card.style.setProperty("--site-bg", site.gradient);
 
     const info = document.createElement("div");
     info.className = "platform-brand";
@@ -577,7 +867,7 @@ function buildSitesList() {
 
     const input = document.createElement("input");
     input.type = "checkbox";
-    input.checked = currentState.sites[site.host] !== false;
+    input.checked = currentState.sites[site.host] !== false && permitted;
     input.disabled = !isMasterOn;
 
     const slider = document.createElement("span");
@@ -588,6 +878,27 @@ function buildSitesList() {
     makeToggleDraggable(toggle);
 
     input.addEventListener("change", () => {
+      if (input.checked && site.optional && site.origins && typeof chrome !== "undefined" && chrome.permissions) {
+        chrome.permissions.request({ origins: site.origins }, (granted) => {
+          if (!granted) {
+            input.checked = false;
+            card.classList.remove("active");
+            card.classList.add("dim");
+            return;
+          }
+          site.origins.forEach((o) => grantedOrigins.add(o));
+          currentState.sites[site.host] = true;
+          if (site.altHost) currentState.sites[site.altHost] = true;
+          card.classList.add("active");
+          card.classList.remove("dim");
+          saveState(currentState);
+          updateSitesCount();
+          chrome.runtime.sendMessage({ type: "SYNC_OPTIONAL_SCRIPTS", injectSiteId: site.siteId }, () => {
+            void chrome.runtime.lastError;
+          });
+        });
+        return;
+      }
       currentState.sites[site.host] = input.checked;
       if (site.altHost) {
         currentState.sites[site.altHost] = input.checked;
@@ -606,7 +917,7 @@ function buildSitesList() {
 
 function updateSitesCount() {
   const isMasterOn = currentState.masterEnabled !== false;
-  const n = SITES.filter((s) => currentState.sites[s.host] !== false).length;
+  const n = SITES.filter((s) => currentState.sites[s.host] !== false && hasSitePermission(s)).length;
   if (masterStatusLabel) {
     masterStatusLabel.textContent = isMasterOn ? t.activeN(n, SITES.length) : (lang === "fa" ? "غیرفعال" : "Disabled");
     masterStatusLabel.classList.toggle("on", isMasterOn);
@@ -638,12 +949,28 @@ function setupSeg(segEl, onPick) {
   });
 }
 
+function syncThemeUI(themePref) {
+  const active = resolveTheme(themePref || "auto");
+  applyTheme(themePref || "auto");
+  if (themeSeg) {
+    themeSeg.querySelectorAll(".seg-item").forEach(b => b.classList.toggle("active", b.dataset.value === active));
+  }
+}
+
 setupSeg(themeSeg, (val) => {
   applyTheme(val);
   currentState.theme = val;
   themeSeg.querySelectorAll(".seg-item").forEach(b => b.classList.toggle("active", b.dataset.value === val));
   saveState(currentState);
 });
+
+if (window.matchMedia) {
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+    if ((currentState.theme || "auto") === "auto") {
+      syncThemeUI("auto");
+    }
+  });
+}
 
 setupSeg(langSeg, (val) => {
   currentState.lang = val;
@@ -657,12 +984,8 @@ setupSeg(langSeg, (val) => {
 
 /* ---------- Initialization ---------- */
 function finishInit() {
-  // Theme
-  const theme = currentState.theme || "auto";
-  applyTheme(theme);
-  if (themeSeg) {
-    themeSeg.querySelectorAll(".seg-item").forEach(b => b.classList.toggle("active", b.dataset.value === theme));
-  }
+  // Theme (auto resolves to system preference on first install)
+  syncThemeUI(currentState.theme || "auto");
 
   // Language
   lang = resolveLang(currentState.lang || "auto");
@@ -676,24 +999,46 @@ function finishInit() {
   if (customFontInput && currentState.customFont) {
     customFontInput.value = currentState.customFont;
   }
-  applyFont(currentState.font || "vazirmatn");
-  applyMetrics(currentState.fontSize || 15, currentState.lineHeight || 1.8);
+  applyFont(currentState.font || "estedad");
+  applyMetrics(currentState.fontSize || 15, currentState.lineHeight || 1.8, currentState.fontWeight || 400);
 
   updateSitesUI();
   initFontGrid();
+  if (location.hash === "#custom-font" && uploadFontBtn) {
+    const customCard = document.getElementById("customFontCard");
+    setTimeout(() => {
+      if (customCard) {
+        customCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        customCard.classList.add("is-highlighted");
+        setTimeout(() => customCard.classList.remove("is-highlighted"), 2600);
+      }
+      uploadFontBtn.focus();
+    }, 120);
+  }
+  document.querySelectorAll("[data-tick]").forEach((el) => {
+    el.textContent = formatLocaleDigits(el.dataset.tick);
+  });
 }
 
 function init() {
   if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.local) {
-    chrome.storage.local.get("state", (data) => {
+    chrome.storage.local.get(["state", "customFontFile"], (data) => {
       currentState = data.state || defaultState();
+      syncStudioUploadedFont(data.customFontFile || null);
       if (!currentState.sites) currentState.sites = {};
       SITES.forEach((s) => {
         if (currentState.sites[s.host] === undefined) {
           currentState.sites[s.host] = true;
         }
       });
-      finishInit();
+      if (chrome.permissions && chrome.permissions.getAll) {
+        chrome.permissions.getAll((perms) => {
+          grantedOrigins = new Set((perms && perms.origins) || []);
+          finishInit();
+        });
+      } else {
+        finishInit();
+      }
     });
   } else {
     currentState = defaultState();
@@ -703,13 +1048,18 @@ function init() {
 
 if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.onChanged) {
   chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === "local" && changes.customFontFile) {
+      syncStudioUploadedFont(changes.customFontFile.newValue || null);
+      applyFont(currentState.font || "estedad");
+    }
     if (area === "local" && changes.state) {
       currentState = changes.state.newValue;
+      syncThemeUI(currentState.theme || "auto");
       if (customFontInput && currentState.customFont !== undefined) {
         customFontInput.value = currentState.customFont;
       }
-      applyFont(currentState.font || "vazirmatn");
-      applyMetrics(currentState.fontSize || 15, currentState.lineHeight || 1.8);
+      applyFont(currentState.font || "estedad");
+      applyMetrics(currentState.fontSize || 15, currentState.lineHeight || 1.8, currentState.fontWeight || 400);
       updateSitesUI();
     }
   });

@@ -15,7 +15,7 @@
         <div class="brand-text">
           <div class="brand-title-line">
             <h1 data-i18n="name">RustChin</h1>
-            <span class="ver" id="versionBadge">v1.4.2</span>
+            <span class="ver" id="versionBadge">v1.5.0</span>
           </div>
           <div class="subtitle" data-i18n="subtitle">RTL &amp; Persian Fonts for AI chat</div>
         </div>
@@ -24,19 +24,16 @@
       <span class="master-label" id="masterLabel" data-i18n="enable" hidden>Enabled</span>
 
       <div class="header-actions">
-        <button type="button" class="btn-icon" id="openDashboardBtn" title="Settings &amp; Dashboard" aria-label="Settings">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><g><circle cx="12" cy="12" r="3"/><path d="M13.8 2.2C13.4 2 12.9 2 12 2s-1.4 0-1.8.2c-.5.2-.9.6-1.1 1.1-.1.2-.1.5-.2.9-.1.6-.4 1.1-.9 1.4-.5.3-1.1.3-1.6 0-.3-.2-.6-.3-.8-.3-.5-.1-1.1.1-1.5.4-.3.2-.6.6-1 1.4-.5.8-.7 1.2-.8 1.6-.1.5.1 1.1.4 1.5.1.2.3.4.7.6.5.3.8.8.8 1.4s-.3 1.1-.8 1.4c-.3.2-.5.4-.7.6-.3.4-.5 1-.4 1.5.1.4.3.8.8 1.6.5.8.7 1.2 1 1.4.4.3 1 .5 1.5.4.2 0 .5-.1.8-.3.5-.3 1.1-.3 1.6 0 .5.3.8.8.9 1.4.1.4.1.7.2.9.2.5.6.9 1.1 1.1.4.2.9.2 1.8.2s1.4 0 1.8-.2c.5-.2.9-.6 1.1-1.1.1-.2.1-.5.2-.9.1-.6.4-1.1.9-1.4.5-.3 1.1-.3 1.6 0 .3.2.6.3.8.3.5.1 1.1-.1 1.5-.4.3-.2.6-.6 1-1.4.5-.8.7-1.2.8-1.6.1-.5-.1-1.1-.4-1.5-.1-.2-.3-.4-.7-.6-.5-.3-.8-.8-.8-1.4s.3-1.1.8-1.4c.3-.2.5-.4.7-.6.3-.4.5-1 .4-1.5-.1-.4-.3-.8-.8-1.6-.5-.8-.7-1.2-1-1.4-.4-.3-1-.5-1.5-.4-.2 0-.5.1-.8.3-.5.3-1.1.3-1.6 0-.5-.3-.8-.8-.9-1.4-.1-.4-.1-.7-.2-.9-.2-.5-.6-.9-1.1-1.1z"/></g></svg>
+        <button type="button" class="btn-icon" id="openDashboardBtn" title="Settings &amp; Dashboard" data-i18n-title="dashboardTitle" aria-label="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><g><circle cx="12" cy="12" r="3"/><path d="M13.8 2.2C13.4 2 12.9 2 12 2s-1.4 0-1.8.2c-.5.2-.9.6-1.1 1.1-.1.2-.1.5-.2.9-.1.6-.4 1.1-.9 1.4-.5.3-1.1.3-1.6 0-.3-.2-.6-.3-.8-.3-.5-.1-1.1.1-1.5.4-.3.2-.6.6-1 1.4-.5.8-.7 1.2-.8 1.6-.1.5.1 1.1.4 1.5.1.2.3.4.7.6.5.3.8.8.8 1.4s-.3 1.1-.8 1.4c-.3.2-.5.4-.7.6-.3.4-.5 1-.4 1.5.1.4.3.8.8 1.6.5.8.7 1.2 1 1.4.4.3 1 .5 1.5.4.2 0 .5-.1.8-.3.5-.3 1.1-.3 1.6 0 .5.3.8.8.9 1.4.1.4.1.7.2.9.2.5.6.9 1.1 1.1.4.2.9.2 1.8.2s1.4 0 1.8-.2c.5-.2.9-.6 1.1-1.1.1-.2.1-.5.2-.9.1-.6.4-1.1.9-1.4.5-.3 1.1-.3 1.6 0 .3.2.6.3.8.3.5.1 1.1-.1 1.5-.4.3-.2.6-.6 1-1.4.5-.8.7-1.2.8-1.6.1-.5-.1-1.1-.4-1.5-.1-.2-.3-.4-.7-.6-.5-.3-.8-.8-.8-1.4s.3-1.1.8-1.4c.3-.2.5-.4.7-.6.3-.4.5-1 .4-1.5-.1-.4-.3-.8-.8-1.6-.5-.8-.7-1.2-1-1.4-.4-.3-1-.5-1.5-.4-.2 0-.5.1-.8.3-.5.3-1.1.3-1.6 0-.5-.3-.8-.8-.9-1.4-.1-.4-.1-.7-.2-.9-.2-.5-.6-.9-1.1-1.1z"/></g></svg>
         </button>
 
         <div class="seg" id="themeSeg" role="tablist" aria-label="Theme">
-          <button type="button" class="seg-btn" data-value="auto" title="Auto">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><g><path d="M3 14V6C3 4.34315 4.34315 3 6 3H18C19.6569 3 21 4.34315 21 6V14C21 15.6569 19.6569 17 18 17H6C4.34315 17 3 15.6569 3 14Z"/><path d="M10 21H14M12 17V21" stroke-linecap="round"/></g></svg>
+          <button type="button" class="seg-btn" data-value="light" title="Light" data-i18n-title="themeLightTitle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><g><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5"/></g></svg>
           </button>
-          <button type="button" class="seg-btn" data-value="light" title="Light">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><g><circle cx="12" cy="12" r="5"/><path d="M12 2V4M12 20V22M4 12L2 12M22 12L20 12M19.778 4.222L17.556 6.254M4.222 4.222L6.444 6.254M6.444 17.556L4.222 19.778M19.778 19.778L17.556 17.556" stroke-linecap="round"/></g></svg>
-          </button>
-          <button type="button" class="seg-btn" data-value="dark" title="Dark">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></g></svg>
+          <button type="button" class="seg-btn" data-value="dark" title="Dark" data-i18n-title="themeDarkTitle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><g><path d="M19.2 14.2A7.7 7.7 0 0 1 9.8 4.8a7.7 7.7 0 1 0 9.4 9.4Z"/></g></svg>
           </button>
         </div>
 
@@ -51,8 +48,8 @@
     <div class="controls-row font-row">
       <div class="controls-left">
         <div class="seg seg-text" id="dirModeSeg" role="tablist" aria-label="RTL Mode">
-          <button type="button" class="seg-btn" data-value="smart" data-i18n="modeSmart" title="Smart: Balanced RTL for mixed text">Smart</button>
-          <button type="button" class="seg-btn" data-value="always" data-i18n="modeAlways" title="Always RTL: Force RTL on any Persian text">Always</button>
+          <button type="button" class="seg-btn" data-value="smart" data-i18n="modeSmart" data-i18n-title="modeSmartTitle" title="Smart: Balanced RTL for mixed text">Smart</button>
+          <button type="button" class="seg-btn" data-value="always" data-i18n="modeAlways" data-i18n-title="modeAlwaysTitle" title="Always RTL: Force RTL on any Persian text">Always</button>
         </div>
         <div class="seg seg-text" id="langSeg" role="tablist" aria-label="Language">
           <button type="button" class="seg-btn" data-value="en">EN</button>
@@ -61,63 +58,68 @@
       </div>
 
       <div class="font-actions">
-        <div class="stepper" id="lineHeightStepper" title="Adjust line height">
-          <button type="button" class="stepper-btn" id="lineHeightDecBtn" aria-label="Decrease line height" title="Tighter lines">−</button>
-          <span class="stepper-val" id="lineHeightVal">1.8</span>
-          <button type="button" class="stepper-btn" id="lineHeightIncBtn" aria-label="Increase line height" title="Airier lines">+</button>
+        <div class="stepper" id="fontWeightStepper" title="Adjust font weight" data-i18n-title="weightTitle">
+          <button type="button" class="stepper-btn" id="fontWeightDecBtn" aria-label="Lighter font weight" title="Lighter weight" data-i18n-title="weightDecTitle">−</button>
+          <span class="stepper-val" id="fontWeightVal">400</span>
+          <button type="button" class="stepper-btn" id="fontWeightIncBtn" aria-label="Bolder font weight" title="Bolder weight" data-i18n-title="weightIncTitle">+</button>
         </div>
-        <div class="font-size-stepper" id="fontSizeStepper" title="Adjust font size">
-          <button type="button" class="stepper-btn" id="fontDecBtn" aria-label="Decrease font size" title="Smaller font">−</button>
-          <span class="stepper-val" id="fontSizeVal">15px</span>
-          <button type="button" class="stepper-btn" id="fontIncBtn" aria-label="Increase font size" title="Larger font">+</button>
+        <div class="stepper" id="lineHeightStepper" title="Adjust line height" data-i18n-title="lhTitle">
+          <button type="button" class="stepper-btn" id="lineHeightDecBtn" aria-label="Decrease line height" title="Tighter lines" data-i18n-title="lhDecTitle">−</button>
+          <span class="stepper-val" id="lineHeightVal">1.8</span>
+          <button type="button" class="stepper-btn" id="lineHeightIncBtn" aria-label="Increase line height" title="Airier lines" data-i18n-title="lhIncTitle">+</button>
+        </div>
+        <div class="font-size-stepper" id="fontSizeStepper" title="Adjust font size" data-i18n-title="fsTitle">
+          <button type="button" class="stepper-btn" id="fontDecBtn" aria-label="Decrease font size" title="Smaller font" data-i18n-title="fsDecTitle">−</button>
+          <span class="stepper-val" id="fontSizeVal">15</span>
+          <button type="button" class="stepper-btn" id="fontIncBtn" aria-label="Increase font size" title="Larger font" data-i18n-title="fsIncTitle">+</button>
         </div>
         <div class="font-picker-wrapper" id="fontPicker">
           <button type="button" class="font-picker-btn" id="fontPickerBtn" aria-haspopup="listbox" aria-expanded="false">
-            <span class="font-picker-current font-vazir" id="fontPickerCurrent">وزیرمتن</span>
-            <svg class="font-picker-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            <span class="font-picker-current font-estedad" id="fontPickerCurrent">استعداد</span>
+            <svg class="font-picker-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 9.6 12 15.2l5.6-5.6"/></svg>
           </button>
           <div class="font-dropdown" id="fontDropdown" role="listbox" aria-label="Choose font">
-            <div class="font-option active" data-value="vazirmatn" role="option" aria-selected="true">
-              <div class="font-opt-main">
-                <span class="font-opt-fa font-vazir">وزیرمتن</span>
-                <span class="font-opt-en">Vazirmatn</span>
-              </div>
-              <span class="font-opt-badge" data-i18n="badgeStandard">Standard</span>
-            </div>
-            <div class="font-option" data-value="estedad" role="option" aria-selected="false">
+            <div class="font-option active" data-value="estedad" role="option" aria-selected="true">
               <div class="font-opt-main">
                 <span class="font-opt-fa font-estedad">استعداد</span>
                 <span class="font-opt-en">Estedad</span>
               </div>
-              <span class="font-opt-badge" data-i18n="badgeModern">Modern</span>
+            </div>
+            <div class="font-option" data-value="vazirmatn" role="option" aria-selected="false">
+              <div class="font-opt-main">
+                <span class="font-opt-fa font-vazir">وزیرمتن</span>
+                <span class="font-opt-en">Vazirmatn</span>
+              </div>
             </div>
             <div class="font-option" data-value="sahel" role="option" aria-selected="false">
               <div class="font-opt-main">
                 <span class="font-opt-fa font-sahel">ساحل</span>
                 <span class="font-opt-en">Sahel</span>
               </div>
-              <span class="font-opt-badge" data-i18n="badgeClean">Clean</span>
             </div>
             <div class="font-option" data-value="arad" role="option" aria-selected="false">
               <div class="font-opt-main">
                 <span class="font-opt-fa font-arad">آراد</span>
                 <span class="font-opt-en">Arad</span>
               </div>
-              <span class="font-opt-badge" data-i18n="badgeGeometric">Geometric</span>
             </div>
             <div class="font-option" data-value="mikhak" role="option" aria-selected="false">
               <div class="font-opt-main">
                 <span class="font-opt-fa font-mikhak">میخک</span>
                 <span class="font-opt-en">Mikhak</span>
               </div>
-              <span class="font-opt-badge" data-i18n="badgeCasual">Casual</span>
+            </div>
+            <div class="font-option" data-value="dastkhat" role="option" aria-selected="false">
+              <div class="font-opt-main">
+                <span class="font-opt-fa font-dastkhat">دستخط</span>
+                <span class="font-opt-en">Dastkhat</span>
+              </div>
             </div>
             <div class="font-option" data-value="custom" role="option" aria-selected="false">
               <div class="font-opt-main">
                 <span class="font-opt-fa" id="customFontNameDisplay">فونت دلخواه</span>
                 <span class="font-opt-en">Custom Font</span>
               </div>
-              <span class="font-opt-badge" data-i18n="badgeCustom">Custom</span>
             </div>
           </div>
         </div>
@@ -131,15 +133,26 @@
     <div class="sites">
       <div class="sites-head">
         <div class="section-title" data-i18n="supported">Supported sites</div>
-        <a href="https://rust-chin.ir/feedback?category=platform" id="requestSiteLink" class="request-site-btn" title="Suggest a new AI site" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 5v14M5 12h14"/>
-          </svg>
-          <span data-i18n="requestSite">Request site</span>
-        </a>
+        <div class="sites-actions">
+          <button type="button" id="enableAllSitesBtn" class="enable-all-sites-btn" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 13l4 4L19 7"/>
+            </svg>
+            <span id="enableAllSitesLabel">Enable all (21)</span>
+          </button>
+          <a href="https://rust-chin.ir/feedback?category=platform" id="requestSiteLink" class="request-site-btn" title="Suggest a new AI site" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            <span data-i18n="requestSite">Request site</span>
+          </a>
+        </div>
       </div>
       <div class="sites-body">
         <div id="sitesList"></div>
+        <div class="sites-scrollbar" id="sitesScrollbar" aria-hidden="true" hidden>
+          <div class="sites-scroll-thumb" id="sitesScrollThumb"></div>
+        </div>
         <div class="sites-lock" id="sitesLock" hidden>
           <span class="sites-lock-text" data-i18n="enableMasterFirst">Enable RustChin to manage individual sites</span>
         </div>
@@ -148,10 +161,10 @@
 
     <!-- Compact Footer -->
     <div class="footer">
-      <span class="zero-badge" title="RustChin never reads, stores, or transmits your conversations.">
-        <svg class="zero-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 2L4 6V12.5C4 17.5 7.4 21.2 12 22C16.6 21.2 20 17.5 20 12.5V6L12 2Z"/>
-          <path d="M9 12L11 14L15 10"/>
+      <span class="zero-badge" title="RustChin never reads, stores, or transmits your conversations." data-i18n-title="zeroDataTitle">
+        <svg class="zero-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2.6 4.6 5.6v5.9c0 4.65 3.15 7.9 7.4 9.5 4.25-1.6 7.4-4.85 7.4-9.5V5.6Z"/>
+          <path d="m8.9 12.1 2.1 2.15 4.25-4.45"/>
         </svg>
         <span data-i18n="zeroData">Zero data collected</span>
       </span>
@@ -189,16 +202,21 @@
           </a>
         </div>
         <a href="#" id="reportLink" class="footer-btn" title="Send feedback" aria-label="Feedback" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <g>
-              <path d="M9 8.5V6.5C9 4.843 10.343 3.5 12 3.5C13.657 3.5 15 4.843 15 6.5V8.5"/>
-              <path d="M6 12.5C6 9.186 8.686 6.5 12 6.5C15.314 6.5 18 9.186 18 12.5V14.5C18 17.814 15.314 20.5 12 20.5C8.686 20.5 6 17.814 6 14.5V12.5Z"/>
-              <path d="M4 7.5L7 9.5"/>
-              <path d="M4 13.5H7"/>
-              <path d="M4 19.5L7 17.5"/>
-              <path d="M20 7.5L17 9.5"/>
-              <path d="M20 13.5H17"/>
-              <path d="M20 19.5L17 17.5"/>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+            <g class="rc-i-bug">
+              <path class="rc-i-bug-l1" d="M4.3 9.2 7.3 10.5"/>
+              <path class="rc-i-bug-r1" d="M19.7 9.2 16.7 10.5"/>
+              <path class="rc-i-bug-l2" d="M3.4 13.6h3.8"/>
+              <path class="rc-i-bug-r2" d="M20.6 13.6h-3.8"/>
+              <path class="rc-i-bug-l3" d="M4.5 17.8 7.5 16.4"/>
+              <path class="rc-i-bug-r3" d="M19.5 17.8 16.5 16.4"/>
+              <g class="rc-i-bug-body">
+                <path class="rc-i-bug-ant-l" d="M8.6 3.8 10.1 5.3"/>
+                <path class="rc-i-bug-ant-r" d="M15.4 3.8 13.9 5.3"/>
+                <path d="M9 7.4v-.6a3 3 0 0 1 6 0v.6"/>
+                <rect x="7.2" y="7.4" width="9.6" height="12.4" rx="4.8"/>
+                <path d="M7.5 10.8h9M12 10.8v8.8"/>
+              </g>
             </g>
           </svg>
         </a>

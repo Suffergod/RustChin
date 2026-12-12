@@ -25,8 +25,128 @@ const SUPPORTED_SITES = [
   "duck.ai",
   "t3.chat",
   "kimi.com",
-  "kimi.ai"
+  "kimi.ai",
+  "app.infinall.ai",
+  "chat.mistral.ai",
+  "openrouter.ai",
+  "manus.im",
+  "www.meta.ai",
+  "meta.ai",
+  "arena.ai",
+  "lmarena.ai",
+  "lovable.dev",
+  "bolt.new",
+  "v0.app",
+  "v0.dev",
+  "app.base44.com",
+  "base44.com",
+  "app.emergent.sh",
+  "emergent.sh",
+  "www.genspark.ai",
+  "genspark.ai",
+  "felo.ai",
+  "consensus.app",
+  "monica.im",
+  "www.getmerlin.in",
+  "getmerlin.in",
+  "pi.ai",
+  "character.ai",
+  "scite.ai",
+  "sider.ai",
+  "flow.google.com"
 ];
+
+const OPTIONAL_SCRIPTS = [
+  { id: "infinall",   matches: ["https://app.infinall.ai/*"],                                                  js: ["core/engine.js", "sites/infinall.js"] },
+  { id: "mistral",    matches: ["https://chat.mistral.ai/*"],                                                  js: ["core/engine.js", "sites/mistral.js"] },
+  { id: "openrouter", matches: ["https://openrouter.ai/*"],                                                    js: ["core/engine.js", "sites/openrouter.js"] },
+  { id: "manus",      matches: ["https://manus.im/*", "https://*.manus.im/*"],                                 js: ["core/engine.js", "sites/manus.js"] },
+  { id: "meta",       matches: ["https://www.meta.ai/*", "https://meta.ai/*"],                                 js: ["core/engine.js", "sites/meta.js"] },
+  { id: "arena",      matches: ["https://arena.ai/*", "https://*.arena.ai/*", "https://lmarena.ai/*", "https://*.lmarena.ai/*"], js: ["core/engine.js", "sites/arena.js"] },
+  { id: "lovable",    matches: ["https://lovable.dev/*", "https://*.lovable.dev/*"],                           js: ["core/engine.js", "sites/lovable.js"] },
+  { id: "bolt",       matches: ["https://bolt.new/*", "https://*.bolt.new/*"],                                 js: ["core/engine.js", "sites/bolt.js"] },
+  { id: "v0",         matches: ["https://v0.app/*", "https://v0.dev/*"],                                       js: ["core/engine.js", "sites/v0.js"] },
+  { id: "base44",     matches: ["https://app.base44.com/*", "https://base44.com/*"],                           js: ["core/engine.js", "sites/base44.js"] },
+  { id: "emergent",   matches: ["https://app.emergent.sh/*", "https://emergent.sh/*"],                         js: ["core/engine.js", "sites/emergent.js"] },
+  { id: "genspark",   matches: ["https://www.genspark.ai/*", "https://genspark.ai/*"],                         js: ["core/engine.js", "sites/genspark.js"] },
+  { id: "felo",       matches: ["https://felo.ai/*", "https://*.felo.ai/*"],                                   js: ["core/engine.js", "sites/felo.js"] },
+  { id: "consensus",  matches: ["https://consensus.app/*", "https://*.consensus.app/*"],                       js: ["core/engine.js", "sites/consensus.js"] },
+  { id: "monica",     matches: ["https://monica.im/*", "https://*.monica.im/*"],                               js: ["core/engine.js", "sites/monica.js"] },
+  { id: "merlin",     matches: ["https://www.getmerlin.in/*", "https://getmerlin.in/*"],                       js: ["core/engine.js", "sites/merlin.js"] },
+  { id: "pi",         matches: ["https://pi.ai/*"],                                                            js: ["core/engine.js", "sites/pi.js"] },
+  { id: "character",  matches: ["https://character.ai/*", "https://*.character.ai/*"],                         js: ["core/engine.js", "sites/character.js"] },
+  { id: "scite",      matches: ["https://scite.ai/*"],                                                         js: ["core/engine.js", "sites/scite.js"] },
+  { id: "sider",      matches: ["https://sider.ai/*"],                                                         js: ["core/engine.js", "sites/sider.js"] },
+  { id: "flow",       matches: ["https://flow.google.com/*"],                                                  js: ["core/engine.js", "sites/flow.js"] }
+];
+
+async function syncOptionalScripts() {
+  if (!chrome.scripting || !chrome.permissions) return;
+  try {
+    const perms = await chrome.permissions.getAll();
+    const granted = new Set(perms.origins || []);
+    const existing = await chrome.scripting.getRegisteredContentScripts();
+    const existingIds = new Set(existing.map((s) => s.id));
+
+    const toRegister = [];
+    const toUnregister = [];
+
+    for (const item of OPTIONAL_SCRIPTS) {
+      const scriptId = "rc-" + item.id;
+      const allowedMatches = item.matches.filter((m) => granted.has(m));
+      if (allowedMatches.length > 0) {
+        if (!existingIds.has(scriptId)) {
+          toRegister.push({
+            id: scriptId,
+            matches: allowedMatches,
+            js: item.js,
+            runAt: "document_idle",
+            persistAcrossSessions: true
+          });
+        }
+      } else if (existingIds.has(scriptId)) {
+        toUnregister.push(scriptId);
+      }
+    }
+
+    if (toUnregister.length > 0) {
+      await chrome.scripting.unregisterContentScripts({ ids: toUnregister }).catch(() => {});
+    }
+    if (toRegister.length > 0) {
+      await chrome.scripting.registerContentScripts(toRegister).catch(() => {});
+    }
+  } catch (_) {}
+}
+
+async function injectAllOptionalSites() {
+  if (!chrome.scripting || !chrome.permissions) return;
+  try {
+    const perms = await chrome.permissions.getAll();
+    const granted = new Set(perms.origins || []);
+    for (const item of OPTIONAL_SCRIPTS) {
+      const allowedMatches = item.matches.filter((m) => granted.has(m));
+      if (allowedMatches.length > 0) {
+        await injectOptionalSite(item.id);
+      }
+    }
+  } catch (_) {}
+}
+
+async function injectOptionalSite(siteId) {
+  if (!chrome.scripting) return;
+  const item = OPTIONAL_SCRIPTS.find((s) => s.id === siteId);
+  if (!item) return;
+  try {
+    const tabs = await chrome.tabs.query({ url: item.matches });
+    for (const tab of tabs) {
+      if (!tab.id) continue;
+      chrome.scripting.executeScript({
+        target: { tabId: tab.id },
+        files: item.js
+      }).catch(() => {});
+    }
+  } catch (_) {}
+}
 
 const ICONS = {
   on: {
@@ -44,7 +164,7 @@ const ICONS = {
 function defaultState() {
   const sites = {};
   SUPPORTED_SITES.forEach((host) => { sites[host] = true; });
-  return { masterEnabled: true, sites, theme: "auto", lang: "auto", font: "vazirmatn", fontSize: 15, lineHeight: 1.8, customFont: "", dirMode: "smart" };
+  return { masterEnabled: true, sites, theme: "auto", lang: "auto", font: "estedad", fontSize: 15, lineHeight: 1.8, fontWeight: 400, customFont: "", dirMode: "smart" };
 }
 
 function isEnabled(state) {
@@ -87,6 +207,7 @@ chrome.runtime.onInstalled.addListener((details) => {
   if (details.reason === "install") {
     chrome.tabs.create({ url: "https://rust-chin.ir/welcome" });
   }
+  syncOptionalScripts();
 });
 
 // Where the uninstall survey lives. Set on every service worker start rather
@@ -112,8 +233,41 @@ chrome.runtime.setUninstallURL(
 // exactly this and was never called. Both hooks are here on purpose: onStartup
 // covers a profile launch, and the bare call covers a service worker that
 // wakes on its own mid-session.
-chrome.runtime.onStartup.addListener(syncActionIcon);
+chrome.runtime.onStartup.addListener(() => {
+  syncActionIcon();
+  syncOptionalScripts();
+});
 syncActionIcon();
+syncOptionalScripts();
+
+if (chrome.permissions && chrome.permissions.onAdded) {
+  chrome.permissions.onAdded.addListener(async (addedPerms) => {
+    const addedOrigins = new Set((addedPerms && addedPerms.origins) || []);
+    if (addedOrigins.size > 0) {
+      chrome.storage.local.get("state", (data) => {
+        const state = data.state || defaultState();
+        if (!state.sites) state.sites = {};
+        for (const item of OPTIONAL_SCRIPTS) {
+          if (item.matches.some((m) => addedOrigins.has(m))) {
+            item.matches.forEach((m) => {
+              const host = m.replace(/^https:\/\/(\*\.)?/, "").replace(/\/\*$/, "");
+              if (host) state.sites[host] = true;
+            });
+          }
+        }
+        chrome.storage.local.set({ state }, () => {
+          updateActionIcon(state);
+        });
+      });
+    }
+    await syncOptionalScripts();
+    for (const item of OPTIONAL_SCRIPTS) {
+      if (item.matches.some((m) => addedOrigins.has(m))) {
+        injectOptionalSite(item.id);
+      }
+    }
+  });
+}
 
 // Keyboard shortcut listener (Alt+Shift+X) to toggle input direction in the active tab.
 chrome.commands.onCommand.addListener((command) => {
@@ -141,6 +295,18 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       }
     });
     sendResponse({ ok: true });
+  } else if (message.type === "SYNC_OPTIONAL_SCRIPTS") {
+    syncOptionalScripts().then(() => {
+      if (message.injectAll) {
+        return injectAllOptionalSites();
+      }
+      if (message.injectSiteId) {
+        return injectOptionalSite(message.injectSiteId);
+      }
+    }).finally(() => {
+      sendResponse({ ok: true });
+    });
+    return true;
   } else if (message.type === "TOGGLE_INPUT_DIRECTION") {
     chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
       if (tabs[0] && tabs[0].id) {

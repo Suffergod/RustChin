@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$OutputDir = (Join-Path (Split-Path -Parent $PSScriptRoot) "releases"),
     [switch]$SkipFirefox
 )
@@ -91,7 +91,7 @@ if (-not $SkipFirefox) {
     $geckoSettings = [ordered]@{
         gecko = [ordered]@{
             id = "rustchin@rust-chin.ir"
-            strict_min_version = "140.0"
+            strict_min_version = "142.0"
             data_collection_permissions = [ordered]@{
                 required = @("none")
             }
@@ -102,6 +102,22 @@ if (-not $SkipFirefox) {
     $fxJson = $fxManifestObj | ConvertTo-Json -Depth 12
     $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
     [System.IO.File]::WriteAllText((Join-Path $fxStaging "manifest.json"), $fxJson + "`n", $utf8NoBom)
+
+    # Firefox AMO enforces <= 45/50 chars on manifest `name` while Chrome allows 75.
+    $fxShortNames = @{
+        "en" = "RustChin راست‌چین | Persian RTL & AI Fonts"
+        "fa" = "راست‌چین (RustChin) | فونت فارسی هوش مصنوعی"
+        "ar" = "RustChin | محاذاة عربية RTL وخطوط للذكاء"
+    }
+    foreach ($loc in $fxShortNames.Keys) {
+        $msgPath = Join-Path $fxStaging "_locales\$loc\messages.json"
+        if (Test-Path $msgPath) {
+            $msgObj = [System.IO.File]::ReadAllText($msgPath, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+            $msgObj.appName.message = $fxShortNames[$loc]
+            $msgJson = $msgObj | ConvertTo-Json -Depth 6
+            [System.IO.File]::WriteAllText($msgPath, $msgJson + "`n", $utf8NoBom)
+        }
+    }
 
     New-PosixZip $fxStaging $fxZip
     Remove-Item $fxStaging -Recurse -Force

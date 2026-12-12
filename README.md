@@ -9,19 +9,27 @@
 <h1 align="center">راست‌چین | RustChin</h1>
 
 <p align="center">
-  <b>راست‌چین‌سازی هوشمند، ۱۵ سرویس هوش مصنوعی، ۵ فونت متغیر فارسی و شماره‌گذاری خودکار</b><br>
-  سبک، پرسرعت، کاملاً متن‌باز و با امنیت ۱۰۰٪ بدون ارسال حتی یک بایت داده.
+  <b>راست‌چین‌سازی هوشمند، پشتیبانی از ۳۶ پلتفرم هوش مصنوعی (چت‌جی‌پی‌تی، جمنای، کلاود، دیپ‌سیک و...)، ۶ فونت متغیر فارسی، تنظیم وزن فونت و آپلود فونت دلخواه</b><br>
+  سبک، پرسرعت، کاملاً متن‌باز و بدون ارسال حتی یک بایت داده.
+</p>
+
+<p align="center">
+  <sub>Open-source Chrome &amp; Firefox extension for clean Persian RTL layout (also supporting Arabic, Urdu &amp; Kurdish), tables, code isolation, 6 variable Persian fonts, weight control (100–900), and <b>custom local font upload (.woff2 / .ttf)</b> across 36 AI platforms.</sub>
 </p>
 
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/rustchin-persian-rtl-vazi/mhmnoojpobfgkpdkdmaaejiimolgagck">
     <img src="https://img.shields.io/badge/Chrome_Web_Store-Install-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Install from Chrome Web Store">
   </a>
+  <a href="https://addons.mozilla.org/en-US/firefox/addon/rustchin/">
+    <img src="https://img.shields.io/badge/Firefox_Add--ons-Install-FF7139?style=for-the-badge&logo=firefox&logoColor=white" alt="Install on Firefox">
+  </a>
 </p>
 
 <p align="center">
   <a href="https://rust-chin.ir/"><img src="https://img.shields.io/badge/website-rust--chin.ir-blueviolet?style=flat-square" alt="Official Website"></a>
-  <img src="https://img.shields.io/badge/version-1.4.1-blue?style=flat-square" alt="Version 1.4.1">
+  <img src="https://img.shields.io/badge/version-1.5.0-blue?style=flat-square" alt="Version 1.5.0">
+  <img src="https://img.shields.io/badge/platforms-36-0ea5e9?style=flat-square" alt="36 Supported AI Platforms">
   <img src="https://img.shields.io/badge/manifest-v3-orange?style=flat-square" alt="Manifest V3">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="MIT License"></a>
   <a href="PRIVACY.md"><img src="https://img.shields.io/badge/privacy-zero%20data-brightgreen?style=flat-square" alt="Zero Data"></a>
@@ -42,7 +50,7 @@
 - **جهت‌دهی هوشمند:** هر پاراگراف یا پیام بر اساس محتوای خودش به‌طور دقیق راست‌چین می‌شه.
 - **چیدمان صحیح جدول و فهرست:** جدول‌ها با ساختار راست‌چین و عناوین خوانا مرتب شده و لیست‌های ترتیبی به صورت خودکار ارقام فارسی می‌گیرند.
 - **ایزوله‌سازی کد و متون فنی:** بلوک‌های کد (`pre` و `code`) دست‌نخورده و کاملاً چپ‌به‌راست (LTR) باقی می‌مونن.
-- **تایپوگرافی اصیل:** ۵ قلم متغیر فارسی مستقیماً درون افزونه قرار دارن تا متن‌ها با خوانایی بالا نمایش داده بشن.
+- **تایپوگرافی اصیل:** ۶ قلم متغیر فارسی (پیش‌فرض **استعداد**) به همراه آپلود مستقیم فونت شخصی در افزونه قرار دارند تا متن‌ها با خوانایی بالا نمایش داده شوند.
 
 <table>
   <tr>
@@ -72,8 +80,8 @@
       <td align="right">بررسی لحظه‌ای نسبت حروف فارسی به انگلیسی؛ متن‌های ترکیبی و علائم نگارشی مثل نقطه و پرانتز در جای درست قرار می‌گیرند.</td>
     </tr>
     <tr>
-      <td align="right">🎨 <b>۵ فونت متغیر فارسی + فونت دلخواه</b></td>
-      <td align="right">پشتیبانی همزمان از ۵ قلم محبوب: <b>وزیرمتن</b>، <b>استعداد</b>، <b>ساحل</b>، <b>آراد</b> و <b>میخک</b> (وزن ۱۰۰ تا ۹۰۰) به همراه قابلیت انتخاب هر فونت دلخواه نصب‌شده روی سیستم‌عامل (مانند شبنم، صمیم، ایران‌سنس یا بی‌نازنین).</td>
+      <td align="right">🎨 <b>۶ فونت متغیر فارسی + وزن (۱۰۰–۹۰۰) + آپلود فایل فونت</b></td>
+      <td align="right">پشتیبانی از ۶ قلم محبوب با پیش‌فرض <b>استعداد</b>: <b>استعداد</b>، <b>وزیرمتن</b>، <b>دستخط</b>، <b>ساحل</b>، <b>آراد</b> و <b>میخک</b>، کنترل کامل وزن (۱۰۰ تا ۹۰۰)، و <b>آپلود مستقیم فایل فونت (.woff2 / .ttf / .otf)</b> مستقیماً از پاپ‌آپ یا استودیو تایپوگرافی.</td>
     </tr>
     <tr>
       <td align="right">⌨️ <b>کلید میانبر تغییر جهت (Alt+Shift+X)</b></td>
@@ -226,6 +234,32 @@
       <td align="center"><img src="https://img.shields.io/badge/Cyan--Sky-Gradient-0891B2?style=flat-square" alt="Cyan-Sky Gradient"></td>
       <td align="center">✅ سازگار کامل (شامل ادیتور Lexical و پاسخ‌های Markdown)</td>
     </tr>
+    <tr>
+      <td align="right"><img src="icons/infinall.svg" width="20" align="center"> <b>Infinall AI</b></td>
+      <td align="center"><code>app.infinall.ai</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/Violet--Magenta-Gradient-6C4DFF?style=flat-square" alt="Violet-Magenta Gradient"></td>
+      <td align="center">✅ اختیاری (تک‌کلیک) — چت، جداول، کد و سایدبار</td>
+    </tr>
+    <tr><td align="right"><img src="icons/mistral.svg" width="20" align="center"> <b>Mistral (Le Chat)</b></td><td align="center"><code>chat.mistral.ai</code></td><td align="center">نارنجی میسترال</td><td align="center">✅ اختیاری — چت، سایدبار، جدول و حفظ آیکون کد</td></tr>
+    <tr><td align="right"><img src="icons/openrouter.svg" width="20" align="center"> <b>OpenRouter</b></td><td align="center"><code>openrouter.ai</code></td><td align="center">بنفش نیلی</td><td align="center">✅ اختیاری — چت مدل‌ها، سایدبار و جداول</td></tr>
+    <tr><td align="right"><img src="icons/manus.svg" width="20" align="center"> <b>Manus</b></td><td align="center"><code>manus.im</code></td><td align="center">خاکستری تیره</td><td align="center">✅ اختیاری — وظایف، جداول، کد و پیشنهادها</td></tr>
+    <tr><td align="right"><img src="icons/meta.svg" width="20" align="center"> <b>Meta AI</b></td><td align="center"><code>meta.ai</code></td><td align="center">آبی متا</td><td align="center">✅ اختیاری — پیام‌ها، جداول و عایق‌سازی کد</td></tr>
+    <tr><td align="right"><img src="icons/arena.svg" width="20" align="center"> <b>Arena (LMArena)</b></td><td align="center"><code>arena.ai</code></td><td align="center">خاکستری سنگی</td><td align="center">✅ اختیاری — مقایسه مدل‌ها، فرمول و سایدبار</td></tr>
+    <tr><td align="right"><img src="icons/lovable.svg" width="20" align="center"> <b>Lovable</b></td><td align="center"><code>lovable.dev</code></td><td align="center">گرادیانت لاوبل</td><td align="center">✅ اختیاری — چت پروژه، هدر و سایدبار</td></tr>
+    <tr><td align="right"><img src="icons/flow.png" width="20" align="center"> <b>Google Flow</b></td><td align="center"><code>flow.google.com</code></td><td align="center">چندرنگ گوگل</td><td align="center">✅ اختیاری — کادر پرامپت و چیدمان اختصاصی</td></tr>
+    <tr><td align="right"><img src="icons/scite.png" width="20" align="center"> <b>Scite</b></td><td align="center"><code>scite.ai</code></td><td align="center">آبی سایت</td><td align="center">✅ اختیاری — دستیار پژوهشی و منابع علمی</td></tr>
+    <tr><td align="right"><img src="icons/monica.svg" width="20" align="center"> <b>Monica</b></td><td align="center"><code>monica.im</code></td><td align="center">بنفش مونیکا</td><td align="center">✅ اختیاری — چت، جداول راست‌چین و سایدبار</td></tr>
+    <tr><td align="right"><img src="icons/consensus.svg" width="20" align="center"> <b>Consensus</b></td><td align="center"><code>consensus.app</code></td><td align="center">آبی تیره</td><td align="center">✅ اختیاری — پژوهش علمی، بولت سمت راست و جدول</td></tr>
+    <tr><td align="right"><img src="icons/bolt.svg" width="20" align="center"> <b>Bolt.new</b></td><td align="center"><code>bolt.new</code></td><td align="center">آبی بولت</td><td align="center">✅ اختیاری — دستیار ساخت اپ و کادر ورودی</td></tr>
+    <tr><td align="right"><img src="icons/v0.svg" width="20" align="center"> <b>v0</b></td><td align="center"><code>v0.app</code></td><td align="center">مشکی مینیمال</td><td align="center">✅ اختیاری — پیام‌ها، هدر و پیشنهادهای بعدی</td></tr>
+    <tr><td align="right"><img src="icons/base44.svg" width="20" align="center"> <b>Base44</b></td><td align="center"><code>app.base44.com</code></td><td align="center">نارنجی بیس۴۴</td><td align="center">✅ اختیاری — چت و عنوان پروژه</td></tr>
+    <tr><td align="right"><img src="icons/emergent.svg" width="20" align="center"> <b>Emergent</b></td><td align="center"><code>app.emergent.sh</code></td><td align="center">سبز زمردی</td><td align="center">✅ اختیاری — چت و باکس پرسش‌های ایجنت</td></tr>
+    <tr><td align="right"><img src="icons/genspark.svg" width="20" align="center"> <b>Genspark</b></td><td align="center"><code>genspark.ai</code></td><td align="center">آبی جنسپارک</td><td align="center">✅ اختیاری — پاسخ‌ها، پروژه و پیشنهادها</td></tr>
+    <tr><td align="right"><img src="icons/felo.svg" width="20" align="center"> <b>Felo</b></td><td align="center"><code>felo.ai</code></td><td align="center">فیروزه‌ای فلو</td><td align="center">✅ اختیاری — پژوهش، تیترها و سوالات بعدی</td></tr>
+    <tr><td align="right"><img src="icons/merlin.svg" width="20" align="center"> <b>Merlin</b></td><td align="center"><code>getmerlin.in</code></td><td align="center">بنفش مرلین</td><td align="center">✅ اختیاری — چت، جداول و هدر</td></tr>
+    <tr><td align="right"><img src="icons/pi.svg" width="20" align="center"> <b>Pi</b></td><td align="center"><code>pi.ai</code></td><td align="center">سبز پای</td><td align="center">✅ اختیاری — گفتگو و عناوین سایدبار</td></tr>
+    <tr><td align="right"><img src="icons/sider.png" width="20" align="center"> <b>Sider</b></td><td align="center"><code>sider.ai</code></td><td align="center">گرادیانت سایدر</td><td align="center">✅ اختیاری — چت، جدول راست‌تراز و سایدبار</td></tr>
+    <tr><td align="right"><img src="icons/character.svg" width="20" align="center"> <b>Character.AI</b></td><td align="center"><code>character.ai</code></td><td align="center">ذغالی تیره</td><td align="center">✅ اختیاری — پیام‌های فارسی در چت شخصیت‌ها</td></tr>
   </tbody>
 </table>
 
@@ -236,7 +270,7 @@
 تمامی قلم‌ها به شکل بسته متغیر (Variable WOFF2 با وزن‌های ۱۰۰ تا ۹۰۰) در افزونه تعبیه شده‌اند و هیچ نیازی به دانلود اضافه یا نصب فونت روی سیستم‌عامل ندارند:
 
 <details open>
-<summary><b>نمایش مشخصات و طراحان ۵ قلم متغیر (کلیک کنید)</b></summary>
+<summary><b>نمایش مشخصات و طراحان ۶ قلم متغیر + فونت دلخواه (کلیک کنید)</b></summary>
 <br>
 
 <table>
@@ -279,6 +313,12 @@
       <td align="right">فرم‌های نرم، روان و بدون زوایای خشک؛ حس محاوره‌ای و دوستانه.</td>
       <td align="center"><a href="https://github.com/aminabedi68/Mikhak">گیت‌هاب</a></td>
     </tr>
+    <tr>
+      <td align="right"><b>دستخط (Dastkhat)</b></td>
+      <td align="right">تیم دستیار</td>
+      <td align="right">تایپوگرافی مدرن با حس تحریری روان و متمایز، مناسب متون فارسی معاصر.</td>
+      <td align="center"><a href="https://github.com/dastyar-io/dastkhat-font">گیت‌هاب</a></td>
+    </tr>
   </tbody>
 </table>
 
@@ -288,9 +328,10 @@
 
 ## روش‌های نصب
 
-### روش اول: نصب مستقیم از کروم وب‌استور (پیشنهادی)
-ساده‌ترین روش با دریافت خودکار به‌روزرسانی‌ها:  
-👉 [**صفحه رسمی افزونه راست‌چین در Chrome Web Store**](https://chromewebstore.google.com/detail/rustchin-persian-rtl-vazi/mhmnoojpobfgkpdkdmaaejiimolgagck)
+### روش اول: نصب مستقیم از کروم وب‌استور و فایرفاکس (پیشنهادی)
+ساده‌ترین روش با دریافت خودکار به‌روزرسانی‌ها:
+- 👉 [**صفحه رسمی افزونه راست‌چین در Chrome Web Store**](https://chromewebstore.google.com/detail/rustchin-persian-rtl-vazi/mhmnoojpobfgkpdkdmaaejiimolgagck)
+- 🦊 [**صفحه رسمی افزونه راست‌چین در Firefox Add-ons**](https://addons.mozilla.org/en-US/firefox/addon/rustchin/)
 
 > [!IMPORTANT]
 > نسخه رسمی افزونه فقط از همین صفحه منتشر می‌شود. هر نسخه دیگری که با نام یا نشان «راست‌چین» منتشر شود، از ما نیست و مورد تأیید و پشتیبانی نیست.
@@ -340,21 +381,21 @@ chrome://extensions
 <details>
 <summary><b>آیا این افزونه پیام‌های من را می‌خواند یا ذخیره می‌کند؟</b></summary>
 <p>
-خیر، به‌هیچ‌وجه. راست‌چین به صورت کاملاً مستقل و لوکال روی مرورگر شما اجرا می‌شود و هیچ ارتباط سروری یا ابزار تحلیلی ندارد. تنها دسترسی‌های افزونه شامل <code>storage</code> برای ذخیره محلی تنظیمات و <code>activeTab</code> برای تشخیص سایت باز شده است.
+خیر، به‌هیچ‌وجه. راست‌چین به صورت کاملاً مستقل و لوکال روی مرورگر شما اجرا می‌شود و هیچ ارتباط سروری یا ابزار تحلیلی ندارد. دسترسی‌های افزونه فقط شامل <code>storage</code> (ذخیره محلی تنظیمات)، <code>activeTab</code> (تشخیص سایت تب فعال) و <code>scripting</code> به‌همراه <code>optional_host_permissions</code> است تا ۲۱ پلتفرم جدید فقط با اجازه مستقیم شما روی همان سایت فعال شوند.
 </p>
 </details>
 
 <details>
 <summary><b>چگونه فونت یا اندازه متن را تغییر دهم؟</b></summary>
 <p>
-روی آیکون افزونه کلیک کنید و از منوی بازشونده فونت، قلم دلخواهتان را انتخاب کنید. همچنین با باز کردن داشبورد (آیکون چرخ‌دنده)، می‌توانید مقیاس فونت و فاصله خطوط را مطابق سلیقه خود شخصی‌سازی کنید.
+روی آیکون افزونه کلیک کنید و از منوی فونت، قلم دلخواهتان (استعداد، وزیرمتن، دستخط، ساحل، آراد، میخک یا آپلود فایل فونت دلخواه از سیستم) را انتخاب کنید. همچنین هم از خود پاپ‌آپ و هم از داشبورد (آیکون چرخ‌دنده)، می‌توانید سایز، فاصله خطوط و وزن فونت (۱۰۰ تا ۹۰۰) را دقیقاً مطابق سلیقه خود تنظیم کنید.
 </p>
 </details>
 
 <details>
 <summary><b>آیا کدهای برنامه‌نویسی راست‌چین می‌شوند؟</b></summary>
 <p>
-خیر. تمام تگ‌های <code>pre</code>، <code>code</code> و فرمول‌های KaTeX با قوانین سخت‌گیرانه ایزوله شده‌اند و همیشه با فونت اختصاصی مونو و جهت چپ‌به‌راست نمایش داده می‌شوند.
+خیر. تمام تگ‌های <code>pre</code>، <code>code</code>، آیکون‌فونت‌های کد (مانند Devicon) و فرمول‌های KaTeX ایزوله شده‌اند و با فونت اصلی خود سایت و جهت چپ‌به‌راست نمایش داده می‌شوند.
 </p>
 </details>
 
@@ -368,24 +409,11 @@ chrome://extensions
 RustChin/
 ├── core/
 │   └── engine.js              # MutationObserver engine, direction detection, DOM isolation
-├── sites/                     # Declarative chatbot targets (15 platforms)
-│   ├── chatgpt.js
-│   ├── claude.js
-│   ├── gemini.js
-│   ├── notebooklm.js
-│   ├── deepseek.js
-│   ├── copilot.js
-│   ├── perplexity.js
-│   ├── poe.js
-│   ├── qwen.js
-│   ├── grok.js
-│   ├── aistudio.js
-│   ├── zai.js
-│   ├── duckai.js
-│   ├── t3.js
-│   └── kimi.js
-├── fonts/                     # Bundled variable font assets (WOFF2)
-├── icons/                     # Brand SVG vectors & Solar UI icons
+├── sites/                     # Declarative chatbot targets (36 platforms: 15 core + 21 optional)
+│   ├── chatgpt.js ... kimi.js # 15 always-on core platforms
+│   └── infinall.js ... character.js # 21 one-click optional platforms
+├── fonts/                     # 6 bundled variable font assets (Estedad, Vazirmatn, Dastkhat, Sahel, Arad, Mikhak)
+├── icons/                     # Official brand vectors & bespoke RustChin UI icons
 ├── popup/                     # Quick action popover with drag-toggles
 ├── options/                   # Full settings studio & typography sandbox
 ├── screenshots/               # Showcase banner & before/after comparisons
@@ -404,6 +432,7 @@ RustChin/
 - **طراحان تایپ‌فیس‌های فارسی:**
   - زنده‌یاد **صابر راستی‌کردار** برای آفرینش ماندگار وزیرمتن و ساحل
   - **امین عابدی** برای خلق قلم‌های نوآورانه استعداد و میخک
+  - **تیم دستیار** برای انتشار فونت متن‌باز دستخط
   - **مصطفی درویشی** برای طراحی فونت مدرن آراد
   - **فلوریان کارستن (Florian Karsten)** برای فونت لاتین Space Grotesk در رابط کاربری
 - **همکاران کد:** از تمامی توسعه‌دهندگان متن‌باز برای گزارش باگ‌ها و پیشنهاد قابلیت‌ها سپاسگزاریم.

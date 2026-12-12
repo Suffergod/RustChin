@@ -1,5 +1,43 @@
 # Changelog
 
+## [1.5.0] - 2026-12-12
+
+### Added
+- **21 New Supported AI Platforms (36 Total via Zero-Disruption Optional Permissions)**: Added dedicated, live-tested `sites/*.js` scripts and official brand logos for **Infinall** (`app.infinall.ai`), **Mistral** (`chat.mistral.ai`), **OpenRouter** (`openrouter.ai`), **Manus** (`manus.im`), **Meta AI** (`meta.ai`), **Arena** (`arena.ai`), **Lovable** (`lovable.dev`), **Google Flow** (`flow.google.com`), **Scite** (`scite.ai`), **Monica** (`monica.im`), **Consensus** (`consensus.app`), **Bolt.new** (`bolt.new`), **v0** (`v0.app`), **Base44** (`app.base44.com`), **Emergent** (`app.emergent.sh`), **Genspark** (`genspark.ai`), **Felo** (`felo.ai`), **Merlin** (`getmerlin.in`), **Pi** (`pi.ai`), **Sider** (`sider.ai`), and **Character.AI** (`character.ai`). Using `scripting` + `optional_host_permissions` with one-step `chrome.permissions.onAdded` auto-enable & injection ensures existing users are never disabled on update.
+- **6th Bundled Variable Font — Dastkhat (`fonts/Dastkhat-Variable.woff2`) + Estedad Default**: Added **Dastkhat** (`دستخط`) by Dastyar alongside **Estedad** (now default), **Vazirmatn**, **Sahel**, **Arad**, and **Mikhak**.
+- **Direct Local Font File Upload & Full Weight Control (`100–900`)**: Added direct `.woff2` / `.woff` / `.ttf` / `.otf` file upload in both the popup and Options Studio (`chrome.storage.local` `ArrayBuffer` + `FontFace`), full `100–900` weight slider support, localized Persian/English numerals and tooltips, and RTL slider polish in Options Studio.
+- **Bespoke RustChin UI Iconography & Smooth Popup Micro-Interactions**: Replaced popup icons with custom RustChin thin-stroke vector icons, smooth sliding `.seg-thumb` segmented controls, jitter-free `<g>` theme rotation, and organic bug-leg hover animation.
+- **Store Locales (`_locales/{en,fa,ar}`)**: Updated Chrome Web Store & Firefox AMO localization with Persian/Iranian-first titles (`<= 45` chars, no "Arabic" in titles), zero keyword stuffing, and `<= 132`-character summaries.
+
+### Fixed
+- **Code Block & Icon-Font Isolation (`core/engine.js`)**: Excluded `pre *`, `code *`, `.hljs *`, `i`, `[class*="devicon"]`, `[class*="codicon"]`, `[class*="material-"]`, and `[role="img"]` from `--rc-font` override and preserved each platform's native code font and language icons (e.g. `devicon-python-plain` in Mistral).
+- **RTL Tables, Modal Rename Inputs, Lists & Sidebar/Header Titles**: Aligned `fit-content` RTL tables (`Manus`, `Sider`, `Monica`) right, added rename/project modal input RTL support (`Lovable`, `Pi`, `Base44`), fixed `Consensus` right-aligned disc bullets (`ul.markdown-ul`), and captured sidebars/headers/follow-ups across `Mistral`, `OpenRouter`, `Meta AI`, `Genspark`, `Merlin`, `Arena`, `Felo`, and `Emergent`.
+
+---
+
+## [1.4.2] - 2026-12-09 (Merged into 1.5.0 Release)
+
+### Added
+- **Custom Local Font File Upload (`core/engine.js`, `options/options.html`, `options/options.js`, `popup/popup.js`)**: Users can now upload their own `.woff2`, `.woff`, `.ttf`, or `.otf` font files (up to 3 MB) directly in the Typography Studio, stored locally in `chrome.storage.local` and registered via `FontFace` `ArrayBuffer` (with `weight: "100 900"` variable-axis support) to bypass strict page CSPs across all supported AI platforms with zero network requests.
+- **Smart Font-Weight Detection (`options/options.js`)**: Dynamically probes whether a selected local system font or uploaded font file supports multiple font weights (using `font-synthesis: none` width measurement) and automatically shows or hides the Font Weight slider in Typography Studio accordingly.
+- **Infinall AI Support (`app.infinall.ai`)**: Added `sites/infinall.js`, `icons/infinall.svg`, manifest host/resource entries, popup/options switches with violet-magenta gradient, and live RTL verification covering `.prose-chat`, `.user-bubble`, full-width RTL tables, code/math isolation, sidebar titles, and prompt inputs.
+
+### Changed
+- **Extension Store & Repo SEO/GEO (`_locales/*/messages.json`, `README.md`, `docs/CWS-LISTING.md`)**: Highlighted custom local font upload and balanced multi-platform AI chatbot coverage across English, Persian, and Arabic Chrome Web Store metadata and GitHub README.
+
+### Website SEO & GEO Update (Ready to Deploy Now — Synced to Live v1.4.1)
+- [x] `index.html` & `en/index.html`: Added `Organization` + `sameAs` entity linking, `featureList`, visible `FAQPage` parity (including custom OS font Q&A), `max-snippet:-1` `robots` meta, `og:locale:alternate`, and `/llms.txt` discovery `<link>`.
+- [x] `api/_seed.mjs`, `api/blog.js`, `api/llms.js`, `sitemap.xml`: Added `best-rtl-ai-extensions` comparison guides (`fa`, `en`, `ar`), English `chatgpt-font` guide, `IRANSans`/Stylus copyright clarification, `TechArticle` `about` entities, `x-default` `hreflang`, and `max-snippet:-1`.
+- [x] `robots.txt` & `vercel.json`: Explicit allow rules for `GPTBot`, `OAI-SearchBot`, `Google-Extended`, `ClaudeBot`, `PerplexityBot`, plus `Disallow: /goodbye` and `X-Robots-Tag: noindex, nofollow`.
+- [ ] **Deploy Website** to Vercel, run `node scripts/sync-blog-posts.mjs`, and submit `https://rust-chin.ir/sitemap.xml` to Google Search Console + Bing Webmaster Tools.
+
+### Extension v1.4.2 Release Checklist (When Shipping v1.4.2 to Stores)
+- [ ] Package extension builds via `scripts/package.ps1` and upload to Chrome Web Store & Firefox Add-ons.
+- [ ] Paste updated `docs/CWS-LISTING.md` copy into Chrome Web Store Developer Dashboard & update GitHub repo About **Topics** (`chatgpt`, `gemini`, `claude`, `rtl`, `persian-font`, `custom-font`, `chrome-extension`).
+- [ ] Update `softwareVersion` to `"1.4.2"` in `RustChin Website/index.html` and `RustChin Website/en/index.html`.
+- [ ] Add custom local font file upload (`.woff2`, `.ttf`, `.otf`) and dynamic font-weight detection to `index.html`, `en/index.html`, `api/llms.js`, and `api/_seed.mjs` (`chatgpt-font` and `gemini-rtl` guides).
+- [ ] Sync newly added platforms (once batched to 18 in multiples of 3 per workspace rules) across `index.html`, `en/index.html`, `/feedback`, `api/llms.js`, and blog guides.
+
 ## [1.4.1] - 2026-12-07
 
 ### Added
