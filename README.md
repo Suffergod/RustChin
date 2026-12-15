@@ -9,7 +9,7 @@
 <h1 align="center">راست‌چین | RustChin</h1>
 
 <p align="center">
-  <b>راست‌چین‌سازی هوشمند، پشتیبانی از ۳۶ پلتفرم هوش مصنوعی (چت‌جی‌پی‌تی، جمنای، کلاود، دیپ‌سیک و...)، ۶ فونت متغیر فارسی، تنظیم وزن فونت و آپلود فونت دلخواه</b><br>
+  <b>راست‌چین‌سازی هوشمند، پشتیبانی از ۳۶ پلتفرم هوش مصنوعی (چت‌جی‌پی‌تی، جمنای، کلاد، دیپ‌سیک و...)، ۶ فونت متغیر فارسی، تنظیم وزن فونت و آپلود فونت دلخواه</b><br>
   سبک، پرسرعت، کاملاً متن‌باز و بدون ارسال حتی یک بایت داده.
 </p>
 
@@ -238,28 +238,128 @@
       <td align="right"><img src="icons/infinall.svg" width="20" align="center"> <b>Infinall AI</b></td>
       <td align="center"><code>app.infinall.ai</code></td>
       <td align="center"><img src="https://img.shields.io/badge/Violet--Magenta-Gradient-6C4DFF?style=flat-square" alt="Violet-Magenta Gradient"></td>
-      <td align="center">✅ اختیاری (تک‌کلیک) — چت، جداول، کد و سایدبار</td>
+      <td align="center">✅ سازگار کامل (شامل چت، جداول، کد و سایدبار)</td>
     </tr>
-    <tr><td align="right"><img src="icons/mistral.svg" width="20" align="center"> <b>Mistral (Le Chat)</b></td><td align="center"><code>chat.mistral.ai</code></td><td align="center">نارنجی میسترال</td><td align="center">✅ اختیاری — چت، سایدبار، جدول و حفظ آیکون کد</td></tr>
-    <tr><td align="right"><img src="icons/openrouter.svg" width="20" align="center"> <b>OpenRouter</b></td><td align="center"><code>openrouter.ai</code></td><td align="center">بنفش نیلی</td><td align="center">✅ اختیاری — چت مدل‌ها، سایدبار و جداول</td></tr>
-    <tr><td align="right"><img src="icons/manus.svg" width="20" align="center"> <b>Manus</b></td><td align="center"><code>manus.im</code></td><td align="center">خاکستری تیره</td><td align="center">✅ اختیاری — وظایف، جداول، کد و پیشنهادها</td></tr>
-    <tr><td align="right"><img src="icons/meta.svg" width="20" align="center"> <b>Meta AI</b></td><td align="center"><code>meta.ai</code></td><td align="center">آبی متا</td><td align="center">✅ اختیاری — پیام‌ها، جداول و عایق‌سازی کد</td></tr>
-    <tr><td align="right"><img src="icons/arena.svg" width="20" align="center"> <b>Arena (LMArena)</b></td><td align="center"><code>arena.ai</code></td><td align="center">خاکستری سنگی</td><td align="center">✅ اختیاری — مقایسه مدل‌ها، فرمول و سایدبار</td></tr>
-    <tr><td align="right"><img src="icons/lovable.svg" width="20" align="center"> <b>Lovable</b></td><td align="center"><code>lovable.dev</code></td><td align="center">گرادیانت لاوبل</td><td align="center">✅ اختیاری — چت پروژه، هدر و سایدبار</td></tr>
-    <tr><td align="right"><img src="icons/flow.png" width="20" align="center"> <b>Google Flow</b></td><td align="center"><code>flow.google.com</code></td><td align="center">چندرنگ گوگل</td><td align="center">✅ اختیاری — کادر پرامپت و چیدمان اختصاصی</td></tr>
-    <tr><td align="right"><img src="icons/scite.png" width="20" align="center"> <b>Scite</b></td><td align="center"><code>scite.ai</code></td><td align="center">آبی سایت</td><td align="center">✅ اختیاری — دستیار پژوهشی و منابع علمی</td></tr>
-    <tr><td align="right"><img src="icons/monica.svg" width="20" align="center"> <b>Monica</b></td><td align="center"><code>monica.im</code></td><td align="center">بنفش مونیکا</td><td align="center">✅ اختیاری — چت، جداول راست‌چین و سایدبار</td></tr>
-    <tr><td align="right"><img src="icons/consensus.svg" width="20" align="center"> <b>Consensus</b></td><td align="center"><code>consensus.app</code></td><td align="center">آبی تیره</td><td align="center">✅ اختیاری — پژوهش علمی، بولت سمت راست و جدول</td></tr>
-    <tr><td align="right"><img src="icons/bolt.svg" width="20" align="center"> <b>Bolt.new</b></td><td align="center"><code>bolt.new</code></td><td align="center">آبی بولت</td><td align="center">✅ اختیاری — دستیار ساخت اپ و کادر ورودی</td></tr>
-    <tr><td align="right"><img src="icons/v0.svg" width="20" align="center"> <b>v0</b></td><td align="center"><code>v0.app</code></td><td align="center">مشکی مینیمال</td><td align="center">✅ اختیاری — پیام‌ها، هدر و پیشنهادهای بعدی</td></tr>
-    <tr><td align="right"><img src="icons/base44.svg" width="20" align="center"> <b>Base44</b></td><td align="center"><code>app.base44.com</code></td><td align="center">نارنجی بیس۴۴</td><td align="center">✅ اختیاری — چت و عنوان پروژه</td></tr>
-    <tr><td align="right"><img src="icons/emergent.svg" width="20" align="center"> <b>Emergent</b></td><td align="center"><code>app.emergent.sh</code></td><td align="center">سبز زمردی</td><td align="center">✅ اختیاری — چت و باکس پرسش‌های ایجنت</td></tr>
-    <tr><td align="right"><img src="icons/genspark.svg" width="20" align="center"> <b>Genspark</b></td><td align="center"><code>genspark.ai</code></td><td align="center">آبی جنسپارک</td><td align="center">✅ اختیاری — پاسخ‌ها، پروژه و پیشنهادها</td></tr>
-    <tr><td align="right"><img src="icons/felo.svg" width="20" align="center"> <b>Felo</b></td><td align="center"><code>felo.ai</code></td><td align="center">فیروزه‌ای فلو</td><td align="center">✅ اختیاری — پژوهش، تیترها و سوالات بعدی</td></tr>
-    <tr><td align="right"><img src="icons/merlin.svg" width="20" align="center"> <b>Merlin</b></td><td align="center"><code>getmerlin.in</code></td><td align="center">بنفش مرلین</td><td align="center">✅ اختیاری — چت، جداول و هدر</td></tr>
-    <tr><td align="right"><img src="icons/pi.svg" width="20" align="center"> <b>Pi</b></td><td align="center"><code>pi.ai</code></td><td align="center">سبز پای</td><td align="center">✅ اختیاری — گفتگو و عناوین سایدبار</td></tr>
-    <tr><td align="right"><img src="icons/sider.png" width="20" align="center"> <b>Sider</b></td><td align="center"><code>sider.ai</code></td><td align="center">گرادیانت سایدر</td><td align="center">✅ اختیاری — چت، جدول راست‌تراز و سایدبار</td></tr>
-    <tr><td align="right"><img src="icons/character.svg" width="20" align="center"> <b>Character.AI</b></td><td align="center"><code>character.ai</code></td><td align="center">ذغالی تیره</td><td align="center">✅ اختیاری — پیام‌های فارسی در چت شخصیت‌ها</td></tr>
+    <tr>
+      <td align="right"><img src="icons/mistral.svg" width="20" align="center"> <b>Mistral (Le Chat)</b></td>
+      <td align="center"><code>chat.mistral.ai</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/Sunset-Gradient-FA500F?style=flat-square" alt="#FA500F"></td>
+      <td align="center">✅ سازگار کامل (شامل چت، سایدبار، جدول و حفظ آیکون کد)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/openrouter.svg" width="20" align="center"> <b>OpenRouter</b></td>
+      <td align="center"><code>openrouter.ai</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/%20-6466F1?style=flat-square" alt="#6466F1"></td>
+      <td align="center">✅ سازگار کامل (شامل چت مدل‌ها، سایدبار و جداول)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/manus.svg" width="20" align="center"> <b>Manus</b></td>
+      <td align="center"><code>manus.im</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/%20-334155?style=flat-square" alt="#334155"></td>
+      <td align="center">✅ سازگار کامل (شامل وظایف، جداول، کد و پیشنهادها)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/meta.svg" width="20" align="center"> <b>Meta AI</b></td>
+      <td align="center"><code>meta.ai</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/Meta-Gradient-0081FB?style=flat-square" alt="#0081FB"></td>
+      <td align="center">✅ سازگار کامل (شامل پیام‌ها، جداول و عایق‌سازی کد)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/arena.svg" width="20" align="center"> <b>Arena (LMArena)</b></td>
+      <td align="center"><code>arena.ai</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/%20-475569?style=flat-square" alt="#475569"></td>
+      <td align="center">✅ سازگار کامل (شامل مقایسه مدل‌ها، فرمول و سایدبار)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/lovable.svg" width="20" align="center"> <b>Lovable</b></td>
+      <td align="center"><code>lovable.dev</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/Lovable-Gradient-EC4899?style=flat-square" alt="#EC4899"></td>
+      <td align="center">✅ سازگار کامل (شامل چت پروژه، هدر و سایدبار)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/flow.png" width="20" align="center"> <b>Google Flow</b></td>
+      <td align="center"><code>flow.google.com</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/Flow-Gradient-4285F4?style=flat-square" alt="#4285F4"></td>
+      <td align="center">✅ سازگار کامل (شامل کادر پرامپت و چیدمان اختصاصی)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/scite.png" width="20" align="center"> <b>Scite</b></td>
+      <td align="center"><code>scite.ai</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/%20-1D4ED8?style=flat-square" alt="#1D4ED8"></td>
+      <td align="center">✅ سازگار کامل (شامل دستیار پژوهشی و منابع علمی)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/monica.svg" width="20" align="center"> <b>Monica</b></td>
+      <td align="center"><code>monica.im</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/Monica-Gradient-8B5CF6?style=flat-square" alt="#8B5CF6"></td>
+      <td align="center">✅ سازگار کامل (شامل چت، جداول راست‌چین و سایدبار)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/consensus.svg" width="20" align="center"> <b>Consensus</b></td>
+      <td align="center"><code>consensus.app</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/%20-0369A1?style=flat-square" alt="#0369A1"></td>
+      <td align="center">✅ سازگار کامل (شامل پژوهش علمی، بولت سمت راست و جدول)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/bolt.svg" width="20" align="center"> <b>Bolt.new</b></td>
+      <td align="center"><code>bolt.new</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/Bolt-Gradient-1389FD?style=flat-square" alt="#1389FD"></td>
+      <td align="center">✅ سازگار کامل (شامل دستیار ساخت اپ و کادر ورودی)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/v0.svg" width="20" align="center"> <b>v0</b></td>
+      <td align="center"><code>v0.app</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/Mono-Responsive-09090B?style=flat-square" alt="#09090B"></td>
+      <td align="center">✅ سازگار کامل (شامل پیام‌ها، هدر و پیشنهادهای بعدی)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/base44.svg" width="20" align="center"> <b>Base44</b></td>
+      <td align="center"><code>app.base44.com</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/Base44-Gradient-F97316?style=flat-square" alt="#F97316"></td>
+      <td align="center">✅ سازگار کامل (شامل چت و عنوان پروژه)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/emergent.svg" width="20" align="center"> <b>Emergent</b></td>
+      <td align="center"><code>app.emergent.sh</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/%20-059669?style=flat-square" alt="#059669"></td>
+      <td align="center">✅ سازگار کامل (شامل چت و باکس پرسش‌های ایجنت)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/genspark.svg" width="20" align="center"> <b>Genspark</b></td>
+      <td align="center"><code>genspark.ai</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/Sky-Gradient-2563EB?style=flat-square" alt="#2563EB"></td>
+      <td align="center">✅ سازگار کامل (شامل پاسخ‌ها، پروژه و پیشنهادها)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/felo.svg" width="20" align="center"> <b>Felo</b></td>
+      <td align="center"><code>felo.ai</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/Felo-Gradient-0284C7?style=flat-square" alt="#0284C7"></td>
+      <td align="center">✅ سازگار کامل (شامل پژوهش، تیترها و سوالات بعدی)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/merlin.svg" width="20" align="center"> <b>Merlin</b></td>
+      <td align="center"><code>getmerlin.in</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/%20-7C3AED?style=flat-square" alt="#7C3AED"></td>
+      <td align="center">✅ سازگار کامل (شامل چت، جداول و هدر)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/pi.svg" width="20" align="center"> <b>Pi</b></td>
+      <td align="center"><code>pi.ai</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/%20-15803D?style=flat-square" alt="#15803D"></td>
+      <td align="center">✅ سازگار کامل (شامل گفتگو و عناوین سایدبار)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/sider.png" width="20" align="center"> <b>Sider</b></td>
+      <td align="center"><code>sider.ai</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/Sider-Gradient-9333EA?style=flat-square" alt="#9333EA"></td>
+      <td align="center">✅ سازگار کامل (شامل چت، جدول راست‌تراز و سایدبار)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/character.svg" width="20" align="center"> <b>Character.AI</b></td>
+      <td align="center"><code>character.ai</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/Mono-Responsive-1C1C21?style=flat-square" alt="#1C1C21"></td>
+      <td align="center">✅ سازگار کامل (شامل پیام‌های فارسی در چت شخصیت‌ها)</td>
+    </tr>
   </tbody>
 </table>
 

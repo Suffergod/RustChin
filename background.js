@@ -53,7 +53,8 @@ const SUPPORTED_SITES = [
   "character.ai",
   "scite.ai",
   "sider.ai",
-  "flow.google.com"
+  "flow.google.com",
+  "translate.google.com"
 ];
 
 const OPTIONAL_SCRIPTS = [
@@ -77,7 +78,8 @@ const OPTIONAL_SCRIPTS = [
   { id: "character",  matches: ["https://character.ai/*", "https://*.character.ai/*"],                         js: ["core/engine.js", "sites/character.js"] },
   { id: "scite",      matches: ["https://scite.ai/*"],                                                         js: ["core/engine.js", "sites/scite.js"] },
   { id: "sider",      matches: ["https://sider.ai/*"],                                                         js: ["core/engine.js", "sites/sider.js"] },
-  { id: "flow",       matches: ["https://flow.google.com/*"],                                                  js: ["core/engine.js", "sites/flow.js"] }
+  { id: "flow",       matches: ["https://flow.google.com/*"],                                                  js: ["core/engine.js", "sites/flow.js"] },
+  { id: "translate",  matches: ["https://translate.google.com/*"],                                             js: ["core/engine.js", "sites/translate.js"] }
 ];
 
 async function syncOptionalScripts() {
@@ -114,6 +116,39 @@ async function syncOptionalScripts() {
     }
     if (toRegister.length > 0) {
       await chrome.scripting.registerContentScripts(toRegister).catch(() => {});
+    }
+    await syncMissingBadge();
+  } catch (_) {}
+}
+
+async function syncMissingBadge(state) {
+  if (!chrome.action || !chrome.action.setBadgeText) return;
+  try {
+    let resolvedState = state;
+    if (!resolvedState) {
+      const data = await chrome.storage.local.get("state");
+      resolvedState = data && data.state ? data.state : defaultState();
+    }
+    if (!isEnabled(resolvedState) || !chrome.permissions) {
+      await chrome.action.setBadgeText({ text: "" });
+      return;
+    }
+    const perms = await chrome.permissions.getAll();
+    const granted = new Set((perms && perms.origins) || []);
+    let missingCount = 0;
+    for (const item of OPTIONAL_SCRIPTS) {
+      if (!item.matches.some((m) => granted.has(m))) {
+        missingCount += 1;
+      }
+    }
+    if (missingCount > 0) {
+      await chrome.action.setBadgeBackgroundColor({ color: "#2563EB" });
+      if (chrome.action.setBadgeTextColor) {
+        await chrome.action.setBadgeTextColor({ color: "#FFFFFF" }).catch(() => {});
+      }
+      await chrome.action.setBadgeText({ text: String(missingCount) });
+    } else {
+      await chrome.action.setBadgeText({ text: "" });
     }
   } catch (_) {}
 }
@@ -173,6 +208,7 @@ function isEnabled(state) {
 
 function updateActionIcon(state) {
   chrome.action.setIcon({ path: isEnabled(state) ? ICONS.on : ICONS.off });
+  syncMissingBadge(state);
 }
 
 function syncActionIcon() {

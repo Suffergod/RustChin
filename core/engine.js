@@ -414,6 +414,20 @@
             // Node was inserted into an existing message container
             if (node.matches(LEAF_TAGS)) fixElement(node);
             node.querySelectorAll(LEAF_TAGS).forEach(fixElement);
+            if (config.extraSelector) {
+              if (node.matches && node.matches(config.extraSelector)) fixElement(node);
+              node.querySelectorAll(config.extraSelector).forEach(fixElement);
+            }
+            if (node.tagName === "DIV" && !node.querySelector(LEAF_TAGS)) {
+              var nt = node.textContent || "";
+              if (nt.trim() && /[؀-ۿ]/.test(nt)) fixElement(node);
+            }
+            node.querySelectorAll("div").forEach(function (d) {
+              if (d.closest && d.closest("pre, code, [class*='not-prose']")) return;
+              if (d.querySelector(LEAF_TAGS)) return;
+              var dt = d.textContent || "";
+              if (dt.trim() && /[؀-ۿ]/.test(dt)) fixElement(d);
+            });
             if (node.matches("table")) {
               var tt = node.textContent || "";
               node.setAttribute("dir", getDirection(tt, currentDirMode));
@@ -749,8 +763,14 @@
     var latestState = null;
     var hasUploadedFont = false;
     var uploadedFontFace = null;
+    var lastUploadedFileObj = null;
+    var lastUploadedScope = "persian";
+    var PERSIAN_UNICODE_RANGE = "U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F";
 
-    function syncUploadedFont(fileObj) {
+    function syncUploadedFont(fileObj, customFontScope) {
+      lastUploadedFileObj = fileObj || null;
+      var scope = customFontScope === "all" ? "all" : "persian";
+      lastUploadedScope = scope;
       if (uploadedFontFace && document.fonts && document.fonts.delete) {
         try { document.fonts.delete(uploadedFontFace); } catch (e) {}
         uploadedFontFace = null;
@@ -763,11 +783,15 @@
         var bin = atob(fileObj.dataBase64);
         var bytes = new Uint8Array(bin.length);
         for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        var ff = new FontFace("RustChinCustomUploaded", bytes.buffer, {
+        var ffDesc = {
           weight: "100 900",
           style: "normal",
           display: "swap",
-        });
+        };
+        if (scope !== "all") {
+          ffDesc.unicodeRange = PERSIAN_UNICODE_RANGE;
+        }
+        var ff = new FontFace("RustChinCustomUploaded", bytes.buffer, ffDesc);
         document.fonts.add(ff);
         uploadedFontFace = ff;
         hasUploadedFont = true;
@@ -779,6 +803,12 @@
 
     function applyState(state) {
       latestState = state;
+      var nextScope = (state && state.customFontScope === "all") ? "all" : "persian";
+      if (lastUploadedFileObj && nextScope !== lastUploadedScope) {
+        syncUploadedFont(lastUploadedFileObj, nextScope);
+      } else {
+        lastUploadedScope = nextScope;
+      }
       var prevDirMode = currentDirMode;
       currentDirMode = (state && state.dirMode) || "smart";
 
@@ -835,7 +865,7 @@
     function boot() {
       chrome.storage.local.get(["state", "customFontFile"], function (data) {
         var state = data.state || { masterEnabled: true, sites: {} };
-        syncUploadedFont(data.customFontFile || null);
+        syncUploadedFont(data.customFontFile || null, state.customFontScope);
         applyState(state);
       });
     }
@@ -843,7 +873,7 @@
     if (chrome.storage && chrome.storage.onChanged) {
       chrome.storage.onChanged.addListener(function (changes, area) {
         if (area === "local" && changes.customFontFile) {
-          syncUploadedFont(changes.customFontFile.newValue || null);
+          syncUploadedFont(changes.customFontFile.newValue || null, latestState && latestState.customFontScope);
           if (latestState) applyState(latestState);
         }
       });

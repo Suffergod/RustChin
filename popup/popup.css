@@ -765,8 +765,10 @@ html[lang="fa"] #dirModeSeg .seg-btn {
   }
 }
 
-/* ── ChatGPT: Responsive High-Contrast Monochromatic Toggle (OpenAI Style) ── */
-.site-row[data-host="chatgpt.com"] .toggle .slider::before {
+/* ── ChatGPT / v0 / Character.AI: Responsive High-Contrast Monochromatic Toggle ── */
+.site-row[data-host="chatgpt.com"] .toggle .slider::before,
+.site-row[data-host="v0.app"] .toggle .slider::before,
+.site-row[data-host="character.ai"] .toggle .slider::before {
   transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1),
               width 0.2s cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 0.24s ease,
@@ -774,64 +776,94 @@ html[lang="fa"] #dirModeSeg .seg-btn {
 }
 
 /* Light Mode: Obsidian Black Track with Crisp White Knob */
-.site-row[data-host="chatgpt.com"] .toggle input:checked + .slider {
+.site-row[data-host="chatgpt.com"] .toggle input:checked + .slider,
+.site-row[data-host="v0.app"] .toggle input:checked + .slider,
+.site-row[data-host="character.ai"] .toggle input:checked + .slider {
   background: #111111 !important;
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25), 0 1px 2px rgba(0, 0, 0, 0.12) !important;
 }
-.site-row[data-host="chatgpt.com"] .toggle input:checked + .slider::before {
+.site-row[data-host="chatgpt.com"] .toggle input:checked + .slider::before,
+.site-row[data-host="v0.app"] .toggle input:checked + .slider::before,
+.site-row[data-host="character.ai"] .toggle input:checked + .slider::before {
   background: #ffffff !important;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.18) !important;
 }
-.site-row[data-host="chatgpt.com"] .toggle:hover input:checked + .slider {
+.site-row[data-host="chatgpt.com"] .toggle:hover input:checked + .slider,
+.site-row[data-host="v0.app"] .toggle:hover input:checked + .slider,
+.site-row[data-host="character.ai"] .toggle:hover input:checked + .slider {
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.4), 0 2px 5px rgba(0, 0, 0, 0.18) !important;
 }
-.site-row[data-host="chatgpt.com"] .toggle.dragging.drag-on .slider {
+.site-row[data-host="chatgpt.com"] .toggle.dragging.drag-on .slider,
+.site-row[data-host="v0.app"] .toggle.dragging.drag-on .slider,
+.site-row[data-host="character.ai"] .toggle.dragging.drag-on .slider {
   background: #111111 !important;
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25), 0 1px 2px rgba(0, 0, 0, 0.12) !important;
 }
-.site-row[data-host="chatgpt.com"] .toggle.dragging.drag-on .slider::before {
+.site-row[data-host="chatgpt.com"] .toggle.dragging.drag-on .slider::before,
+.site-row[data-host="v0.app"] .toggle.dragging.drag-on .slider::before,
+.site-row[data-host="character.ai"] .toggle.dragging.drag-on .slider::before {
   background: #ffffff !important;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4) !important;
 }
 
 /* Dark Mode: Luminous Snow White Track with Deep Obsidian Knob */
-:root[data-theme="dark"] .site-row[data-host="chatgpt.com"] .toggle input:checked + .slider {
+:root[data-theme="dark"] .site-row[data-host="chatgpt.com"] .toggle input:checked + .slider,
+:root[data-theme="dark"] .site-row[data-host="v0.app"] .toggle input:checked + .slider,
+:root[data-theme="dark"] .site-row[data-host="character.ai"] .toggle input:checked + .slider {
   background: #ffffff !important;
   box-shadow: 0 0 14px -1px rgba(255, 255, 255, 0.45), 0 1px 3px rgba(0, 0, 0, 0.4) !important;
 }
-:root[data-theme="dark"] .site-row[data-host="chatgpt.com"] .toggle input:checked + .slider::before {
+:root[data-theme="dark"] .site-row[data-host="chatgpt.com"] .toggle input:checked + .slider::before,
+:root[data-theme="dark"] .site-row[data-host="v0.app"] .toggle input:checked + .slider::before,
+:root[data-theme="dark"] .site-row[data-host="character.ai"] .toggle input:checked + .slider::before {
   background: #111111 !important;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45), 0 2px 5px rgba(0, 0, 0, 0.25), inset 0 0 0 0.5px rgba(255, 255, 255, 0.15) !important;
 }
-:root[data-theme="dark"] .site-row[data-host="chatgpt.com"] .toggle:hover input:checked + .slider {
+:root[data-theme="dark"] .site-row[data-host="chatgpt.com"] .toggle:hover input:checked + .slider,
+:root[data-theme="dark"] .site-row[data-host="v0.app"] .toggle:hover input:checked + .slider,
+:root[data-theme="dark"] .site-row[data-host="character.ai"] .toggle:hover input:checked + .slider {
   box-shadow: 0 0 18px 0px rgba(255, 255, 255, 0.6), 0 1px 4px rgba(0, 0, 0, 0.5) !important;
 }
-:root[data-theme="dark"] .site-row[data-host="chatgpt.com"] .toggle.dragging.drag-on .slider {
+:root[data-theme="dark"] .site-row[data-host="chatgpt.com"] .toggle.dragging.drag-on .slider,
+:root[data-theme="dark"] .site-row[data-host="v0.app"] .toggle.dragging.drag-on .slider,
+:root[data-theme="dark"] .site-row[data-host="character.ai"] .toggle.dragging.drag-on .slider {
   background: #ffffff !important;
   box-shadow: 0 0 14px -1px rgba(255, 255, 255, 0.45) !important;
 }
-:root[data-theme="dark"] .site-row[data-host="chatgpt.com"] .toggle.dragging.drag-on .slider::before {
+:root[data-theme="dark"] .site-row[data-host="chatgpt.com"] .toggle.dragging.drag-on .slider::before,
+:root[data-theme="dark"] .site-row[data-host="v0.app"] .toggle.dragging.drag-on .slider::before,
+:root[data-theme="dark"] .site-row[data-host="character.ai"] .toggle.dragging.drag-on .slider::before {
   background: #111111 !important;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5) !important;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="chatgpt.com"] .toggle input:checked + .slider {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="chatgpt.com"] .toggle input:checked + .slider,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="v0.app"] .toggle input:checked + .slider,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="character.ai"] .toggle input:checked + .slider {
     background: #ffffff !important;
     box-shadow: 0 0 14px -1px rgba(255, 255, 255, 0.45), 0 1px 3px rgba(0, 0, 0, 0.4) !important;
   }
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="chatgpt.com"] .toggle input:checked + .slider::before {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="chatgpt.com"] .toggle input:checked + .slider::before,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="v0.app"] .toggle input:checked + .slider::before,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="character.ai"] .toggle input:checked + .slider::before {
     background: #111111 !important;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45), 0 2px 5px rgba(0, 0, 0, 0.25), inset 0 0 0 0.5px rgba(255, 255, 255, 0.15) !important;
   }
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="chatgpt.com"] .toggle:hover input:checked + .slider {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="chatgpt.com"] .toggle:hover input:checked + .slider,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="v0.app"] .toggle:hover input:checked + .slider,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="character.ai"] .toggle:hover input:checked + .slider {
     box-shadow: 0 0 18px 0px rgba(255, 255, 255, 0.6), 0 1px 4px rgba(0, 0, 0, 0.5) !important;
   }
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="chatgpt.com"] .toggle.dragging.drag-on .slider {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="chatgpt.com"] .toggle.dragging.drag-on .slider,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="v0.app"] .toggle.dragging.drag-on .slider,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="character.ai"] .toggle.dragging.drag-on .slider {
     background: #ffffff !important;
     box-shadow: 0 0 14px -1px rgba(255, 255, 255, 0.45) !important;
   }
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="chatgpt.com"] .toggle.dragging.drag-on .slider::before {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="chatgpt.com"] .toggle.dragging.drag-on .slider::before,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="v0.app"] .toggle.dragging.drag-on .slider::before,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="character.ai"] .toggle.dragging.drag-on .slider::before {
     background: #111111 !important;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5) !important;
   }
@@ -864,31 +896,51 @@ html[lang="fa"] #dirModeSeg .seg-btn {
   background: linear-gradient(135deg, #22C55E 0%, #0EA5E9 52%, #EC4899 100%) !important;
 }
 
-/* Grok: metallic zinc monochrome toggle (xAI aesthetic) */
-.site-row[data-host="grok.com"] .toggle input:checked + .slider {
+/* Grok / Manus / Arena: metallic zinc monochrome toggle */
+.site-row[data-host="grok.com"] .toggle input:checked + .slider,
+.site-row[data-host="manus.im"] .toggle input:checked + .slider,
+.site-row[data-host="arena.ai"] .toggle input:checked + .slider {
   background: #27272A !important;
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25) !important;
 }
-.site-row[data-host="grok.com"] .toggle.dragging.drag-on .slider {
+.site-row[data-host="grok.com"] .toggle.dragging.drag-on .slider,
+.site-row[data-host="manus.im"] .toggle.dragging.drag-on .slider,
+.site-row[data-host="arena.ai"] .toggle.dragging.drag-on .slider {
   background: #27272A !important;
 }
 :root[data-theme="dark"] .site-row[data-host="grok.com"] .toggle input:checked + .slider,
-:root[data-theme="dark"] .site-row[data-host="grok.com"] .toggle.dragging.drag-on .slider {
+:root[data-theme="dark"] .site-row[data-host="grok.com"] .toggle.dragging.drag-on .slider,
+:root[data-theme="dark"] .site-row[data-host="manus.im"] .toggle input:checked + .slider,
+:root[data-theme="dark"] .site-row[data-host="manus.im"] .toggle.dragging.drag-on .slider,
+:root[data-theme="dark"] .site-row[data-host="arena.ai"] .toggle input:checked + .slider,
+:root[data-theme="dark"] .site-row[data-host="arena.ai"] .toggle.dragging.drag-on .slider {
   background: #D4D4D8 !important;
   box-shadow: 0 0 10px -2px rgba(212, 212, 216, 0.45) !important;
 }
 :root[data-theme="dark"] .site-row[data-host="grok.com"] .toggle input:checked + .slider::before,
-:root[data-theme="dark"] .site-row[data-host="grok.com"] .toggle.dragging.drag-on .slider::before {
+:root[data-theme="dark"] .site-row[data-host="grok.com"] .toggle.dragging.drag-on .slider::before,
+:root[data-theme="dark"] .site-row[data-host="manus.im"] .toggle input:checked + .slider::before,
+:root[data-theme="dark"] .site-row[data-host="manus.im"] .toggle.dragging.drag-on .slider::before,
+:root[data-theme="dark"] .site-row[data-host="arena.ai"] .toggle input:checked + .slider::before,
+:root[data-theme="dark"] .site-row[data-host="arena.ai"] .toggle.dragging.drag-on .slider::before {
   background: #18181B !important;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="grok.com"] .toggle input:checked + .slider,
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="grok.com"] .toggle.dragging.drag-on .slider {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="grok.com"] .toggle.dragging.drag-on .slider,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="manus.im"] .toggle input:checked + .slider,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="manus.im"] .toggle.dragging.drag-on .slider,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="arena.ai"] .toggle input:checked + .slider,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="arena.ai"] .toggle.dragging.drag-on .slider {
     background: #D4D4D8 !important;
     box-shadow: 0 0 10px -2px rgba(212, 212, 216, 0.45) !important;
   }
   :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="grok.com"] .toggle input:checked + .slider::before,
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="grok.com"] .toggle.dragging.drag-on .slider::before {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="grok.com"] .toggle.dragging.drag-on .slider::before,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="manus.im"] .toggle input:checked + .slider::before,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="manus.im"] .toggle.dragging.drag-on .slider::before,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="arena.ai"] .toggle input:checked + .slider::before,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="arena.ai"] .toggle.dragging.drag-on .slider::before {
     background: #18181B !important;
   }
 }
@@ -1224,25 +1276,62 @@ html[lang="fa"] #dirModeSeg .seg-btn {
 /* Monochrome dark logos: dark on light mode, light on dark mode */
 .site-row[data-host="chatgpt.com"] .site-icon,
 .site-row[data-host="grok.com"] .site-icon,
-.site-row[data-host="chat.z.ai"] .site-icon {
+.site-row[data-host="chat.z.ai"] .site-icon,
+.site-row[data-host="arena.ai"] .site-icon {
   transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.22s ease, opacity 0.22s ease;
   filter: none;
 }
 :root[data-theme="light"] .site-row[data-host="chatgpt.com"] .site-icon,
 :root[data-theme="light"] .site-row[data-host="grok.com"] .site-icon,
-:root[data-theme="light"] .site-row[data-host="chat.z.ai"] .site-icon {
+:root[data-theme="light"] .site-row[data-host="chat.z.ai"] .site-icon,
+:root[data-theme="light"] .site-row[data-host="arena.ai"] .site-icon {
   filter: none !important;
 }
 :root[data-theme="dark"] .site-row[data-host="chatgpt.com"] .site-icon,
 :root[data-theme="dark"] .site-row[data-host="grok.com"] .site-icon,
-:root[data-theme="dark"] .site-row[data-host="chat.z.ai"] .site-icon {
+:root[data-theme="dark"] .site-row[data-host="chat.z.ai"] .site-icon,
+:root[data-theme="dark"] .site-row[data-host="arena.ai"] .site-icon {
   filter: brightness(0) invert(1) opacity(0.95) !important;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="chatgpt.com"] .site-icon,
   :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="grok.com"] .site-icon,
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="chat.z.ai"] .site-icon {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="chat.z.ai"] .site-icon,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="arena.ai"] .site-icon {
     filter: brightness(0) invert(1) opacity(0.95) !important;
+  }
+}
+
+/* Monochrome light (#F1F5F9) logos: charcoal on light mode, white on dark mode */
+.site-row[data-host="manus.im"] .site-icon,
+.site-row[data-host="openrouter.ai"] .site-icon,
+.site-row[data-host="pi.ai"] .site-icon,
+.site-row[data-host="v0.app"] .site-icon,
+.site-row[data-host="app.emergent.sh"] .site-icon {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.22s ease, opacity 0.22s ease;
+  filter: brightness(0) opacity(0.88);
+}
+:root[data-theme="light"] .site-row[data-host="manus.im"] .site-icon,
+:root[data-theme="light"] .site-row[data-host="openrouter.ai"] .site-icon,
+:root[data-theme="light"] .site-row[data-host="pi.ai"] .site-icon,
+:root[data-theme="light"] .site-row[data-host="v0.app"] .site-icon,
+:root[data-theme="light"] .site-row[data-host="app.emergent.sh"] .site-icon {
+  filter: brightness(0) opacity(0.88) !important;
+}
+:root[data-theme="dark"] .site-row[data-host="manus.im"] .site-icon,
+:root[data-theme="dark"] .site-row[data-host="openrouter.ai"] .site-icon,
+:root[data-theme="dark"] .site-row[data-host="pi.ai"] .site-icon,
+:root[data-theme="dark"] .site-row[data-host="v0.app"] .site-icon,
+:root[data-theme="dark"] .site-row[data-host="app.emergent.sh"] .site-icon {
+  filter: none !important;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="manus.im"] .site-icon,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="openrouter.ai"] .site-icon,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="pi.ai"] .site-icon,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="v0.app"] .site-icon,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="app.emergent.sh"] .site-icon {
+    filter: none !important;
   }
 }
 .site-text {

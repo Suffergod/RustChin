@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "default_locale": "en",
   "name": "__MSG_appName__",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "__MSG_appDesc__",
   "homepage_url": "https://rust-chin.ir/",
   "permissions": [
@@ -47,7 +47,8 @@
     "https://*.character.ai/*",
     "https://scite.ai/*",
     "https://sider.ai/*",
-    "https://flow.google.com/*"
+    "https://flow.google.com/*",
+    "https://translate.google.com/*"
   ],
   "background": {
     "service_worker": "background.js"

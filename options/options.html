@@ -167,6 +167,7 @@
                 <button type="button" id="removeFontBtn" class="custom-remove-btn" hidden title="Remove uploaded font" aria-label="Remove uploaded font">&times;</button>
               </div>
               <div id="customFontFileName" class="custom-font-file-name" hidden></div>
+              <button type="button" id="customFontScopeBtn" class="custom-scope-btn" hidden></button>
             </div>
           </div>
         </div>
@@ -271,11 +272,12 @@
       <section class="section-container">
         <div class="section-title-row">
           <div>
-            <h2 class="section-heading" data-i18n="platformsHeading">Supported AI Platforms</h2>
+            <h2 class="section-heading" data-i18n="platformsHeading">Supported Platforms</h2>
             <p class="section-subheading" data-i18n="platformsSub">Enable or disable RustChin independently per platform or control all simultaneously.</p>
           </div>
           <div class="master-switch-box">
-            <span class="master-switch-status" id="masterStatusLabel">14/14 sites enabled</span>
+            <button type="button" id="enableAllOptionsBtn" class="btn-enable-all" hidden></button>
+            <span class="master-switch-status" id="masterStatusLabel">15/37 sites enabled</span>
             <label class="toggle-switch">
               <input type="checkbox" id="masterToggle" checked>
               <span class="switch-slider"></span>

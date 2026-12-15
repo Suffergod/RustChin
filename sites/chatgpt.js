@@ -7,9 +7,9 @@ RustChin.start({
   siteId: "chatgpt",
   host: "chatgpt.com",
   containers:
-    "article[data-message-author-role], article, .prose, [class*='prose']:not([class*='not-prose']):not(pre):not(code), .markdown, [class*='message-content'], [data-message-author-role='user'], nav a, nav li, [data-testid^='history-item']",
+    "article[data-message-author-role], article, .prose, [class*='prose']:not([class*='not-prose']):not(pre):not(code), .markdown, [class*='message-content'], [data-message-author-role='user'], [data-user-message-bubble], [data-markdown-text-tone='user-message'], .rich-text-user-turn, [data-markdown-text-style='assistant-message'], [data-response-body], [data-talvt-turn-state], nav a, nav li, [data-testid^='history-item']",
   extraSelector:
-    "[data-message-author-role='user'] [class*='whitespace-pre-wrap'], nav a span, [data-testid^='history-item'] span",
+    "[data-message-author-role='user'] [class*='whitespace-pre-wrap'], [data-message-author-role='user'] .user-message-bubble-color > div, [data-message-author-role='user'] p, [data-user-message-bubble] [class*='whitespace-pre-wrap'], [data-user-message-bubble] p, [data-markdown-text-tone='user-message'] p, .rich-text-user-turn p, [data-talvt-turn-state] h3, [data-talvt-turn-state] p, nav a span, [data-testid^='history-item'] span",
   exclude:
     "pre, code, .katex, .math, [class*='math' i], [contenteditable='true'], .ProseMirror",
   editableSelector:
@@ -112,8 +112,14 @@ RustChin.start({
        the check glyph keep ChatGPT's native font. Excludes pre/code (monospace,
        including their descendants) and .katex/math (math symbols) so they
        keep their own fonts. */
-    .bidi-scope .rc-done:not(pre):not(code):not(pre *):not(code *):not(.katex):not(.katex *):not(math):not(.math),
-    .bidi-scope .rc-done :not(pre):not(code):not(pre *):not(code *):not(.katex):not(.katex *):not(math):not(.math) {
+    .bidi-scope .rc-done:not(pre):not(code):not(pre *):not(code *):not(.katex):not(.katex *):not(math):not(.math):not(i):not([class*="devicon"]):not([class*="codicon"]):not([role="img"]),
+    .bidi-scope .rc-done :not(svg):not(pre):not(code):not(pre *):not(code *):not(.katex):not(.katex *):not(math):not(.math):not(i):not([class*="devicon"]):not([class*="codicon"]):not([role="img"]),
+    [data-message-author-role='user'] [dir="rtl"]:not(pre):not(code):not(pre *):not(code *),
+    [data-message-author-role='user'] .rc-done:not(pre):not(code):not(pre *):not(code *),
+    [data-user-message-bubble] [dir="rtl"]:not(pre):not(code):not(pre *):not(code *),
+    [data-user-message-bubble] .rc-done:not(pre):not(code):not(pre *):not(code *),
+    .rich-text-user-turn [dir="rtl"]:not(pre):not(code):not(pre *):not(code *),
+    .rich-text-user-turn .rc-done:not(pre):not(code):not(pre *):not(code *) {
       font-family: var(--rc-font) !important;
     }
 
@@ -126,9 +132,15 @@ RustChin.start({
     .bidi-scope p.rc-done:not(pre *):not(code *),
     .bidi-scope li.rc-done:not(pre *):not(code *),
     .bidi-scope blockquote.rc-done:not(pre *):not(code *),
-    [data-message-author-role='user'] [class*='whitespace-pre-wrap'][dir="rtl"] {
+    [data-message-author-role='user'] [class*='whitespace-pre-wrap'][dir="rtl"],
+    [data-message-author-role='user'] .rc-done[dir="rtl"],
+    [data-user-message-bubble] [class*='whitespace-pre-wrap'][dir="rtl"],
+    [data-user-message-bubble] .rc-done[dir="rtl"],
+    [data-user-message-bubble] p.rc-done[dir="rtl"],
+    .rich-text-user-turn p.rc-done[dir="rtl"] {
       font-size: var(--rc-font-size) !important;
       line-height: var(--rc-line-height) !important;
+      font-weight: var(--rc-font-weight, 400) !important;
     }
     .bidi-scope .rc-done h1:not(pre *):not(code *), .bidi-scope h1.rc-done:not(pre *):not(code *) {
       font-size: calc(var(--rc-font-size) * 1.55) !important;
@@ -142,10 +154,23 @@ RustChin.start({
       font-size: calc(var(--rc-font-size) * 1.2) !important;
       line-height: 1.45 !important;
     }
+    [data-talvt-turn-state] h3.rc-done[dir="rtl"],
+    [data-talvt-turn-state] p.rc-done[dir="rtl"] {
+      font-size: var(--rc-font-size) !important;
+      line-height: var(--rc-line-height) !important;
+      font-weight: var(--rc-font-weight, 400) !important;
+    }
 
     /* User sent messages */
-    [data-message-author-role='user'] [class*='whitespace-pre-wrap'][dir="rtl"] {
+    [data-message-author-role='user'] [class*='whitespace-pre-wrap'][dir="rtl"],
+    [data-message-author-role='user'] .rc-done[dir="rtl"],
+    [data-message-author-role='user'] [dir="rtl"]:not(pre):not(code):not(pre *):not(code *),
+    [data-user-message-bubble] [class*='whitespace-pre-wrap'][dir="rtl"],
+    [data-user-message-bubble] .rc-done[dir="rtl"],
+    [data-user-message-bubble] [dir="rtl"]:not(pre):not(code):not(pre *):not(code *),
+    .rich-text-user-turn .rc-done[dir="rtl"] {
       font-family: var(--rc-font) !important;
+      font-weight: var(--rc-font-weight, 400) !important;
     }
 
     /* Prompt/textarea and Canvas/ProseMirror: Pure CSS styling avoids mutating editor DOM */
@@ -185,13 +210,7 @@ RustChin.start({
       font-family: var(--rc-font) !important;
       text-align: right !important;
     }
-    /* Code blocks + their descendants: keep ChatGPT's original monospace
-       font and LTR direction. The :not(pre *)/:not(code *) guards above
-       stop the Vazirmatn rule from reaching spans/br inside code, and this
-       rule positively restores the monospace stack on every descendant. */
-    .bidi-scope pre, .bidi-scope code,
-    .bidi-scope pre *, .bidi-scope code * {
-      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace !important;
+    .bidi-scope pre, .bidi-scope code {
       direction: ltr !important;
       unicode-bidi: isolate !important;
     }

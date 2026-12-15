@@ -5,7 +5,7 @@
 
 const SITES = [
   { host: "chatgpt.com",           name: "ChatGPT",    nameFa: "چت جی‌پی‌تی", color: "#10A37F", logo: "../icons/chatgpt.svg" },
-  { host: "claude.ai",             name: "Claude",     nameFa: "کلاود",      color: "#D97757", logo: "../icons/claude.svg" },
+  { host: "claude.ai",             name: "Claude",     nameFa: "کلاد",       color: "#D97757", logo: "../icons/claude.svg" },
   { host: "gemini.google.com",     name: "Gemini",     nameFa: "جمنای",      color: "#8E75B2", logo: "../icons/gemini.svg" },
   { host: "notebook.google.com",   name: "Gemini Notebook", nameFa: "جمنای نوت‌بوک", color: "#34A853", logo: "../icons/notebooklm.svg", altHost: "notebooklm.google.com" },
   { host: "chat.deepseek.com",     name: "DeepSeek",   nameFa: "دیپ سیک",    color: "#4D6BFE", logo: "../icons/deepseek.svg" },
@@ -40,6 +40,7 @@ const SITES = [
   { host: "pi.ai",                 name: "Pi",         nameFa: "پای",          color: "#15803D", logo: "../icons/pi.svg",         siteId: "pi",         optional: true, origins: ["https://pi.ai/*"] },
   { host: "sider.ai",              name: "Sider",        nameFa: "سایدر",        color: "#9333EA", gradient: "linear-gradient(135deg, #6366F1 0%, #9333EA 50%, #EC4899 100%)", logo: "../icons/sider.png",     siteId: "sider",      optional: true, origins: ["https://sider.ai/*"] },
   { host: "character.ai",          name: "Character.AI", nameFa: "کاراکتر ای‌آی", color: "#1C1C21", logo: "../icons/character.svg", siteId: "character",  optional: true, origins: ["https://character.ai/*", "https://*.character.ai/*"] },
+  { host: "translate.google.com",  name: "Google Translate", nameFa: "گوگل ترنسلیت", color: "#4285F4", logo: "../icons/translate.svg", siteId: "translate", optional: true, origins: ["https://translate.google.com/*"] },
 ];
 
 let grantedOrigins = new Set();
@@ -71,9 +72,11 @@ const I18N = {
     badgeGeometric: "Geometric",
     badgeCasual: "Casual",
     badgeCustom: "Custom",
+    customScopePersian: "Persian script only",
+    customScopeAll: "Persian + English",
     customFontLabel: "System or Uploaded Font",
     uploadFontBtn: "Upload .woff2 / .ttf",
-    uploadFontTooLarge: "Font file must be under 3 MB.",
+    uploadFontTooLarge: "Font file must be under 6 MB.",
     uploadFontInvalid: "Please select a .woff2, .woff, .ttf, or .otf font file.",
     vazirmatnDesc: "Balanced legibility across screen sizes. Clean proportioned letterforms optimized for modern digital displays.",
     estedadDesc: "Sharp contemporary sans-serif with high stroke clarity. Crisp geometry suited for technical text and chat streams.",
@@ -91,7 +94,7 @@ const I18N = {
     fontWeight: "Font Weight",
     resetDefaults: "Default",
     defaultBadge: "Default",
-    platformsHeading: "Supported AI Platforms",
+    platformsHeading: "Supported Platforms",
     platformsSub: "Toggle extension behavior independently per service or control all simultaneously via the master switch.",
     activeN: (n, t) => `${n}/${t} sites enabled`,
     privacyTitle: "100% Private, Secure & Free Forever",
@@ -116,9 +119,11 @@ const I18N = {
     badgeGeometric: "هندسی",
     badgeCasual: "صمیمی",
     badgeCustom: "شخصی",
+    customScopePersian: "فقط روی متن فارسی",
+    customScopeAll: "فارسی + انگلیسی",
     customFontLabel: "فایل فونت دلخواه (.woff2 / .ttf)",
     uploadFontBtn: "انتخاب فایل فونت",
-    uploadFontTooLarge: "حجم فایل فونت باید کمتر از ۳ مگابایت باشه.",
+    uploadFontTooLarge: "حجم فایل فونت باید کمتر از ۶ مگابایت باشه.",
     uploadFontInvalid: "لطفاً یک فایل فونت با فرمت woff2، woff، ttf یا otf انتخاب کن.",
     vazirmatnDesc: "خوانایی فوق‌العاده در تمام اندازه‌ها. خطوط متعادل و هماهنگ، بهینه‌سازی‌شده برای نمایشگرهای مدرن.",
     estedadDesc: "سن‌سریف معاصر و شفاف با خوانایی بالا. ساختار هندسی واضح و مناسب برای مکالمات فنی و کدنویسی.",
@@ -240,6 +245,7 @@ function applyI18n() {
   });
   updateSitesUI();
   updateVersionBadge();
+  syncCustomScopeUI();
   document.querySelectorAll("[data-tick]").forEach((el) => {
     el.textContent = formatLocaleDigits(el.dataset.tick);
   });
@@ -264,8 +270,24 @@ function saveState(state) {
   }
 }
 
-function syncStudioUploadedFont(fileObj) {
+const PERSIAN_UNICODE_RANGE = "U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F";
+const customFontScopeBtn = document.getElementById("customFontScopeBtn");
+
+function syncCustomScopeUI() {
+  if (!customFontScopeBtn) return;
+  const hasUploaded = Boolean(uploadedFontFile && uploadedFontFile.dataBase64);
+  customFontScopeBtn.hidden = !hasUploaded;
+  if (!hasUploaded) return;
+  const scope = currentState && currentState.customFontScope === "all" ? "all" : "persian";
+  customFontScopeBtn.classList.toggle("is-all", scope === "all");
+  customFontScopeBtn.textContent = scope === "all"
+    ? (t.customScopeAll || "Persian + English")
+    : (t.customScopePersian || "Persian only");
+}
+
+function syncStudioUploadedFont(fileObj, scope) {
   uploadedFontFile = fileObj || null;
+  const resolvedScope = scope === "all" ? "all" : "persian";
   if (studioUploadedFontFace && document.fonts && document.fonts.delete) {
     try { document.fonts.delete(studioUploadedFontFace); } catch (e) {}
     studioUploadedFontFace = null;
@@ -275,11 +297,9 @@ function syncStudioUploadedFont(fileObj) {
       const bin = atob(uploadedFontFile.dataBase64);
       const bytes = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      const ff = new FontFace("RustChinCustomUploaded", bytes.buffer, {
-        weight: "100 900",
-        style: "normal",
-        display: "swap",
-      });
+      const desc = { weight: "100 900", style: "normal", display: "swap" };
+      if (resolvedScope !== "all") desc.unicodeRange = PERSIAN_UNICODE_RANGE;
+      const ff = new FontFace("RustChinCustomUploaded", bytes.buffer, desc);
       document.fonts.add(ff);
       studioUploadedFontFace = ff;
       ff.load().catch(() => {});
@@ -295,6 +315,7 @@ function syncStudioUploadedFont(fileObj) {
       customFontFileNameEl.hidden = true;
     }
   }
+  syncCustomScopeUI();
 }
 
 function detectFontHasWeights(fontFamily) {
@@ -670,7 +691,7 @@ function initFontGrid() {
         alert(t.uploadFontInvalid);
         return;
       }
-      if (file.size > 3 * 1024 * 1024) {
+      if (file.size > 6 * 1024 * 1024) {
         alert(t.uploadFontTooLarge);
         return;
       }
@@ -683,7 +704,7 @@ function initFontGrid() {
           bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
         }
         const fileObj = { name: file.name, dataBase64: btoa(bin) };
-        syncStudioUploadedFont(fileObj);
+        syncStudioUploadedFont(fileObj, currentState.customFontScope);
         currentState.customFont = "";
         if (customFontInput) customFontInput.value = "";
         currentState.font = "custom";
@@ -698,10 +719,20 @@ function initFontGrid() {
     });
   }
 
+  if (customFontScopeBtn) {
+    customFontScopeBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      currentState.customFontScope = currentState.customFontScope === "all" ? "persian" : "all";
+      syncStudioUploadedFont(uploadedFontFile, currentState.customFontScope);
+      applyFont(currentState.font || "estedad");
+      saveState(currentState);
+    });
+  }
+
   if (removeFontBtn) {
     removeFontBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      syncStudioUploadedFont(null);
+      syncStudioUploadedFont(null, currentState.customFontScope);
       if (!currentState.customFont && currentState.font === "custom") {
         currentState.font = "estedad";
       }
@@ -915,6 +946,53 @@ function buildSitesList() {
   });
 }
 
+const enableAllOptionsBtn = document.getElementById("enableAllOptionsBtn");
+
+function getMissingOptionalSites() {
+  return SITES.filter((s) => s.optional && !hasSitePermission(s));
+}
+
+function syncEnableAllOptionsBtn() {
+  if (!enableAllOptionsBtn) return;
+  const missing = getMissingOptionalSites();
+  if (missing.length === 0) {
+    enableAllOptionsBtn.hidden = true;
+    return;
+  }
+  enableAllOptionsBtn.hidden = false;
+  const n = formatLocaleDigits(missing.length);
+  enableAllOptionsBtn.textContent = lang === "fa"
+    ? `فعال‌سازی ${n} سایت جدید`
+    : missing.length === 1
+      ? `Enable ${n} new site`
+      : `Enable ${n} new sites`;
+}
+
+if (enableAllOptionsBtn) {
+  enableAllOptionsBtn.addEventListener("click", () => {
+    const missing = getMissingOptionalSites();
+    if (missing.length === 0) {
+      enableAllOptionsBtn.hidden = true;
+      return;
+    }
+    const allOrigins = [...new Set(missing.flatMap((s) => s.origins || []))];
+    if (typeof chrome === "undefined" || !chrome.permissions) return;
+    chrome.permissions.request({ origins: allOrigins }, (granted) => {
+      if (!granted) return;
+      allOrigins.forEach((o) => grantedOrigins.add(o));
+      missing.forEach((s) => {
+        currentState.sites[s.host] = true;
+        if (s.altHost) currentState.sites[s.altHost] = true;
+      });
+      saveState(currentState);
+      updateSitesUI();
+      chrome.runtime.sendMessage({ type: "SYNC_OPTIONAL_SCRIPTS", injectAll: true }, () => {
+        void chrome.runtime.lastError;
+      });
+    });
+  });
+}
+
 function updateSitesCount() {
   const isMasterOn = currentState.masterEnabled !== false;
   const n = SITES.filter((s) => currentState.sites[s.host] !== false && hasSitePermission(s)).length;
@@ -928,6 +1006,7 @@ function updateSitesUI() {
   const isMasterOn = currentState.masterEnabled !== false;
   if (masterToggle) masterToggle.checked = isMasterOn;
   updateSitesCount();
+  syncEnableAllOptionsBtn();
   buildSitesList();
 }
 
@@ -1024,7 +1103,7 @@ function init() {
   if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.local) {
     chrome.storage.local.get(["state", "customFontFile"], (data) => {
       currentState = data.state || defaultState();
-      syncStudioUploadedFont(data.customFontFile || null);
+      syncStudioUploadedFont(data.customFontFile || null, currentState.customFontScope);
       if (!currentState.sites) currentState.sites = {};
       SITES.forEach((s) => {
         if (currentState.sites[s.host] === undefined) {
@@ -1049,11 +1128,17 @@ function init() {
 if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.onChanged) {
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area === "local" && changes.customFontFile) {
-      syncStudioUploadedFont(changes.customFontFile.newValue || null);
+      syncStudioUploadedFont(changes.customFontFile.newValue || null, currentState.customFontScope);
       applyFont(currentState.font || "estedad");
     }
     if (area === "local" && changes.state) {
+      const prevScope = currentState && currentState.customFontScope;
       currentState = changes.state.newValue;
+      if (uploadedFontFile && currentState.customFontScope !== prevScope) {
+        syncStudioUploadedFont(uploadedFontFile, currentState.customFontScope);
+      } else {
+        syncCustomScopeUI();
+      }
       syncThemeUI(currentState.theme || "auto");
       if (customFontInput && currentState.customFont !== undefined) {
         customFontInput.value = currentState.customFont;
