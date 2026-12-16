@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.5.1] - 2026-12-16
+
+### Added
+- **Google Translate Support (`translate.google.com`)**: Added dedicated `sites/translate.js` and official `icons/translate.svg` (37th supported platform) for clean RTL direction and Persian typography across both source and translation boxes while keeping English text LTR.
+- **Custom Font Scope Toggle (`Persian-only` vs `All text`)**: Added granular scoping in `core/engine.js`, `popup/popup.js`, and `options/options.js` so uploaded local fonts (`.woff2`, `.woff`, `.ttf`, `.otf`) style Persian/Arabic text by default without altering English characters, with an optional bilingual toggle.
+- **Dynamic Light/Dark Icons & Studio Parity**: Extended automatic light/dark icon polarity and popup/studio visual sync across all newly added platforms.
+
+### Fixed
+- **ChatGPT DOM Update (`sites/chatgpt.js`)**: Updated selectors for ChatGPT's latest `[data-user-message-bubble]`, `[data-markdown-text-tone='user-message']`, `.rich-text-user-turn`, `[data-markdown-text-style='assistant-message']`, `[data-response-body]`, and `[data-talvt-turn-state]` blocks.
+- **Persian Naming Sync**: Standardized Persian platform naming to **`کلاد`** across extension UI, store locales, website, and blog guides.
+
+---
+
 ## [1.5.0] - 2026-12-12
 
 ### Added
