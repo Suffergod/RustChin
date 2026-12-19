@@ -181,7 +181,7 @@ function resolveTheme(pref) {
   return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
-const STORE_URL = "https://chromewebstore.google.com/detail/rustchin-persian-rtl-vazi/mhmnoojpobfgkpdkdmaaejiimolgagck";
+const STORE_URL = "https://chromewebstore.google.com/detail/rustchin-%D8%B1%D8%A7%D8%B3%D8%AA%E2%80%8C%DA%86%DB%8C%D9%86-persian/mhmnoojpobfgkpdkdmaaejiimolgagck";
 const REVIEW_URL = STORE_URL + "/reviews";
 // The site's feedback page, not the raw GitHub issue list. It asks the
 // questions that make a report actionable (which platform, which layout, what

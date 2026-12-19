@@ -1,7 +1,7 @@
 <div dir="rtl">
 
 <p align="center">
-  <a href="https://chromewebstore.google.com/detail/rustchin-persian-rtl-vazi/mhmnoojpobfgkpdkdmaaejiimolgagck">
+  <a href="https://chromewebstore.google.com/detail/rustchin-%D8%B1%D8%A7%D8%B3%D8%AA%E2%80%8C%DA%86%DB%8C%D9%86-persian/mhmnoojpobfgkpdkdmaaejiimolgagck">
     <img src="icons/squareicon128.png" width="88" alt="راست‌چین | RustChin">
   </a>
 </p>
@@ -443,7 +443,7 @@
 
 ### روش اول: نصب مستقیم از کروم وب‌استور و فایرفاکس (پیشنهادی)
 ساده‌ترین روش با دریافت خودکار به‌روزرسانی‌ها:
-- 👉 [**صفحه رسمی افزونه راست‌چین در Chrome Web Store**](https://chromewebstore.google.com/detail/rustchin-persian-rtl-vazi/mhmnoojpobfgkpdkdmaaejiimolgagck)
+- 👉 [**صفحه رسمی افزونه راست‌چین در Chrome Web Store**](https://chromewebstore.google.com/detail/rustchin-%D8%B1%D8%A7%D8%B3%D8%AA%E2%80%8C%DA%86%DB%8C%D9%86-persian/mhmnoojpobfgkpdkdmaaejiimolgagck)
 - 🦊 [**صفحه رسمی افزونه راست‌چین در Firefox Add-ons**](https://addons.mozilla.org/en-US/firefox/addon/rustchin/)
 
 > [!IMPORTANT]

@@ -29,7 +29,7 @@ The [LICENSE](LICENSE) permits you to fork and distribute this code. If you do, 
 
 The only official distribution is the Chrome Web Store listing:
 
-https://chromewebstore.google.com/detail/rustchin-persian-rtl-vazi/mhmnoojpobfgkpdkdmaaejiimolgagck
+https://chromewebstore.google.com/detail/rustchin-%D8%B1%D8%A7%D8%B3%D8%AA%E2%80%8C%DA%86%DB%8C%D9%86-persian/mhmnoojpobfgkpdkdmaaejiimolgagck
 
 Anything published anywhere else is not from us and is not supported.
 
