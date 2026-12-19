@@ -9,12 +9,12 @@
 <h1 align="center">راست‌چین | RustChin</h1>
 
 <p align="center">
-  <b>راست‌چین‌سازی هوشمند، پشتیبانی از ۳۶ پلتفرم هوش مصنوعی (چت‌جی‌پی‌تی، جمنای، کلاد، دیپ‌سیک و...)، ۶ فونت متغیر فارسی، تنظیم وزن فونت و آپلود فونت دلخواه</b><br>
+  <b>راست‌چین‌سازی هوشمند، پشتیبانی از ۳۷ پلتفرم هوش مصنوعی و وب (چت‌جی‌پی‌تی، جمنای، کلاد، دیپ‌سیک، گوگل ترنسلیت و...)، ۶ فونت متغیر فارسی، تنظیم وزن فونت و آپلود فونت دلخواه</b><br>
   سبک، پرسرعت، کاملاً متن‌باز و بدون ارسال حتی یک بایت داده.
 </p>
 
 <p align="center">
-  <sub>Open-source Chrome &amp; Firefox extension for clean Persian RTL layout (also supporting Arabic, Urdu &amp; Kurdish), tables, code isolation, 6 variable Persian fonts, weight control (100–900), and <b>custom local font upload (.woff2 / .ttf)</b> across 36 AI platforms.</sub>
+  <sub>Open-source Chrome &amp; Firefox extension for clean Persian RTL layout (also supporting Arabic, Urdu &amp; Kurdish), tables, code isolation, 6 variable Persian fonts, weight control (100–900), and <b>custom local font upload (.woff2 / .ttf)</b> across 37 AI &amp; web platforms.</sub>
 </p>
 
 <p align="center">
@@ -28,12 +28,19 @@
 
 <p align="center">
   <a href="https://rust-chin.ir/"><img src="https://img.shields.io/badge/website-rust--chin.ir-blueviolet?style=flat-square" alt="Official Website"></a>
-  <img src="https://img.shields.io/badge/version-1.5.0-blue?style=flat-square" alt="Version 1.5.0">
-  <img src="https://img.shields.io/badge/platforms-36-0ea5e9?style=flat-square" alt="36 Supported AI Platforms">
+  <img src="https://img.shields.io/badge/version-1.5.1-blue?style=flat-square" alt="Version 1.5.1">
+  <img src="https://img.shields.io/badge/platforms-37-0ea5e9?style=flat-square" alt="37 Supported AI Platforms">
   <img src="https://img.shields.io/badge/manifest-v3-orange?style=flat-square" alt="Manifest V3">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="MIT License"></a>
   <a href="PRIVACY.md"><img src="https://img.shields.io/badge/privacy-zero%20data-brightgreen?style=flat-square" alt="Zero Data"></a>
   <a href="https://www.linkedin.com/in/mahancn/"><img src="https://img.shields.io/badge/🎨_logo-MahanCN-blue?style=flat-square&logo=linkedin&logoColor=white" alt="Logo by MahanCN"></a>
+</p>
+
+<p align="center">
+  <a href="https://rust-chin.ir/blog">بلاگ و راهنمای ۳۷ پلتفرم</a> ·
+  <a href="https://rust-chin.ir/blog/chatgpt-font">تغییر فونت فارسی چت‌جی‌پی‌تی</a> ·
+  <a href="https://rust-chin.ir/blog/deepseek-rtl">راست‌چین دیپ‌سیک (DeepSeek RTL)</a> ·
+  <a href="https://rust-chin.ir/en/blog/best-rtl-ai-extensions">Best RTL AI Extensions (EN)</a>
 </p>
 
 <p align="center">
@@ -509,7 +516,7 @@ chrome://extensions
 RustChin/
 ├── core/
 │   └── engine.js              # MutationObserver engine, direction detection, DOM isolation
-├── sites/                     # Declarative chatbot targets (36 platforms: 15 core + 21 optional)
+├── sites/                     # Declarative platform targets (37 platforms: 15 core + 22 optional)
 │   ├── chatgpt.js ... kimi.js # 15 always-on core platforms
 │   └── infinall.js ... character.js # 21 one-click optional platforms
 ├── fonts/                     # 6 bundled variable font assets (Estedad, Vazirmatn, Dastkhat, Sahel, Arad, Mikhak)
