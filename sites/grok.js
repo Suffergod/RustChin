@@ -203,20 +203,29 @@ RustChin.start({
     }
 
     .bidi-scope pre,
-    .bidi-scope code,
+    .bidi-scope code:not(.rc-inline-code-rtl),
     .bidi-scope pre *,
-    .bidi-scope code * {
+    .bidi-scope code:not(.rc-inline-code-rtl) * {
       direction: ltr !important;
       unicode-bidi: isolate !important;
       text-align: left !important;
     }
 
-    .bidi-scope code:not(pre code),
+    .bidi-scope code:not(pre code):not(.rc-inline-code-rtl),
     .bidi-scope .katex,
     .bidi-scope .math,
     .bidi-scope [class*='math' i] {
       direction: ltr !important;
       unicode-bidi: isolate !important;
+      display: inline-block;
+    }
+    .bidi-scope code.rc-inline-code-rtl,
+    code.rc-inline-code-rtl {
+      direction: rtl !important;
+      unicode-bidi: isolate !important;
+      font-family: var(--rc-font) !important;
+      line-height: 1.75 !important;
+      padding-block: 2px !important;
       display: inline-block;
     }
   `,

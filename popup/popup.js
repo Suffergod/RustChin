@@ -9,7 +9,7 @@
 const SITES = [
   { host: "chatgpt.com",           name: "ChatGPT",    nameFa: "چت جی‌پی‌تی", color: "#10A37F", logo: "../icons/chatgpt.svg",    siteId: "chatgpt" },
   { host: "claude.ai",             name: "Claude",     nameFa: "کلاد",       color: "#D97757", logo: "../icons/claude.svg",     siteId: "claude" },
-  { host: "gemini.google.com",     name: "Gemini",     nameFa: "جمنای",      color: "#8E75B2", logo: "../icons/gemini.svg",     siteId: "gemini" },
+  { host: "gemini.google.com",     name: "Gemini",     nameFa: "جمنای",      color: "#8E75B2", logo: "../icons/gemini.svg",     siteId: "gemini", extraOptionalOrigins: ["https://*.scf.usercontent.goog/*"] },
   { host: "notebook.google.com",   name: "Gemini Notebook", nameFa: "جمنای نوت‌بوک", color: "#34A853", logo: "../icons/notebooklm.svg", siteId: "notebooklm", altHost: "notebooklm.google.com" },
   { host: "chat.deepseek.com",     name: "DeepSeek",   nameFa: "دیپ سیک",    color: "#4D6BFE", logo: "../icons/deepseek.svg",   siteId: "deepseek" },
   { host: "copilot.microsoft.com", name: "Copilot",    nameFa: "کوپایلت",   color: "#0EA5E9", logo: "../icons/copilot.svg",    siteId: "copilot", altHost: "copilot.com" },
@@ -44,6 +44,8 @@ const SITES = [
   { host: "sider.ai",              name: "Sider",        nameFa: "سایدر",        color: "#9333EA", gradient: "linear-gradient(135deg, #6366F1 0%, #9333EA 50%, #EC4899 100%)", logo: "../icons/sider.png",     siteId: "sider",      optional: true, origins: ["https://sider.ai/*"] },
   { host: "character.ai",          name: "Character.AI", nameFa: "کاراکتر ای‌آی", color: "#1C1C21", logo: "../icons/character.svg", siteId: "character",  optional: true, origins: ["https://character.ai/*", "https://*.character.ai/*"] },
   { host: "translate.google.com",  name: "Google Translate", nameFa: "گوگل ترنسلیت", color: "#4285F4", logo: "../icons/translate.svg", siteId: "translate", optional: true, origins: ["https://translate.google.com/*"] },
+  { host: "web.telegram.org",      name: "Telegram Web",     nameFa: "تلگرام وب",    color: "#2AABEE", gradient: "linear-gradient(135deg, #2AABEE 0%, #229ED9 100%)", logo: "../icons/telegram.svg",  siteId: "telegram",  optional: true, origins: ["https://web.telegram.org/*"] },
+  { host: "miniapps.ai",           name: "Miniapps.ai",      nameFa: "مینی‌اپس",      color: "#1384EA", gradient: "linear-gradient(135deg, #0A65CA 0%, #1384EA 45%, #EC45EE 100%)", logo: "../icons/miniapps.svg",  siteId: "miniapps",  optional: true, origins: ["https://miniapps.ai/*", "https://*.miniapps.ai/*"] },
 ];
 
 let grantedOrigins = new Set();
@@ -357,6 +359,19 @@ function buildSites(state) {
     row.appendChild(right);
 
     input.addEventListener("change", () => {
+      if (input.checked && !site.optional && site.extraOptionalOrigins && typeof chrome !== "undefined" && chrome.permissions) {
+        const missingExtra = site.extraOptionalOrigins.filter((o) => !grantedOrigins.has(o));
+        if (missingExtra.length > 0) {
+          chrome.permissions.request({ origins: missingExtra }, (granted) => {
+            if (granted) {
+              missingExtra.forEach((o) => grantedOrigins.add(o));
+              chrome.runtime.sendMessage({ type: "SYNC_OPTIONAL_SCRIPTS", injectAll: true }, () => {
+                void chrome.runtime.lastError;
+              });
+            }
+          });
+        }
+      }
       if (input.checked && site.optional && site.origins && typeof chrome !== "undefined" && chrome.permissions) {
         chrome.permissions.request({ origins: site.origins }, (granted) => {
           if (!granted) {
@@ -392,32 +407,46 @@ function getMissingOptionalSites() {
   return SITES.filter((s) => s.optional && !hasSitePermission(s));
 }
 
+function getMissingExtraOrigins() {
+  return [...new Set(
+    SITES.flatMap((s) => s.extraOptionalOrigins || []).filter((o) => !grantedOrigins.has(o))
+  )];
+}
+
 function syncEnableAllButton() {
   if (!enableAllSitesBtn) return;
   const missing = getMissingOptionalSites();
-  if (missing.length === 0) {
+  const missingExtra = getMissingExtraOrigins();
+  if (missing.length === 0 && missingExtra.length === 0) {
     enableAllSitesBtn.hidden = true;
     return;
   }
   enableAllSitesBtn.hidden = false;
   if (enableAllSitesLabel) {
-    const n = formatLocaleDigits(missing.length);
-    enableAllSitesLabel.textContent = lang === "fa"
-      ? `فعال‌سازی ${n} سایت جدید`
-      : missing.length === 1
-        ? `Enable ${n} new site`
-        : `Enable ${n} new sites`;
+    if (missing.length === 0 && missingExtra.length > 0) {
+      enableAllSitesLabel.textContent = lang === "fa"
+        ? "فعال‌سازی ویجت‌های جمنای"
+        : "Enable Gemini widgets";
+    } else {
+      const n = formatLocaleDigits(missing.length);
+      enableAllSitesLabel.textContent = lang === "fa"
+        ? `فعال‌سازی ${n} سایت جدید`
+        : missing.length === 1
+          ? `Enable ${n} new site`
+          : `Enable ${n} new sites`;
+    }
   }
 }
 
 if (enableAllSitesBtn) {
   enableAllSitesBtn.addEventListener("click", () => {
     const missing = getMissingOptionalSites();
-    if (missing.length === 0) {
+    const extraOrigins = getMissingExtraOrigins();
+    if (missing.length === 0 && extraOrigins.length === 0) {
       enableAllSitesBtn.hidden = true;
       return;
     }
-    const allOrigins = [...new Set(missing.flatMap((s) => s.origins || []))];
+    const allOrigins = [...new Set([...missing.flatMap((s) => s.origins || []), ...extraOrigins])];
     if (typeof chrome === "undefined" || !chrome.permissions) return;
     chrome.permissions.request({ origins: allOrigins }, (granted) => {
       if (!granted) return;

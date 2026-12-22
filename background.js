@@ -54,7 +54,9 @@ const SUPPORTED_SITES = [
   "scite.ai",
   "sider.ai",
   "flow.google.com",
-  "translate.google.com"
+  "translate.google.com",
+  "web.telegram.org",
+  "miniapps.ai"
 ];
 
 const OPTIONAL_SCRIPTS = [
@@ -78,8 +80,11 @@ const OPTIONAL_SCRIPTS = [
   { id: "character",  matches: ["https://character.ai/*", "https://*.character.ai/*"],                         js: ["core/engine.js", "sites/character.js"] },
   { id: "scite",      matches: ["https://scite.ai/*"],                                                         js: ["core/engine.js", "sites/scite.js"] },
   { id: "sider",      matches: ["https://sider.ai/*"],                                                         js: ["core/engine.js", "sites/sider.js"] },
-  { id: "flow",       matches: ["https://flow.google.com/*"],                                                  js: ["core/engine.js", "sites/flow.js"] },
-  { id: "translate",  matches: ["https://translate.google.com/*"],                                             js: ["core/engine.js", "sites/translate.js"] }
+  { id: "flow",           matches: ["https://flow.google.com/*"],                                                  js: ["core/engine.js", "sites/flow.js"] },
+  { id: "translate",      matches: ["https://translate.google.com/*"],                                             js: ["core/engine.js", "sites/translate.js"] },
+  { id: "telegram",       matches: ["https://web.telegram.org/*"],                                                 js: ["core/engine.js", "sites/telegram.js"] },
+  { id: "miniapps",       matches: ["https://miniapps.ai/*", "https://*.miniapps.ai/*"],                           js: ["core/engine.js", "sites/miniapps.js"] },
+  { id: "gemini-widgets", matches: ["https://*.scf.usercontent.goog/*"], parentTabMatches: ["https://gemini.google.com/*"], js: ["sites/gemini-widgets.js"], allFrames: true, matchOriginAsFallback: true }
 ];
 
 async function syncOptionalScripts() {
@@ -98,13 +103,16 @@ async function syncOptionalScripts() {
       const allowedMatches = item.matches.filter((m) => granted.has(m));
       if (allowedMatches.length > 0) {
         if (!existingIds.has(scriptId)) {
-          toRegister.push({
+          const reg = {
             id: scriptId,
             matches: allowedMatches,
             js: item.js,
             runAt: "document_idle",
             persistAcrossSessions: true
-          });
+          };
+          if (item.allFrames) reg.allFrames = true;
+          if (item.matchOriginAsFallback) reg.matchOriginAsFallback = true;
+          toRegister.push(reg);
         }
       } else if (existingIds.has(scriptId)) {
         toUnregister.push(scriptId);
@@ -137,6 +145,7 @@ async function syncMissingBadge(state) {
     const granted = new Set((perms && perms.origins) || []);
     let missingCount = 0;
     for (const item of OPTIONAL_SCRIPTS) {
+      if (item.hiddenFromBadge) continue;
       if (!item.matches.some((m) => granted.has(m))) {
         missingCount += 1;
       }
@@ -172,11 +181,14 @@ async function injectOptionalSite(siteId) {
   const item = OPTIONAL_SCRIPTS.find((s) => s.id === siteId);
   if (!item) return;
   try {
-    const tabs = await chrome.tabs.query({ url: item.matches });
+    const queryUrls = item.parentTabMatches || item.matches;
+    const tabs = await chrome.tabs.query({ url: queryUrls });
     for (const tab of tabs) {
       if (!tab.id) continue;
+      const target = { tabId: tab.id };
+      if (item.allFrames) target.allFrames = true;
       chrome.scripting.executeScript({
-        target: { tabId: tab.id },
+        target,
         files: item.js
       }).catch(() => {});
     }
@@ -318,9 +330,35 @@ chrome.commands.onCommand.addListener((command) => {
   }
 });
 
+const FONT_B64_CACHE = {};
+
+async function getFontBase64(relativePath) {
+  if (!relativePath || !relativePath.startsWith("fonts/") || !relativePath.endsWith(".woff2")) {
+    return null;
+  }
+  if (FONT_B64_CACHE[relativePath]) return FONT_B64_CACHE[relativePath];
+  const resp = await fetch(chrome.runtime.getURL(relativePath));
+  if (!resp.ok) return null;
+  const buf = new Uint8Array(await resp.arrayBuffer());
+  let bin = "";
+  const chunk = 0x8000;
+  for (let i = 0; i < buf.length; i += chunk) {
+    bin += String.fromCharCode.apply(null, buf.subarray(i, i + chunk));
+  }
+  const b64 = btoa(bin);
+  FONT_B64_CACHE[relativePath] = b64;
+  return b64;
+}
+
 // Relay toggle updates from the popup to every open tab. Tabs without a
 // RustChin content script simply reject; we swallow those silently.
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (message.type === "GET_FONT_BASE64") {
+    getFontBase64(message.path)
+      .then((dataBase64) => sendResponse({ ok: !!dataBase64, dataBase64 }))
+      .catch(() => sendResponse({ ok: false, dataBase64: null }));
+    return true;
+  }
   if (message.type === "STATE_CHANGED") {
     updateActionIcon(message.state);
     chrome.tabs.query({}, (tabs) => {

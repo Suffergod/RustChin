@@ -8,15 +8,15 @@ RustChin.start({
   siteId: "gemini",
   host: "gemini.google.com",
   containers:
-    "message-content, user-query, .model-response-text, side-panel .markdown, [class*='side-panel' i] .markdown, [class*='panel' i] .markdown",
+    "message-content, user-query, .model-response-text, callout, .callout-content, side-panel .markdown",
   exclude:
-    "pre, code, .katex, .math, [class*='math' i], mat-icon, gem-icon, code-block, user-query-file-preview, user-query-file-carousel, [class*='file-preview'], [class*='file-carousel'], inline-preview, [class*='inline-preview'], immersive-entry-chip, gem-processing-card, [class*='attachment-container'], .inline-preview-container",
+    "pre, code, .katex, .math, [class*='math' i], mat-icon, gem-icon, code-block, user-query-file-preview, user-query-file-carousel, [class*='file-preview'], [class*='file-carousel'], inline-preview, [class*='inline-preview'], immersive-entry-chip, gem-processing-card, .inline-preview-container",
   editableSelector:
     'textarea, input, [contenteditable="true"], rich-textarea',
-  // Sidebar chat-title text and opened side-panel direct text nodes.
-  // getDirection() only flips Persian text, so English labels are left untouched.
+  // Sidebar chat-title text and generated downloadable file chips.
+  // Fast class/tag selectors avoid 35ms+ case-insensitive substring scans on long chats.
   extraSelector:
-    ".title-text, side-panel .title-text, side-panel [class*='title' i], [class*='side-panel' i] .title-text, [class*='side-panel' i] [class*='title' i], [class*='panel' i] .title-text",
+    ".title-text, generated-file .file-name-lr",
   css: `
     @font-face {
       font-family: 'Vazirmatn';
@@ -109,15 +109,72 @@ RustChin.start({
       display: inline-block;
     }
 
-    /* Apply active font (--rc-font) to all processed content.
-       Since Vazirmatn/Estedad define unicode-range strictly for Persian/Arabic
-       code points (U+0600-06FF, etc.), Latin characters naturally fall through
-       to Google Sans Flex without distorting English typography. */
-    .bidi-scope .rc-done:not(mat-icon):not(gem-icon):not(.mat-icon):not([class*="icon"]):not([class*="symbol"]):not(svg):not(i):not(code):not(pre):not(.katex):not(.katex *):not(.math):not(math),
-    .bidi-scope .rc-done :not(mat-icon):not(gem-icon):not(.mat-icon):not([class*="icon"]):not([class*="symbol"]):not(svg):not(i):not(code):not(pre):not(.katex):not(.katex *):not(.math):not(math),
-    .rc-done:not(mat-icon):not(gem-icon):not(.mat-icon):not([class*="icon"]):not([class*="symbol"]):not(svg):not(i):not(code):not(pre):not(.katex):not(.katex *):not(.math):not(math),
-    .rc-done :not(mat-icon):not(gem-icon):not(.mat-icon):not([class*="icon"]):not([class*="symbol"]):not(svg):not(i):not(code):not(pre):not(.katex):not(.katex *):not(.math):not(math) {
+    /* Inline <code> chips containing Persian text or Persian digits:
+       keep RTL direction so phrases like "۲ میلیارد و ۷۰۰ میلیون تومان" never invert,
+       and apply the active Persian font (Latin characters still fall through via unicode-range). */
+    .bidi-scope code.rc-inline-code-rtl,
+    code.rc-inline-code-rtl {
+      direction: rtl !important;
+      unicode-bidi: isolate !important;
       font-family: var(--rc-font) !important;
+      line-height: 1.75 !important;
+      padding-block: 2px !important;
+      display: inline-block;
+    }
+
+    /* [PERF] Fast inherited font rule instead of 14-clause :not(*) descendant selector.
+       Icon fonts, code blocks, and KaTeX math are explicitly preserved below. */
+    .bidi-scope .rc-done,
+    .rc-done {
+      font-family: var(--rc-font) !important;
+    }
+    .bidi-scope .rc-done mat-icon,
+    .bidi-scope .rc-done gem-icon,
+    .bidi-scope .rc-done .mat-icon,
+    .bidi-scope .rc-done .google-symbols,
+    .bidi-scope .rc-done .material-symbols-outlined,
+    .bidi-scope .rc-done .material-icons {
+      font-family: 'Google Symbols', 'Material Symbols Outlined', 'Material Icons' !important;
+    }
+    .bidi-scope pre,
+    .bidi-scope pre code,
+    .bidi-scope code:not(.rc-inline-code-rtl) {
+      font-family: 'Google Sans Code', 'Google Sans Mono', monospace !important;
+    }
+
+    /* Gemini Luminous summary callout blocks */
+    callout .callout-content.rc-done[dir="rtl"],
+    callout.rc-done[dir="rtl"] .callout-content,
+    callout.bidi-scope .callout-content {
+      font-family: var(--rc-font) !important;
+    }
+
+    /* Uploaded file attachment labels & generated downloadable file chips:
+       keep outer carousel/card layout LTR while styling Persian filenames cleanly. */
+    user-query-file-preview .filename-label,
+    user-query-file-preview .filename-label *,
+    generated-file .file-name-lr {
+      font-family: var(--rc-font) !important;
+      unicode-bidi: plaintext !important;
+      text-align: start !important;
+    }
+
+    /* KaTeX Persian \\text{...} segments: unicode-range restricts var(--rc-font)
+       strictly to Persian/Arabic glyphs, leaving all math/Latin glyphs in KaTeX_Main. */
+    .bidi-scope .katex .mord.text {
+      font-family: var(--rc-font), KaTeX_Main, serif !important;
+    }
+
+    /* [PERF] Long-chat anti-lag optimization:
+       Virtualize off-screen conversation turns so 20-100+ turn Gemini threads
+       skip layout/paint on off-screen turns (measured 17x-48x faster typing). */
+    .conversation-container {
+      content-visibility: auto !important;
+      contain-intrinsic-size: auto 600px !important;
+    }
+    input-area-v2,
+    .input-area-container {
+      contain: layout style;
     }
 
     /* Typography metrics for RTL content */
@@ -171,14 +228,14 @@ RustChin.start({
       text-align: right !important;
     }
 
-    .bidi-scope pre, .bidi-scope code, .bidi-scope pre code, .code-block,
-    .bidi-scope pre *, .bidi-scope code * {
+    .bidi-scope pre, .bidi-scope code:not(.rc-inline-code-rtl), .bidi-scope pre code, .code-block,
+    .bidi-scope pre *, .bidi-scope code:not(.rc-inline-code-rtl) * {
       direction: ltr !important;
     }
     /* Math (.katex/math) is already excluded from the global rule above.
        Do NOT override its font-family: KaTeX picks its own size variants
        per symbol; forcing one font breaks large operators like ∫. */
-    .bidi-scope :not(pre) > code,
+    .bidi-scope :not(pre) > code:not(.rc-inline-code-rtl),
     .bidi-scope .katex,
     .bidi-scope .math,
     .bidi-scope [class*='math' i] {

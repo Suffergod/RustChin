@@ -7,10 +7,14 @@
 RustChin.start({
   siteId: "aistudio",
   host: "aistudio.google.com",
-  containers: ".markdown-wrapper, .v4-prose-markdown, ms-cmark-node, ms-text-chunk, ms-thought-chunk",
-  extraSelector: "ms-chat-turn .turn-content p, ms-chat-turn ms-cmark-node, [class*='history' i] a",
-  exclude: "pre, code, .katex, .math, [class*='math' i], mat-icon, .material-symbols-outlined, .material-icons",
-  editableSelector: 'ms-autosize-textarea textarea, textarea, [contenteditable="true"]',
+  containers:
+    ".markdown-wrapper, .v4-prose-markdown, .compact-markdown, ms-cmark-node, ms-text-chunk, ms-thought-chunk, ms-chat-turn .turn-content, ms-prompt-chunk, ms-bidi-chat, ms-flipping-card",
+  extraSelector:
+    "ms-chat-turn .turn-content p, ms-chat-turn ms-cmark-node, ms-library-table a.name-link, ms-gallery-user-apps a, .page-header h1.page-title, [class*='history' i] a, ms-system-instructions-panel textarea",
+  exclude:
+    "pre, code, .katex, .math, [class*='math' i], mat-icon, .material-symbols-outlined, .material-icons, .monaco-editor, textarea.monaco-mouse-cursor-text",
+  editableSelector:
+    'ms-prompt-box textarea, ms-autosize-textarea textarea, ms-system-instructions-panel textarea, ms-autocomplete-textarea [role="textbox"], ms-input-field input, input.compact-input, textarea, [contenteditable="true"], [contenteditable="plaintext-only"]',
   numberedLists: true,
   css: `
     @font-face {
@@ -79,11 +83,28 @@ RustChin.start({
     :root[data-rc-font="dastkhat"] { --rc-font: 'Dastkhat', system-ui, sans-serif; }
     :root[data-rc-font="custom"]  { --rc-font: var(--rc-custom-font, 'Vazirmatn'), system-ui, sans-serif; }
 
-    .bidi-scope .rc-done:not(code):not(pre):not(mat-icon):not(.material-symbols-outlined):not(.material-icons):not(.katex):not(.katex *):not(.math):not(.math *),
-    .bidi-scope .rc-done :not(svg):not(code):not(pre):not(mat-icon):not(.material-symbols-outlined):not(.material-icons):not(.katex):not(.katex *):not(.math):not(.math *),
-    .rc-done:not(code):not(pre):not(mat-icon):not(.material-symbols-outlined):not(.material-icons):not(.katex):not(.katex *):not(.math):not(.math *),
-    .rc-done :not(svg):not(code):not(pre):not(mat-icon):not(.material-symbols-outlined):not(.material-icons):not(.katex):not(.katex *):not(.math):not(.math *) {
+    /* [PERF] Fast inherited font rule instead of heavy multi-clause :not(*) selector.
+       Material icon ligatures, code blocks, and KaTeX math are explicitly protected below. */
+    .bidi-scope .rc-done,
+    .rc-done {
       font-family: var(--rc-font) !important;
+    }
+    .bidi-scope .rc-done mat-icon,
+    .bidi-scope .rc-done .material-symbols-outlined,
+    .bidi-scope .rc-done .material-icons,
+    .bidi-scope .rc-done .google-symbols {
+      font-family: 'Material Symbols Outlined', 'Google Symbols', 'Material Icons' !important;
+    }
+    .bidi-scope pre,
+    .bidi-scope pre code,
+    .bidi-scope code:not(.rc-inline-code-rtl) {
+      font-family: 'Google Sans Code', 'Roboto Mono', monospace !important;
+    }
+    .bidi-scope .katex .mord.text {
+      font-family: var(--rc-font), KaTeX_Main, serif !important;
+    }
+    ms-prompt-box {
+      contain: layout style;
     }
 
     .bidi-scope p.rc-done[dir="rtl"],
@@ -106,10 +127,22 @@ RustChin.start({
       line-height: 1.45 !important;
     }
 
-    .rc-input[dir="rtl"] {
+    .rc-input[dir="rtl"],
+    [contenteditable="plaintext-only"].rc-input[dir="rtl"] {
       font-family: var(--rc-font) !important;
       direction: rtl !important;
       text-align: right !important;
+    }
+    ms-library-table a.name-link.rc-done[dir="rtl"] {
+      display: inline-block;
+      direction: rtl !important;
+      unicode-bidi: isolate !important;
+      font-family: var(--rc-font) !important;
+    }
+    .page-header h1.page-title.rc-done[dir="rtl"] {
+      font-family: var(--rc-font) !important;
+      direction: rtl !important;
+      text-align: center !important;
     }
 
     .bidi-scope [dir="rtl"],
@@ -169,20 +202,31 @@ RustChin.start({
     }
 
     .bidi-scope pre,
-    .bidi-scope code,
+    .bidi-scope code:not(.rc-inline-code-rtl),
     .bidi-scope pre *,
-    .bidi-scope code * {
+    .bidi-scope code:not(.rc-inline-code-rtl) * {
       direction: ltr !important;
       unicode-bidi: isolate !important;
       text-align: left !important;
     }
 
-    .bidi-scope code:not(pre code),
+    .bidi-scope code:not(pre code):not(.rc-inline-code-rtl),
     .bidi-scope .katex,
     .bidi-scope .math,
     .bidi-scope [class*='math' i] {
       direction: ltr !important;
       unicode-bidi: isolate !important;
+      display: inline-block;
+    }
+    .bidi-scope code.rc-inline-code-rtl,
+    code.rc-inline-code-rtl,
+    .bidi-scope span.inline-code.rc-inline-code-rtl,
+    span.inline-code.rc-inline-code-rtl {
+      direction: rtl !important;
+      unicode-bidi: isolate !important;
+      font-family: var(--rc-font) !important;
+      line-height: 1.75 !important;
+      padding-block: 2px !important;
       display: inline-block;
     }
   `,

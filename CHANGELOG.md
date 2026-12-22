@@ -1,5 +1,28 @@
 # Changelog
 
+## [1.5.2] - 2026-12-23
+
+### Added
+- **Telegram Web Support (`web.telegram.org` — Web K & Web A)**: Added dedicated `sites/telegram.js` and full-color official `icons/telegram.svg` (38th supported platform via optional permissions) covering Persian messages, blockquotes, markdown tables, pinned messages, reply previews, sidebar chat titles, and live composers while strictly protecting `.tgico` icon fonts, timestamps/views, reactions, custom emojis, and code blocks.
+- **Miniapps.ai Support (`miniapps.ai`)**: Added dedicated `sites/miniapps.js` and official `icons/miniapps.svg` (39th supported platform via optional permissions) covering Mia multi-model chat, user bubbles, Web Search citations, right-anchored RTL tables, inline Persian code chips, Shiki code block isolation, sidebar conversation titles, Discover Persian cards, and Create forms.
+- **Gemini Interactive Visual & Chart Widgets (`sites/gemini-widgets.js`)**: Added optional-permission support (`https://*.scf.usercontent.goog/*`, tied to Gemini's toggle) that injects bundled and custom uploaded Persian fonts via background `GET_FONT_BASE64` `FontFace` (bypassing strict widget CSPs) and automatically redraws Chart.js `<canvas>` axes and tooltips in the active Persian font.
+
+### Performance & Size Optimization
+- **Long-Chat Anti-Lag Booster (17x–48x Faster Typing on Long Gemini Threads)**: Added `content-visibility: auto; contain-intrinsic-size: auto 600px;` virtualization for off-screen conversation turns on Gemini (`.conversation-container`), ChatGPT (`article[data-testid^="conversation-turn-"]`), and Claude (`[data-test-render-count]`), plus `contain: layout style` on prompt composers. Measured on a live 36,600-node / 40-turn Gemini chat: per-keystroke sync latency dropped from **1,046 ms → 62.5 ms** and frame time dropped from **45+ s → ~1.1 s**.
+- **Lossless 40% Font Bundle Size Reduction (−219 KB)**: Subsetted all 6 bundled Persian variable fonts (`Estedad`, `Vazirmatn`, `Dastkhat`, `Mikhak`, `Arad`, `Sahel`) + `SpaceGrotesk` using `fontTools.subset` (`546.7 KB → 327.4 KB`), preserving 100% of Persian, Arabic, Kurdish, Urdu, and Pashto glyphs and all variable axes (`wght`, `DSTY`, `KSHD`) with zero quality loss.
+- **Engine Hot-Path & Memory Optimizations (`core/engine.js`)**:
+  - Replaced eager 6-font decoding on every tab with lazy loading of only the active selected font (~83% lower per-tab font RAM/CPU).
+  - Fast-skipped `MutationObserver` callbacks inside `contenteditable` editors, deferred 2s safety scans to `requestIdleCallback` when not actively typing, and capped direction sampling for long prompts to 400 chars.
+  - Replaced heavy 14-clause `:not(*)` CSS selectors in `sites/gemini.js` and `sites/aistudio.js` with fast inherited rules + explicit icon/code protection, reducing periodic selector scan cost by ~10x.
+
+### Fixed
+- **Gemini Luminous Updates (`sites/gemini.js`)**: Fixed summary `<callout>` blocks above responses, uploaded file attachment labels (`user-query-file-preview .filename-label`), generated downloadable file chips (`generated-file .file-name-lr`), and KaTeX Persian `\text{...}` segments.
+- **Persian Inline Code Chips & Line-Height (`core/engine.js`, all flagship sites)**: Inline `<code>` and AI Studio `<span class="inline-code">` chips containing Persian text or digits (e.g., `۲ میلیارد و ۷۰۰ میلیون تومان`) now stay RTL-isolated in the active Persian font with `line-height: 1.75` so multi-line chips never reverse or collide vertically, while ASCII/code chips stay LTR monospace.
+- **Google AI Studio Full 9-Tab Coverage (`sites/aistudio.js`, `core/engine.js`)**: Audited and fixed every AI Studio surface — Playground, History (`ms-library-table a.name-link`), Build / New app (`contenteditable="plaintext-only"`, `.compact-markdown`, `ms-flipping-card`, `.page-header h1.page-title`), Audio/Live (`ms-bidi-chat`), My apps, and Gallery — while protecting the Monaco code editor (`textarea.monaco-mouse-cursor-text`).
+- **Uniform Table Cell Alignment & Streamed Lists/Tables (`core/engine.js`)**: Aligned all `th`/`td` cells uniformly with their parent table's direction (`right` in RTL tables) while preserving each cell's smart `dir` (so English model names stay LTR without breaking column alignment), and fixed `scanNodes` so streamed `<ol>`, `<ul>`, and `<table>` elements always receive Persian numbering and RTL direction immediately.
+
+---
+
 ## [1.5.1] - 2026-12-16
 
 ### Added

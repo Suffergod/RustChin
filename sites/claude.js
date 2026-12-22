@@ -259,5 +259,18 @@ RustChin.start({
       padding: 8px 12px !important;
       border: 1px solid rgba(150,150,150,0.3) !important;
     }
+    .bidi-scope code.rc-inline-code-rtl,
+    code.rc-inline-code-rtl {
+      direction: rtl !important;
+      unicode-bidi: isolate !important;
+      font-family: var(--rc-font) !important;
+      line-height: 1.75 !important;
+      padding-block: 2px !important;
+    }
+    /* [PERF] Virtualize off-screen turns on long Claude threads */
+    [data-test-render-count] {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 500px;
+    }
   `,
 });

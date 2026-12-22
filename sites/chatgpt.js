@@ -210,7 +210,7 @@ RustChin.start({
       font-family: var(--rc-font) !important;
       text-align: right !important;
     }
-    .bidi-scope pre, .bidi-scope code {
+    .bidi-scope pre, .bidi-scope code:not(.rc-inline-code-rtl) {
       direction: ltr !important;
       unicode-bidi: isolate !important;
     }
@@ -268,9 +268,22 @@ RustChin.start({
     .bidi-scope p, .bidi-scope li, .bidi-scope blockquote {
       unicode-bidi: isolate !important;
     }
-    .bidi-scope pre, .bidi-scope code {
+    .bidi-scope pre, .bidi-scope code:not(.rc-inline-code-rtl) {
       direction: ltr !important;
       unicode-bidi: isolate !important;
+    }
+    .bidi-scope code.rc-inline-code-rtl,
+    code.rc-inline-code-rtl {
+      direction: rtl !important;
+      unicode-bidi: isolate !important;
+      font-family: var(--rc-font) !important;
+      line-height: 1.75 !important;
+      padding-block: 2px !important;
+    }
+    /* [PERF] Virtualize off-screen turns on long ChatGPT threads */
+    article[data-testid^="conversation-turn-"] {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 500px;
     }
 
     /* Copy-table button: the toolbar uses 'absolute end-0' (a Tailwind

@@ -20,6 +20,7 @@
   // Unicode range covering Arabic, Persian, Arabic Supplement, Extended-A,
   // Presentation Forms (A + B). Used to detect RTL script content.
   var RTL_RE = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/g;
+  var RTL_TEST_RE = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
   var LATIN_RE = /[a-zA-Z]/g;
 
   /**
@@ -122,7 +123,8 @@
         .bidi-scope blockquote.rc-done:not(pre *):not(code *),
         .rc-input[dir="rtl"],
         .ProseMirror[dir="rtl"],
-        [contenteditable="true"][dir="rtl"] {
+        [contenteditable="true"][dir="rtl"],
+        [contenteditable="plaintext-only"][dir="rtl"] {
           font-weight: var(--rc-font-weight, 400) !important;
         }
         .bidi-scope .rc-done strong,
@@ -192,6 +194,16 @@
           el.style.setProperty("display", "inline-block", "important");
         }
       }
+      // Table cells: keep each cell's own smart `dir` (so English names/numbers stay LTR),
+      // but align all cells uniformly with the parent table's direction so headers and
+      // values in the same column always line up cleanly.
+      if (el.matches && el.matches("th, td")) {
+        var parentTable = el.closest ? el.closest("table") : null;
+        var tableDir = parentTable ? (parentTable.getAttribute("dir") || getDirection(parentTable.textContent || "", currentDirMode)) : null;
+        if (tableDir) {
+          textAlign = tableDir === "rtl" ? "right" : "left";
+        }
+      }
       el.style.setProperty("text-align", textAlign, "important");
       el.classList.add("rc-done");
 
@@ -240,6 +252,32 @@
     }
 
     var LEAF_TAGS = "p, h1, h2, h3, h4, h5, h6, li, blockquote, td, th";
+
+    /**
+     * Fix inline <code> chips containing Persian text or Persian digits
+     * (e.g. `۱۸ میلیارد و ۳۸۰ میلیون تومان` or `۳۳۰,۰۰۰` inside a sentence)
+     * so they stay RTL-isolated and receive the active Persian font instead of
+     * reversing word/number order under LTR monospace rules.
+     * Block code (<pre><code> or <code-block>) is never touched.
+     */
+    function fixInlineCodes(root) {
+      if (!root || !root.querySelectorAll) return;
+      var codes = root.querySelectorAll("code, span.inline-code");
+      for (var i = 0; i < codes.length; i++) {
+        var c = codes[i];
+        if (c.closest && c.closest("pre, code-block")) continue;
+        var txt = c.textContent || "";
+        if (!txt.trim()) continue;
+        if (RTL_TEST_RE.test(txt)) {
+          if (!c.classList.contains("rc-inline-code-rtl")) {
+            c.classList.add("rc-inline-code-rtl");
+            c.setAttribute("dir", "rtl");
+            c.style.setProperty("direction", "rtl", "important");
+            c.style.setProperty("unicode-bidi", "isolate", "important");
+          }
+        }
+      }
+    }
 
     function processContainer(container) {
       if (container.isContentEditable || (container.matches && container.matches("input, textarea, select"))) return;
@@ -318,6 +356,9 @@
         table.style.setProperty("text-align", tDir === "rtl" ? "right" : "left", "important");
         table.querySelectorAll("th, td").forEach(fixElement);
       });
+
+      // Inline <code> chips with Persian text/numbers inside paragraphs/lists
+      fixInlineCodes(container);
     }
 
     /* ---------- Scanning ---------- */
@@ -398,7 +439,7 @@
         }
         // Skip anything inside an editable surface (ProseMirror, textarea, input)
         if (node.isContentEditable || (node.matches && node.matches("input, textarea, select"))) return;
-        if (node.closest && node.closest('[contenteditable="true"], textarea, input')) return;
+        if (node.closest && node.closest('[contenteditable="true"], [contenteditable="plaintext-only"], textarea, input')) return;
         if (config.exclude && node.matches && node.matches(config.exclude)) return;
         if (node.closest && node.closest("pre, code, [class*='not-prose']")) return;
 
@@ -430,8 +471,62 @@
             });
             if (node.matches("table")) {
               var tt = node.textContent || "";
-              node.setAttribute("dir", getDirection(tt, currentDirMode));
+              var tDir = getDirection(tt, currentDirMode);
+              node.setAttribute("dir", tDir);
+              node.style.setProperty("direction", tDir, "important");
+              node.style.setProperty("text-align", tDir === "rtl" ? "right" : "left", "important");
               node.querySelectorAll("th, td").forEach(fixElement);
+            } else if (node.querySelectorAll) {
+              node.querySelectorAll("table").forEach(function (tbl) {
+                var tDir = getDirection(tbl.textContent || "", currentDirMode);
+                tbl.setAttribute("dir", tDir);
+                tbl.style.setProperty("direction", tDir, "important");
+                tbl.style.setProperty("text-align", tDir === "rtl" ? "right" : "left", "important");
+                tbl.querySelectorAll("th, td").forEach(fixElement);
+              });
+            }
+            if (config.numberedLists !== false) {
+              if (node.matches("ol")) {
+                var oDir = getDirection(node.textContent || "", currentDirMode);
+                node.setAttribute("dir", oDir);
+                node.style.setProperty("direction", oDir, "important");
+                node.style.setProperty("text-align", oDir === "rtl" ? "right" : "left", "important");
+                node.classList.add("bidi-scope-list");
+              } else if (node.querySelectorAll) {
+                node.querySelectorAll("ol").forEach(function (ol) {
+                  var oDir = getDirection(ol.textContent || "", currentDirMode);
+                  ol.setAttribute("dir", oDir);
+                  ol.style.setProperty("direction", oDir, "important");
+                  ol.style.setProperty("text-align", oDir === "rtl" ? "right" : "left", "important");
+                  ol.classList.add("bidi-scope-list");
+                });
+              }
+            }
+            if (node.matches("ul")) {
+              var uDir = getDirection(node.textContent || "", currentDirMode);
+              node.setAttribute("dir", uDir);
+              node.style.setProperty("direction", uDir, "important");
+              node.style.setProperty("text-align", uDir === "rtl" ? "right" : "left", "important");
+              node.classList.add("bidi-scope-list");
+            } else if (node.querySelectorAll) {
+              node.querySelectorAll("ul").forEach(function (ul) {
+                var uDir = getDirection(ul.textContent || "", currentDirMode);
+                ul.setAttribute("dir", uDir);
+                ul.style.setProperty("direction", uDir, "important");
+                ul.style.setProperty("text-align", uDir === "rtl" ? "right" : "left", "important");
+                ul.classList.add("bidi-scope-list");
+              });
+            }
+            if ((node.tagName === "CODE" || (node.matches && node.matches("span.inline-code"))) && (!node.closest || !node.closest("pre, code-block"))) {
+              var ct = node.textContent || "";
+              if (RTL_TEST_RE.test(ct) && !node.classList.contains("rc-inline-code-rtl")) {
+                node.classList.add("rc-inline-code-rtl");
+                node.setAttribute("dir", "rtl");
+                node.style.setProperty("direction", "rtl", "important");
+                node.style.setProperty("unicode-bidi", "isolate", "important");
+              }
+            } else {
+              fixInlineCodes(node);
             }
           }
         } catch (e) {
@@ -517,9 +612,10 @@
         delete inputEl.dataset.rcManualDir;
       }
       var manualDir = inputEl.dataset.rcManualDir;
+      var sample = text.length > 400 ? text.slice(0, 400) : text;
       var dir = (manualDir === "rtl" || manualDir === "ltr")
         ? manualDir
-        : getDirection(text, currentDirMode);
+        : getDirection(sample, currentDirMode);
 
       applyInputDirection(inputEl, dir);
     }
@@ -535,10 +631,12 @@
     }
 
     var lastToggleAt = 0;
+    var lastInputAt = 0;
 
     // [PERF] Throttle to one check per animation frame while typing.
     function handleDynamicInput(e) {
       if (bailIfExtensionGone()) return;
+      lastInputAt = Date.now();
       // Do not overwrite manual direction right after Alt+Shift+X keyup
       if (e && e.type === "keyup" && (e.altKey || e.shiftKey || e.ctrlKey || e.metaKey || e.key === "Alt" || e.key === "Shift" || e.key === "Control" || e.key === "Meta")) {
         return;
@@ -613,16 +711,22 @@
       if (bailIfExtensionGone()) return;
       for (var i = 0; i < mutations.length; i++) {
         var m = mutations[i];
+        var tgt = m.target;
+        // [PERF] Fast-skip mutations inside contenteditable (e.g. Quill/ProseMirror typing)
+        if (tgt) {
+          if (tgt.nodeType === 1 && tgt.isContentEditable) continue;
+          if (tgt.nodeType === 3 && tgt.parentElement && tgt.parentElement.isContentEditable) continue;
+        }
         if (m.type === "childList") {
           for (var j = 0; j < m.addedNodes.length; j++) {
             batchNodes.push(m.addedNodes[j]);
           }
         } else if (m.type === "characterData") {
-          var p = m.target.parentElement;
+          var p = tgt && tgt.parentElement;
           if (
             p &&
             !p.isContentEditable &&
-            (!p.closest || !p.closest('[contenteditable="true"], textarea, input'))
+            (!p.closest || !p.closest('[contenteditable="true"], [contenteditable="plaintext-only"], textarea, input'))
           ) {
             batchNodes.push(p);
           }
@@ -675,7 +779,15 @@
            cannot run cleanup for a script it has just detached. Within two
            seconds of that happening the engine reverts the page itself. */
         if (bailIfExtensionGone()) return;
-        scanAll();
+        // [PERF] Never interrupt active typing with a full DOM safety scan
+        if (Date.now() - lastInputAt < 1800) return;
+        if (global.requestIdleCallback) {
+          requestIdleCallback(function () {
+            if (active && Date.now() - lastInputAt >= 1500) scanAll();
+          }, { timeout: 1500 });
+        } else {
+          scanAll();
+        }
       }, 2000);
     }
 
@@ -743,11 +855,17 @@
         delete el.dataset.rcAppliedDir;
       });
 
-      // 4. Revert tables and lists where dir was set.
+      // 4. Revert tables, lists, and inline RTL code chips where dir was set.
       document.querySelectorAll("table[dir], ol[dir], ul[dir]").forEach(function (el) {
         el.removeAttribute("dir");
         el.style.removeProperty("direction");
         el.style.removeProperty("text-align");
+      });
+      document.querySelectorAll(".rc-inline-code-rtl").forEach(function (el) {
+        el.classList.remove("rc-inline-code-rtl");
+        el.removeAttribute("dir");
+        el.style.removeProperty("direction");
+        el.style.removeProperty("unicode-bidi");
       });
 
       // 5. Remove font preference attribute and typography metrics from root.
@@ -813,6 +931,7 @@
       currentDirMode = (state && state.dirMode) || "smart";
 
       var fontPref = (state && state.font) || "estedad";
+      ensureFontLoaded(fontPref);
       if (fontPref && fontPref !== "vazirmatn") {
         document.documentElement.setAttribute("data-rc-font", fontPref);
       } else {
@@ -1022,6 +1141,16 @@
         text-align: left !important;
         unicode-bidi: isolate !important;
       }
+      .bidi-scope code.rc-inline-code-rtl,
+      code.rc-inline-code-rtl,
+      .bidi-scope span.inline-code.rc-inline-code-rtl,
+      span.inline-code.rc-inline-code-rtl {
+        direction: rtl !important;
+        unicode-bidi: isolate !important;
+        font-family: var(--rc-font) !important;
+        line-height: 1.75 !important;
+        padding-block: 2px !important;
+      }
       ${extraCss || ""}
     `;
   }
@@ -1045,14 +1174,15 @@
     },
   };
 
-  var FONT_SPECS = [
-    ["Vazirmatn", "fonts/Vazirmatn-Variable.woff2"],
-    ["Estedad", "fonts/Estedad-Variable.woff2"],
-    ["Sahel", "fonts/Sahel-Variable.woff2"],
-    ["Arad", "fonts/Arad-Variable.woff2"],
-    ["Mikhak", "fonts/Mikhak-Variable.woff2"],
-    ["Dastkhat", "fonts/Dastkhat-Variable.woff2"],
-  ];
+  var FONT_SPECS_MAP = {
+    vazirmatn: ["Vazirmatn", "fonts/Vazirmatn-Variable.woff2"],
+    estedad: ["Estedad", "fonts/Estedad-Variable.woff2"],
+    sahel: ["Sahel", "fonts/Sahel-Variable.woff2"],
+    arad: ["Arad", "fonts/Arad-Variable.woff2"],
+    mikhak: ["Mikhak", "fonts/Mikhak-Variable.woff2"],
+    dastkhat: ["Dastkhat", "fonts/Dastkhat-Variable.woff2"],
+  };
+  var loadedFontKeys = {};
   var FONT_UNICODE_RANGE =
     "U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F";
 
@@ -1075,10 +1205,21 @@
       });
   }
 
+  function ensureFontLoaded(fontKey) {
+    var key = FONT_SPECS_MAP[fontKey] ? fontKey : "estedad";
+    if (loadedFontKeys[key]) return;
+    loadedFontKeys[key] = true;
+    if (typeof FontFace !== "undefined" && document.fonts && document.fonts.add && chrome && chrome.runtime && chrome.runtime.getURL) {
+      var spec = FONT_SPECS_MAP[key];
+      registerFontFace(spec[0], spec[1]).catch(function () {});
+    }
+  }
+
   function loadFontAndStart(engine, config) {
     // Boot immediately with direct extension font URLs so initial prompt inputs
     // are styled before the user types or pastes, while binary FontFace
-    // registration loads in parallel (and bypasses strict font-src CSPs).
+    // registration loads ONLY the active selected font (lazy-loading others
+    // only if the user switches fonts) to save per-tab RAM & startup CPU.
     var css = config.css
       .split("{{VAZIR_FONT}}").join(chrome.runtime.getURL("fonts/Vazirmatn-Variable.woff2"))
       .split("{{ESTEDAD_FONT}}").join(chrome.runtime.getURL("fonts/Estedad-Variable.woff2"))
@@ -1086,16 +1227,8 @@
       .split("{{ARAD_FONT}}").join(chrome.runtime.getURL("fonts/Arad-Variable.woff2"))
       .split("{{MIKHAK_FONT}}").join(chrome.runtime.getURL("fonts/Mikhak-Variable.woff2"))
       .split("{{DASTKHAT_FONT}}").join(chrome.runtime.getURL("fonts/Dastkhat-Variable.woff2"))
-      .split("{{FONT}}").join(chrome.runtime.getURL("fonts/Vazirmatn-Variable.woff2"));
+      .split("{{FONT}}").join(chrome.runtime.getURL("fonts/Estedad-Variable.woff2"));
     engine.setCSS(css);
     engine.boot();
-
-    if (typeof FontFace !== "undefined" && document.fonts && document.fonts.add) {
-      Promise.allSettled(
-        FONT_SPECS.map(function (spec) {
-          return registerFontFace(spec[0], spec[1]);
-        })
-      );
-    }
   }
 })(window);
