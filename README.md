@@ -28,7 +28,7 @@
 
 <p align="center">
   <a href="https://rust-chin.ir/"><img src="https://img.shields.io/badge/website-rust--chin.ir-blueviolet?style=flat-square" alt="Official Website"></a>
-  <img src="https://img.shields.io/badge/version-1.5.1-blue?style=flat-square" alt="Version 1.5.1">
+  <img src="https://img.shields.io/badge/version-1.5.2-blue?style=flat-square" alt="Version 1.5.2">
   <img src="https://img.shields.io/badge/platforms-35%2B-0ea5e9?style=flat-square" alt="35+ Supported AI Platforms">
   <img src="https://img.shields.io/badge/manifest-v3-orange?style=flat-square" alt="Manifest V3">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="MIT License"></a>
@@ -373,6 +373,18 @@
       <td align="center"><img src="https://img.shields.io/badge/%20-4285F4?style=flat-square" alt="#4285F4"></td>
       <td align="center">✅ سازگار کامل (شامل کادر ورودی، خروجی ترجمه فارسی و فونت دلخواه)</td>
     </tr>
+    <tr>
+      <td align="right"><img src="icons/telegram.svg" width="20" align="center"> <b>Telegram Web</b></td>
+      <td align="center"><code>web.telegram.org</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/%20-2AABEE?style=flat-square" alt="#2AABEE"></td>
+      <td align="center">✅ سازگار کامل (نسخه Web K و Web A، پیام‌ها، جداول، نقل‌قول، سایدبار و باکس تایپ)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/miniapps.svg" width="20" align="center"> <b>Miniapps.ai</b></td>
+      <td align="center"><code>miniapps.ai</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/%20-1384EA?style=flat-square" alt="#1384EA"></td>
+      <td align="center">✅ سازگار کامل (چت Mia، سرچ وب، جداول، کد Shiki و کارت‌های فارسی)</td>
+    </tr>
   </tbody>
 </table>
 
@@ -494,7 +506,7 @@ chrome://extensions
 <details>
 <summary><b>آیا این افزونه پیام‌های من را می‌خواند یا ذخیره می‌کند؟</b></summary>
 <p>
-خیر، به‌هیچ‌وجه. راست‌چین به صورت کاملاً مستقل و لوکال روی مرورگر شما اجرا می‌شود و هیچ ارتباط سروری یا ابزار تحلیلی ندارد. دسترسی‌های افزونه فقط شامل <code>storage</code> (ذخیره محلی تنظیمات)، <code>activeTab</code> (تشخیص سایت تب فعال) و <code>scripting</code> به‌همراه <code>optional_host_permissions</code> است تا ۲۱ پلتفرم جدید فقط با اجازه مستقیم شما روی همان سایت فعال شوند.
+خیر، به‌هیچ‌وجه. راست‌چین به صورت کاملاً مستقل و لوکال روی مرورگر شما اجرا می‌شود و هیچ ارتباط سروری یا ابزار تحلیلی ندارد. دسترسی‌های افزونه فقط شامل <code>storage</code> (ذخیره محلی تنظیمات)، <code>activeTab</code> (تشخیص سایت تب فعال) و <code>scripting</code> به‌همراه <code>optional_host_permissions</code> است تا پلتفرم‌های اختیاری و ویجت‌های جمنای فقط با اجازه مستقیم شما فعال شوند.
 </p>
 </details>
 
