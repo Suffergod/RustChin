@@ -536,7 +536,7 @@ RustChin/
 │   └── engine.js              # MutationObserver engine, direction detection, DOM isolation
 ├── sites/                     # Declarative platform targets (35+ supported AI & web platforms)
 │   ├── chatgpt.js ... kimi.js # 15 always-on core platforms
-│   └── infinall.js ... character.js # 21 one-click optional platforms
+│   └── infinall.js ... miniapps.js  # one-click optional platforms + gemini-widgets.js
 ├── fonts/                     # 6 bundled variable font assets (Estedad, Vazirmatn, Dastkhat, Sahel, Arad, Mikhak)
 ├── icons/                     # Official brand vectors & bespoke RustChin UI icons
 ├── popup/                     # Quick action popover with drag-toggles
