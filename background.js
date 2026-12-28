@@ -56,7 +56,16 @@ const SUPPORTED_SITES = [
   "flow.google.com",
   "translate.google.com",
   "web.telegram.org",
-  "miniapps.ai"
+  "miniapps.ai",
+  "pocketbot.gg",
+  "sybil.com",
+  "venice.ai",
+  "free.ai",
+  "www.free.ai",
+  "hark.com",
+  "www.hark.com",
+  "x.com",
+  "twitter.com"
 ];
 
 const OPTIONAL_SCRIPTS = [
@@ -84,7 +93,13 @@ const OPTIONAL_SCRIPTS = [
   { id: "translate",      matches: ["https://translate.google.com/*"],                                             js: ["core/engine.js", "sites/translate.js"] },
   { id: "telegram",       matches: ["https://web.telegram.org/*"],                                                 js: ["core/engine.js", "sites/telegram.js"] },
   { id: "miniapps",       matches: ["https://miniapps.ai/*", "https://*.miniapps.ai/*"],                           js: ["core/engine.js", "sites/miniapps.js"] },
-  { id: "gemini-widgets", matches: ["https://*.scf.usercontent.goog/*"], parentTabMatches: ["https://gemini.google.com/*"], js: ["sites/gemini-widgets.js"], allFrames: true, matchOriginAsFallback: true }
+  { id: "pocketbot",      matches: ["https://pocketbot.gg/*", "https://*.pocketbot.gg/*"],                         js: ["core/engine.js", "sites/pocketbot.js"] },
+  { id: "sybil",          matches: ["https://sybil.com/*", "https://*.sybil.com/*"],                               js: ["core/engine.js", "sites/sybil.js"] },
+  { id: "venice",         matches: ["https://venice.ai/*", "https://*.venice.ai/*"],                               js: ["core/engine.js", "sites/venice.js"] },
+  { id: "freeai",         matches: ["https://free.ai/*", "https://*.free.ai/*"],                                   js: ["core/engine.js", "sites/freeai.js"] },
+  { id: "hark",           matches: ["https://hark.com/*", "https://*.hark.com/*"],                                 js: ["core/engine.js", "sites/hark.js"] },
+  { id: "x",              matches: ["https://x.com/*", "https://*.x.com/*", "https://twitter.com/*", "https://*.twitter.com/*"], js: ["core/engine.js", "sites/x.js"] },
+  { id: "gemini-widgets", matches: ["https://*.scf.usercontent.goog/*"], parentTabMatches: ["https://gemini.google.com/*"], js: ["sites/gemini-widgets.js"], allFrames: true, matchOriginAsFallback: true, hiddenFromBadge: true }
 ];
 
 async function syncOptionalScripts() {
@@ -270,8 +285,6 @@ chrome.runtime.setUninstallURL(
     ? "https://rust-chin.ir/goodbye?v=" + encodeURIComponent(EXT_VERSION)
     : "https://rust-chin.ir/goodbye"
 );
-
-// The action icon is session state, not stored state: Chrome discards what
 
 // The action icon is session state, not stored state: Chrome discards what
 // setIcon wrote when the browser exits and falls back to action.default_icon,

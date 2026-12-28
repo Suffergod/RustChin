@@ -80,10 +80,11 @@ RustChin.start({
     }
 
     :root {
-      --rc-font: 'Vazirmatn', 'Google Sans Flex', 'Google Sans', system-ui, sans-serif;
+      --rc-font: 'Estedad', 'Google Sans Flex', 'Google Sans', system-ui, sans-serif;
       --rc-font-size: 15px;
       --rc-line-height: 1.8;
     }
+    :root[data-rc-font="vazirmatn"] { --rc-font: 'Vazirmatn', 'Google Sans Flex', 'Google Sans', system-ui, sans-serif; }
     :root[data-rc-font="estedad"] {
       --rc-font: 'Estedad', 'Google Sans Flex', 'Google Sans', system-ui, sans-serif;
     }
@@ -100,7 +101,7 @@ RustChin.start({
       --rc-font: 'Dastkhat', 'Google Sans Flex', 'Google Sans', system-ui, sans-serif;
     }
     :root[data-rc-font="custom"] {
-      --rc-font: var(--rc-custom-font, 'Vazirmatn'), 'Google Sans Flex', 'Google Sans', system-ui, sans-serif;
+      --rc-font: var(--rc-custom-font, 'Estedad'), 'Google Sans Flex', 'Google Sans', system-ui, sans-serif;
     }
 
     .bidi-scope code:not(pre code) {
@@ -231,6 +232,7 @@ RustChin.start({
     .bidi-scope pre, .bidi-scope code:not(.rc-inline-code-rtl), .bidi-scope pre code, .code-block,
     .bidi-scope pre *, .bidi-scope code:not(.rc-inline-code-rtl) * {
       direction: ltr !important;
+      text-align: left !important;
     }
     /* Math (.katex/math) is already excluded from the global rule above.
        Do NOT override its font-family: KaTeX picks its own size variants
@@ -282,7 +284,9 @@ RustChin.start({
     .bidi-scope ol[dir="rtl"] li::before,
     .bidi-scope ol.bidi-scope-list[dir="rtl"] li::before,
     .bidi-scope ol li.rc-done[dir="rtl"]::before {
+      content: counter(list-item, persian) "." !important;
       direction: rtl !important;
+      unicode-bidi: isolate !important;
       inset-inline-start: 0 !important;
       right: 0 !important;
       left: auto !important;
@@ -344,6 +348,18 @@ RustChin.start({
     .bidi-scope th, .bidi-scope td {
       padding: 8px 12px !important;
       border: 1px solid rgba(150,150,150,0.3) !important;
+    }
+    .bidi-scope table[dir="rtl"],
+    table[dir="rtl"] {
+      direction: rtl !important;
+      text-align: right !important;
+    }
+    .bidi-scope table[dir="rtl"] th,
+    .bidi-scope table[dir="rtl"] td,
+    table[dir="rtl"] th,
+    table[dir="rtl"] td {
+      direction: rtl !important;
+      text-align: right !important;
     }
   `,
 });

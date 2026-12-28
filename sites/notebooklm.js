@@ -82,10 +82,11 @@ RustChin.start({
     }
 
     :root {
-      --rc-font: 'Vazirmatn', 'Google Sans', 'IRANSans', sans-serif;
+      --rc-font: 'Estedad', 'Google Sans', 'IRANSans', sans-serif;
       --rc-font-size: 15px;
       --rc-line-height: 1.8;
     }
+    :root[data-rc-font="vazirmatn"] { --rc-font: 'Vazirmatn', 'Google Sans', 'IRANSans', sans-serif; }
     :root[data-rc-font="estedad"] {
       --rc-font: 'Estedad', 'Google Sans', 'IRANSans', sans-serif;
     }
@@ -102,10 +103,10 @@ RustChin.start({
       --rc-font: 'Dastkhat', 'Google Sans', 'IRANSans', sans-serif;
     }
     :root[data-rc-font="custom"] {
-      --rc-font: var(--rc-custom-font, 'Vazirmatn'), 'Google Sans', 'IRANSans', sans-serif;
+      --rc-font: var(--rc-custom-font, 'Estedad'), 'Google Sans', 'IRANSans', sans-serif;
     }
 
-    code:not(pre code) {
+    code:not(pre code):not(.rc-inline-code-rtl) {
       direction: ltr !important;
       unicode-bidi: isolate !important;
       display: inline-block;
@@ -116,9 +117,10 @@ RustChin.start({
       font-family: var(--rc-font) !important;
     }
 
-    pre, code, pre *, code * {
+    pre, code:not(.rc-inline-code-rtl), pre *, code:not(.rc-inline-code-rtl) * {
       font-family: Consolas, Monaco, 'Courier New', monospace !important;
       direction: ltr !important;
+      text-align: left !important;
     }
     /* Math (.katex/math) is already excluded from the global rule above.
        Do NOT override its font-family: KaTeX picks its own size variants
@@ -147,22 +149,25 @@ RustChin.start({
       display: block !important;
     }
 
-    /* Break RTL width walls on up to 6 ancestor layers. */
+    /* Break RTL width walls on up to 6 ancestor layers without clipping right edge. */
     .bidi-expanded-wrapper {
       max-width: 100% !important;
       width: 100% !important;
-      padding-right: 0 !important;
+      box-sizing: border-box !important;
+    }
+    .chat-message-pair.bidi-expanded-wrapper {
+      padding-inline: 24px !important;
     }
 
-    /* RTL message box: 12px gutter from the sidebar. Uses a fixed
-       inline-end margin instead of "margin-left: auto" -- an auto margin
-       absorbs any leftover flex/grid space, which is exactly what created
-       the stray empty gap after removing NotebookLM's own side panel. */
+    /* RTL message box: display:block + symmetric inner padding prevents
+       first Persian letters and bullet markers from clipping at the right edge
+       when both Sources and Studio sidebars are open. */
     .bidi-rtl-message {
-      width: calc(100% - 12px) !important;
-      max-width: calc(100% - 12px) !important;
-      margin-inline-end: 12px !important;
-      margin-inline-start: 0 !important;
+      display: block !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin-inline: 0 !important;
+      padding-inline: 22px !important;
       box-sizing: border-box !important;
     }
     .bidi-rtl-message .to-user-message-card-content,
@@ -198,6 +203,11 @@ RustChin.start({
       text-align: right !important;
       list-style-type: persian !important;
     }
+    ol.bidi-scope-list[dir="rtl"],
+    ul.bidi-scope-list[dir="rtl"] {
+      padding-inline-start: 24px !important;
+      padding-inline-end: 0 !important;
+    }
     ol.bidi-scope-list[dir="rtl"] li.ordered-list-item::before,
     ol[dir="rtl"] li.ordered-list-item::before {
       content: counter(list-item, persian) "." !important;
@@ -216,13 +226,34 @@ RustChin.start({
       list-style-type: disc !important;
     }
 
-    .bidi-scope code:not(pre code),
+    .bidi-scope code:not(pre code):not(.rc-inline-code-rtl),
     .bidi-scope .katex,
     .bidi-scope .math,
     .bidi-scope [class*='math' i] {
       direction: ltr !important;
       unicode-bidi: isolate !important;
       display: inline-block;
+    }
+    code.rc-inline-code-rtl,
+    .bidi-scope code.rc-inline-code-rtl {
+      direction: rtl !important;
+      unicode-bidi: isolate !important;
+      font-family: var(--rc-font) !important;
+      line-height: 1.75 !important;
+      padding-block: 2px !important;
+      display: inline-block;
+    }
+    .bidi-scope table[dir="rtl"],
+    table[dir="rtl"] {
+      direction: rtl !important;
+      text-align: right !important;
+    }
+    .bidi-scope table[dir="rtl"] th,
+    .bidi-scope table[dir="rtl"] td,
+    table[dir="rtl"] th,
+    table[dir="rtl"] td {
+      direction: rtl !important;
+      text-align: right !important;
     }
   `,
 });

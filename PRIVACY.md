@@ -17,7 +17,7 @@ source code is open under the MIT license.
 - **Minimal, transparent permissions:**
   - `storage`: stores your preferences (`font`, `fontSize`, `lineHeight`, `fontWeight`, `dirMode`, `theme`, `lang`, per-site toggles, and optional user-uploaded local font data) strictly on your device.
   - `activeTab`: lets the popup detect which supported site you're currently viewing, so it can show a live/paused status indicator. No conversation content is read for this.
-  - `scripting` & `optional_host_permissions`: enables RustChin to inject its RTL engine on opt-in AI/web platforms (such as Mistral, Lovable, Telegram Web, Miniapps.ai, etc.) and Gemini's sandboxed interactive chart/widget frames (`https://*.scf.usercontent.goog/*`) **only** after you explicitly grant permission in the popup, keeping updates seamless for existing users without requesting broad access.
+  - `scripting` & `optional_host_permissions`: enables RustChin to inject its RTL engine on opt-in AI/web platforms (such as Mistral, Lovable, Telegram Web, Miniapps.ai, PocketBot, Sybil, Venice AI, Free.ai, Hark, X, etc.) and Gemini's sandboxed interactive chart/widget frames (`https://*.scf.usercontent.goog/*`) **only** after you explicitly grant permission in the popup, keeping updates seamless for existing users without requesting broad access.
 - **Fully auditable.** Every line of code is public.
 
 ## What RustChin does
@@ -104,5 +104,6 @@ To report a privacy concern, submit feedback, or ask a question, please use:
   - [Vazirmatn](https://github.com/rastikerdar/vazirmatn) by Saber Rastikerdar / Saeed Bahmanabad
   - [Estedad](https://github.com/aminabedi68/Estedad) by Amin Abedi
   - [Sahel](https://github.com/rastikerdar/sahel-font) by Saber Rastikerdar
-  - [Arad](https://github.com/rastikerdar/arad-font) by Saber Rastikerdar
+  - [Arad](https://github.com/MDarvishi5124/Arad) by Mostafa Darvishi
+  - [Dastkhat](https://github.com/dastyar-io/dastkhat-font) by Dastyar
   - [Mikhak](https://github.com/aminabedi68/mikhak) by Amin Abedi

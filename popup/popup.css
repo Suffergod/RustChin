@@ -896,16 +896,20 @@ html[lang="fa"] #dirModeSeg .seg-btn {
   background: linear-gradient(135deg, #22C55E 0%, #0EA5E9 52%, #EC4899 100%) !important;
 }
 
-/* Grok / Manus / Arena: metallic zinc monochrome toggle */
+/* Grok / Manus / Arena / Hark / X: metallic zinc monochrome toggle */
 .site-row[data-host="grok.com"] .toggle input:checked + .slider,
 .site-row[data-host="manus.im"] .toggle input:checked + .slider,
-.site-row[data-host="arena.ai"] .toggle input:checked + .slider {
+.site-row[data-host="arena.ai"] .toggle input:checked + .slider,
+.site-row[data-host="hark.com"] .toggle input:checked + .slider,
+.site-row[data-host="x.com"] .toggle input:checked + .slider {
   background: #27272A !important;
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25) !important;
 }
 .site-row[data-host="grok.com"] .toggle.dragging.drag-on .slider,
 .site-row[data-host="manus.im"] .toggle.dragging.drag-on .slider,
-.site-row[data-host="arena.ai"] .toggle.dragging.drag-on .slider {
+.site-row[data-host="arena.ai"] .toggle.dragging.drag-on .slider,
+.site-row[data-host="hark.com"] .toggle.dragging.drag-on .slider,
+.site-row[data-host="x.com"] .toggle.dragging.drag-on .slider {
   background: #27272A !important;
 }
 :root[data-theme="dark"] .site-row[data-host="grok.com"] .toggle input:checked + .slider,
@@ -913,7 +917,11 @@ html[lang="fa"] #dirModeSeg .seg-btn {
 :root[data-theme="dark"] .site-row[data-host="manus.im"] .toggle input:checked + .slider,
 :root[data-theme="dark"] .site-row[data-host="manus.im"] .toggle.dragging.drag-on .slider,
 :root[data-theme="dark"] .site-row[data-host="arena.ai"] .toggle input:checked + .slider,
-:root[data-theme="dark"] .site-row[data-host="arena.ai"] .toggle.dragging.drag-on .slider {
+:root[data-theme="dark"] .site-row[data-host="arena.ai"] .toggle.dragging.drag-on .slider,
+:root[data-theme="dark"] .site-row[data-host="hark.com"] .toggle input:checked + .slider,
+:root[data-theme="dark"] .site-row[data-host="hark.com"] .toggle.dragging.drag-on .slider,
+:root[data-theme="dark"] .site-row[data-host="x.com"] .toggle input:checked + .slider,
+:root[data-theme="dark"] .site-row[data-host="x.com"] .toggle.dragging.drag-on .slider {
   background: #D4D4D8 !important;
   box-shadow: 0 0 10px -2px rgba(212, 212, 216, 0.45) !important;
 }
@@ -922,7 +930,11 @@ html[lang="fa"] #dirModeSeg .seg-btn {
 :root[data-theme="dark"] .site-row[data-host="manus.im"] .toggle input:checked + .slider::before,
 :root[data-theme="dark"] .site-row[data-host="manus.im"] .toggle.dragging.drag-on .slider::before,
 :root[data-theme="dark"] .site-row[data-host="arena.ai"] .toggle input:checked + .slider::before,
-:root[data-theme="dark"] .site-row[data-host="arena.ai"] .toggle.dragging.drag-on .slider::before {
+:root[data-theme="dark"] .site-row[data-host="arena.ai"] .toggle.dragging.drag-on .slider::before,
+:root[data-theme="dark"] .site-row[data-host="hark.com"] .toggle input:checked + .slider::before,
+:root[data-theme="dark"] .site-row[data-host="hark.com"] .toggle.dragging.drag-on .slider::before,
+:root[data-theme="dark"] .site-row[data-host="x.com"] .toggle input:checked + .slider::before,
+:root[data-theme="dark"] .site-row[data-host="x.com"] .toggle.dragging.drag-on .slider::before {
   background: #18181B !important;
 }
 @media (prefers-color-scheme: dark) {
@@ -931,7 +943,11 @@ html[lang="fa"] #dirModeSeg .seg-btn {
   :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="manus.im"] .toggle input:checked + .slider,
   :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="manus.im"] .toggle.dragging.drag-on .slider,
   :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="arena.ai"] .toggle input:checked + .slider,
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="arena.ai"] .toggle.dragging.drag-on .slider {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="arena.ai"] .toggle.dragging.drag-on .slider,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="hark.com"] .toggle input:checked + .slider,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="hark.com"] .toggle.dragging.drag-on .slider,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="x.com"] .toggle input:checked + .slider,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="x.com"] .toggle.dragging.drag-on .slider {
     background: #D4D4D8 !important;
     box-shadow: 0 0 10px -2px rgba(212, 212, 216, 0.45) !important;
   }
@@ -940,7 +956,11 @@ html[lang="fa"] #dirModeSeg .seg-btn {
   :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="manus.im"] .toggle input:checked + .slider::before,
   :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="manus.im"] .toggle.dragging.drag-on .slider::before,
   :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="arena.ai"] .toggle input:checked + .slider::before,
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="arena.ai"] .toggle.dragging.drag-on .slider::before {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="arena.ai"] .toggle.dragging.drag-on .slider::before,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="hark.com"] .toggle input:checked + .slider::before,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="hark.com"] .toggle.dragging.drag-on .slider::before,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="x.com"] .toggle input:checked + .slider::before,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="x.com"] .toggle.dragging.drag-on .slider::before {
     background: #18181B !important;
   }
 }
@@ -1277,37 +1297,46 @@ html[lang="fa"] #dirModeSeg .seg-btn {
 .site-row[data-host="chatgpt.com"] .site-icon,
 .site-row[data-host="grok.com"] .site-icon,
 .site-row[data-host="chat.z.ai"] .site-icon,
-.site-row[data-host="arena.ai"] .site-icon {
+.site-row[data-host="arena.ai"] .site-icon,
+.site-row[data-host="hark.com"] .site-icon,
+.site-row[data-host="x.com"] .site-icon {
   transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.22s ease, opacity 0.22s ease;
   filter: none;
 }
 :root[data-theme="light"] .site-row[data-host="chatgpt.com"] .site-icon,
 :root[data-theme="light"] .site-row[data-host="grok.com"] .site-icon,
 :root[data-theme="light"] .site-row[data-host="chat.z.ai"] .site-icon,
-:root[data-theme="light"] .site-row[data-host="arena.ai"] .site-icon {
+:root[data-theme="light"] .site-row[data-host="arena.ai"] .site-icon,
+:root[data-theme="light"] .site-row[data-host="hark.com"] .site-icon,
+:root[data-theme="light"] .site-row[data-host="x.com"] .site-icon {
   filter: none !important;
 }
 :root[data-theme="dark"] .site-row[data-host="chatgpt.com"] .site-icon,
 :root[data-theme="dark"] .site-row[data-host="grok.com"] .site-icon,
 :root[data-theme="dark"] .site-row[data-host="chat.z.ai"] .site-icon,
-:root[data-theme="dark"] .site-row[data-host="arena.ai"] .site-icon {
+:root[data-theme="dark"] .site-row[data-host="arena.ai"] .site-icon,
+:root[data-theme="dark"] .site-row[data-host="hark.com"] .site-icon,
+:root[data-theme="dark"] .site-row[data-host="x.com"] .site-icon {
   filter: brightness(0) invert(1) opacity(0.95) !important;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="chatgpt.com"] .site-icon,
   :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="grok.com"] .site-icon,
   :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="chat.z.ai"] .site-icon,
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="arena.ai"] .site-icon {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="arena.ai"] .site-icon,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="hark.com"] .site-icon,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="x.com"] .site-icon {
     filter: brightness(0) invert(1) opacity(0.95) !important;
   }
 }
 
-/* Monochrome light (#F1F5F9) logos: charcoal on light mode, white on dark mode */
+/* Monochrome light (#F1F5F9 / #FFFFFF) logos: charcoal on light mode, white on dark mode */
 .site-row[data-host="manus.im"] .site-icon,
 .site-row[data-host="openrouter.ai"] .site-icon,
 .site-row[data-host="pi.ai"] .site-icon,
 .site-row[data-host="v0.app"] .site-icon,
-.site-row[data-host="app.emergent.sh"] .site-icon {
+.site-row[data-host="app.emergent.sh"] .site-icon,
+.site-row[data-host="venice.ai"] .site-icon {
   transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.22s ease, opacity 0.22s ease;
   filter: brightness(0) opacity(0.88);
 }
@@ -1315,14 +1344,16 @@ html[lang="fa"] #dirModeSeg .seg-btn {
 :root[data-theme="light"] .site-row[data-host="openrouter.ai"] .site-icon,
 :root[data-theme="light"] .site-row[data-host="pi.ai"] .site-icon,
 :root[data-theme="light"] .site-row[data-host="v0.app"] .site-icon,
-:root[data-theme="light"] .site-row[data-host="app.emergent.sh"] .site-icon {
+:root[data-theme="light"] .site-row[data-host="app.emergent.sh"] .site-icon,
+:root[data-theme="light"] .site-row[data-host="venice.ai"] .site-icon {
   filter: brightness(0) opacity(0.88) !important;
 }
 :root[data-theme="dark"] .site-row[data-host="manus.im"] .site-icon,
 :root[data-theme="dark"] .site-row[data-host="openrouter.ai"] .site-icon,
 :root[data-theme="dark"] .site-row[data-host="pi.ai"] .site-icon,
 :root[data-theme="dark"] .site-row[data-host="v0.app"] .site-icon,
-:root[data-theme="dark"] .site-row[data-host="app.emergent.sh"] .site-icon {
+:root[data-theme="dark"] .site-row[data-host="app.emergent.sh"] .site-icon,
+:root[data-theme="dark"] .site-row[data-host="venice.ai"] .site-icon {
   filter: none !important;
 }
 @media (prefers-color-scheme: dark) {
@@ -1330,7 +1361,8 @@ html[lang="fa"] #dirModeSeg .seg-btn {
   :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="openrouter.ai"] .site-icon,
   :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="pi.ai"] .site-icon,
   :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="v0.app"] .site-icon,
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="app.emergent.sh"] .site-icon {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="app.emergent.sh"] .site-icon,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .site-row[data-host="venice.ai"] .site-icon {
     filter: none !important;
   }
 }

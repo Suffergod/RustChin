@@ -1102,37 +1102,46 @@ textarea#liveInput:focus {
 .platform-card[data-host="chatgpt.com"] .platform-logo,
 .platform-card[data-host="grok.com"] .platform-logo,
 .platform-card[data-host="chat.z.ai"] .platform-logo,
-.platform-card[data-host="arena.ai"] .platform-logo {
+.platform-card[data-host="arena.ai"] .platform-logo,
+.platform-card[data-host="hark.com"] .platform-logo,
+.platform-card[data-host="x.com"] .platform-logo {
   transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.22s ease, opacity 0.22s ease;
   filter: none;
 }
 :root[data-theme="light"] .platform-card[data-host="chatgpt.com"] .platform-logo,
 :root[data-theme="light"] .platform-card[data-host="grok.com"] .platform-logo,
 :root[data-theme="light"] .platform-card[data-host="chat.z.ai"] .platform-logo,
-:root[data-theme="light"] .platform-card[data-host="arena.ai"] .platform-logo {
+:root[data-theme="light"] .platform-card[data-host="arena.ai"] .platform-logo,
+:root[data-theme="light"] .platform-card[data-host="hark.com"] .platform-logo,
+:root[data-theme="light"] .platform-card[data-host="x.com"] .platform-logo {
   filter: none !important;
 }
 :root[data-theme="dark"] .platform-card[data-host="chatgpt.com"] .platform-logo,
 :root[data-theme="dark"] .platform-card[data-host="grok.com"] .platform-logo,
 :root[data-theme="dark"] .platform-card[data-host="chat.z.ai"] .platform-logo,
-:root[data-theme="dark"] .platform-card[data-host="arena.ai"] .platform-logo {
+:root[data-theme="dark"] .platform-card[data-host="arena.ai"] .platform-logo,
+:root[data-theme="dark"] .platform-card[data-host="hark.com"] .platform-logo,
+:root[data-theme="dark"] .platform-card[data-host="x.com"] .platform-logo {
   filter: brightness(0) invert(1) opacity(0.95) !important;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]):not([data-theme="dark"]) .platform-card[data-host="chatgpt.com"] .platform-logo,
   :root:not([data-theme="light"]):not([data-theme="dark"]) .platform-card[data-host="grok.com"] .platform-logo,
   :root:not([data-theme="light"]):not([data-theme="dark"]) .platform-card[data-host="chat.z.ai"] .platform-logo,
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .platform-card[data-host="arena.ai"] .platform-logo {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .platform-card[data-host="arena.ai"] .platform-logo,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .platform-card[data-host="hark.com"] .platform-logo,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .platform-card[data-host="x.com"] .platform-logo {
     filter: brightness(0) invert(1) opacity(0.95) !important;
   }
 }
 
-/* Monochrome light (#F1F5F9) logos: charcoal on light mode, white on dark mode */
+/* Monochrome light (#F1F5F9 / #FFFFFF) logos: charcoal on light mode, white on dark mode */
 .platform-card[data-host="manus.im"] .platform-logo,
 .platform-card[data-host="openrouter.ai"] .platform-logo,
 .platform-card[data-host="pi.ai"] .platform-logo,
 .platform-card[data-host="v0.app"] .platform-logo,
-.platform-card[data-host="app.emergent.sh"] .platform-logo {
+.platform-card[data-host="app.emergent.sh"] .platform-logo,
+.platform-card[data-host="venice.ai"] .platform-logo {
   transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.22s ease, opacity 0.22s ease;
   filter: brightness(0) opacity(0.88);
 }
@@ -1140,14 +1149,16 @@ textarea#liveInput:focus {
 :root[data-theme="light"] .platform-card[data-host="openrouter.ai"] .platform-logo,
 :root[data-theme="light"] .platform-card[data-host="pi.ai"] .platform-logo,
 :root[data-theme="light"] .platform-card[data-host="v0.app"] .platform-logo,
-:root[data-theme="light"] .platform-card[data-host="app.emergent.sh"] .platform-logo {
+:root[data-theme="light"] .platform-card[data-host="app.emergent.sh"] .platform-logo,
+:root[data-theme="light"] .platform-card[data-host="venice.ai"] .platform-logo {
   filter: brightness(0) opacity(0.88) !important;
 }
 :root[data-theme="dark"] .platform-card[data-host="manus.im"] .platform-logo,
 :root[data-theme="dark"] .platform-card[data-host="openrouter.ai"] .platform-logo,
 :root[data-theme="dark"] .platform-card[data-host="pi.ai"] .platform-logo,
 :root[data-theme="dark"] .platform-card[data-host="v0.app"] .platform-logo,
-:root[data-theme="dark"] .platform-card[data-host="app.emergent.sh"] .platform-logo {
+:root[data-theme="dark"] .platform-card[data-host="app.emergent.sh"] .platform-logo,
+:root[data-theme="dark"] .platform-card[data-host="venice.ai"] .platform-logo {
   filter: none !important;
 }
 @media (prefers-color-scheme: dark) {
@@ -1155,7 +1166,8 @@ textarea#liveInput:focus {
   :root:not([data-theme="light"]):not([data-theme="dark"]) .platform-card[data-host="openrouter.ai"] .platform-logo,
   :root:not([data-theme="light"]):not([data-theme="dark"]) .platform-card[data-host="pi.ai"] .platform-logo,
   :root:not([data-theme="light"]):not([data-theme="dark"]) .platform-card[data-host="v0.app"] .platform-logo,
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .platform-card[data-host="app.emergent.sh"] .platform-logo {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .platform-card[data-host="app.emergent.sh"] .platform-logo,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .platform-card[data-host="venice.ai"] .platform-logo {
     filter: none !important;
   }
 }
@@ -1384,31 +1396,51 @@ textarea#liveInput:focus {
   background: linear-gradient(135deg, #22C55E 0%, #0EA5E9 52%, #EC4899 100%) !important;
 }
 
-/* Grok: metallic zinc monochrome toggle (xAI aesthetic) */
-.platform-card[data-host="grok.com"] .toggle-switch input:checked + .switch-slider {
+/* Grok / Hark / X: metallic zinc monochrome toggle */
+.platform-card[data-host="grok.com"] .toggle-switch input:checked + .switch-slider,
+.platform-card[data-host="hark.com"] .toggle-switch input:checked + .switch-slider,
+.platform-card[data-host="x.com"] .toggle-switch input:checked + .switch-slider {
   background: #27272A !important;
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25) !important;
 }
-.platform-card[data-host="grok.com"] .toggle-switch.dragging.drag-on .switch-slider {
+.platform-card[data-host="grok.com"] .toggle-switch.dragging.drag-on .switch-slider,
+.platform-card[data-host="hark.com"] .toggle-switch.dragging.drag-on .switch-slider,
+.platform-card[data-host="x.com"] .toggle-switch.dragging.drag-on .switch-slider {
   background: #27272A !important;
 }
 :root[data-theme="dark"] .platform-card[data-host="grok.com"] .toggle-switch input:checked + .switch-slider,
-:root[data-theme="dark"] .platform-card[data-host="grok.com"] .toggle-switch.dragging.drag-on .switch-slider {
+:root[data-theme="dark"] .platform-card[data-host="grok.com"] .toggle-switch.dragging.drag-on .switch-slider,
+:root[data-theme="dark"] .platform-card[data-host="hark.com"] .toggle-switch input:checked + .switch-slider,
+:root[data-theme="dark"] .platform-card[data-host="hark.com"] .toggle-switch.dragging.drag-on .switch-slider,
+:root[data-theme="dark"] .platform-card[data-host="x.com"] .toggle-switch input:checked + .switch-slider,
+:root[data-theme="dark"] .platform-card[data-host="x.com"] .toggle-switch.dragging.drag-on .switch-slider {
   background: #D4D4D8 !important;
   box-shadow: 0 0 10px -2px rgba(212, 212, 216, 0.45) !important;
 }
 :root[data-theme="dark"] .platform-card[data-host="grok.com"] .toggle-switch input:checked + .switch-slider::before,
-:root[data-theme="dark"] .platform-card[data-host="grok.com"] .toggle-switch.dragging.drag-on .switch-slider::before {
+:root[data-theme="dark"] .platform-card[data-host="grok.com"] .toggle-switch.dragging.drag-on .switch-slider::before,
+:root[data-theme="dark"] .platform-card[data-host="hark.com"] .toggle-switch input:checked + .switch-slider::before,
+:root[data-theme="dark"] .platform-card[data-host="hark.com"] .toggle-switch.dragging.drag-on .switch-slider::before,
+:root[data-theme="dark"] .platform-card[data-host="x.com"] .toggle-switch input:checked + .switch-slider::before,
+:root[data-theme="dark"] .platform-card[data-host="x.com"] .toggle-switch.dragging.drag-on .switch-slider::before {
   background: #18181B !important;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]):not([data-theme="dark"]) .platform-card[data-host="grok.com"] .toggle-switch input:checked + .switch-slider,
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .platform-card[data-host="grok.com"] .toggle-switch.dragging.drag-on .switch-slider {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .platform-card[data-host="grok.com"] .toggle-switch.dragging.drag-on .switch-slider,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .platform-card[data-host="hark.com"] .toggle-switch input:checked + .switch-slider,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .platform-card[data-host="hark.com"] .toggle-switch.dragging.drag-on .switch-slider,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .platform-card[data-host="x.com"] .toggle-switch input:checked + .switch-slider,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .platform-card[data-host="x.com"] .toggle-switch.dragging.drag-on .switch-slider {
     background: #D4D4D8 !important;
     box-shadow: 0 0 10px -2px rgba(212, 212, 216, 0.45) !important;
   }
   :root:not([data-theme="light"]):not([data-theme="dark"]) .platform-card[data-host="grok.com"] .toggle-switch input:checked + .switch-slider::before,
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .platform-card[data-host="grok.com"] .toggle-switch.dragging.drag-on .switch-slider::before {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .platform-card[data-host="grok.com"] .toggle-switch.dragging.drag-on .switch-slider::before,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .platform-card[data-host="hark.com"] .toggle-switch input:checked + .switch-slider::before,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .platform-card[data-host="hark.com"] .toggle-switch.dragging.drag-on .switch-slider::before,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .platform-card[data-host="x.com"] .toggle-switch input:checked + .switch-slider::before,
+  :root:not([data-theme="light"]):not([data-theme="dark"]) .platform-card[data-host="x.com"] .toggle-switch.dragging.drag-on .switch-slider::before {
     background: #18181B !important;
   }
 }

@@ -22,6 +22,27 @@
   var RTL_RE = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/g;
   var RTL_TEST_RE = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
   var LATIN_RE = /[a-zA-Z]/g;
+  var PERSIAN_DIGITS = ["\u06F0", "\u06F1", "\u06F2", "\u06F3", "\u06F4", "\u06F5", "\u06F6", "\u06F7", "\u06F8", "\u06F9"];
+
+  function toPersianDigits(str) {
+    return String(str).replace(/\d/g, function (d) {
+      return PERSIAN_DIGITS[+d];
+    });
+  }
+
+  function startsWithRTL(text) {
+    if (!text) return false;
+    var cleaned = text
+      .replace(/https?:\/\/\S+/g, "")
+      .replace(/`[^`]*`/g, "")
+      .trim();
+    for (var i = 0; i < cleaned.length; i++) {
+      var ch = cleaned[i];
+      if (RTL_TEST_RE.test(ch)) return true;
+      if (/[a-zA-Z]/.test(ch)) return false;
+    }
+    return false;
+  }
 
   /**
    * Decide paragraph direction from text content.
@@ -105,6 +126,20 @@
     var processed = new WeakSet();
     var processedLen = new WeakMap();
     var processedContainers = new WeakMap();
+    var tableDirCache = new WeakMap();
+
+    function getTableDir(tbl) {
+      if (!tbl) return "";
+      var txt = tbl.textContent || "";
+      var tLen = txt.length;
+      var cached = tableDirCache.get(tbl);
+      if (cached && cached.len === tLen && cached.dirMode === currentDirMode) {
+        return cached.dir;
+      }
+      var dir = getDirection(txt, currentDirMode);
+      tableDirCache.set(tbl, { len: tLen, dirMode: currentDirMode, dir: dir });
+      return dir;
+    }
 
     /* ---------- CSS injection ---------- */
 
@@ -132,6 +167,20 @@
         .bidi-scope .rc-done th {
           font-weight: clamp(600, calc(var(--rc-font-weight, 400) + 250), 900) !important;
         }
+        .bidi-scope pre {
+          direction: ltr !important;
+          text-align: left !important;
+          unicode-bidi: isolate !important;
+        }
+        .bidi-scope code.rc-inline-code-rtl,
+        code.rc-inline-code-rtl {
+          direction: rtl !important;
+          unicode-bidi: isolate !important;
+          font-family: var(--rc-font) !important;
+          line-height: 1.75 !important;
+          padding-block: 2px !important;
+          display: inline-block;
+        }
       `;
       (document.head || document.documentElement).appendChild(styleEl);
     }
@@ -152,7 +201,7 @@
      * so toggling off is clean without a reload. This hybrid preserves both
      * parity and the revert contract.
      */
-    function fixElement(el) {
+    function fixElement(el, scopeRoot) {
       // Never touch editable elements or their descendants (ProseMirror, textarea, input, contenteditable).
       // Editable fields are handled exclusively at the root container level by handleDynamicInput.
       if (el.isContentEditable || (el.matches && el.matches("input, textarea, select"))) return;
@@ -162,25 +211,36 @@
       if (!text.trim()) return;
 
       // [PERF] Memoization with change re-check: skip elements whose text
-      // length is unchanged since we last styled them. Streaming updates
-      // change length, so they still re-process; finished threads cost ~0.
+      // length (and for table cells, parent table direction) is unchanged.
+      // Streaming updates change length or table direction, so they re-process.
       var len = text.length;
-      if (processed.has(el) && processedLen.get(el) === len) return;
+      var parentTable = (el.matches && el.matches("th, td") && el.closest) ? el.closest("table") : null;
+      var tableDir = parentTable ? getTableDir(parentTable) : "";
+      var memoKey = currentDirMode + "|" + len + "|" + tableDir;
+      if (processed.has(el) && processedLen.get(el) === memoKey && el.classList.contains("rc-done")) return;
       processed.add(el);
-      processedLen.set(el, len);
+      processedLen.set(el, memoKey);
 
       var parentList = el.closest ? el.closest("ol, ul") : null;
+      // Never let an outer layout/thread wrapper <ol>/<ul> outside the message
+      // container (e.g. Sybil's thread <ol>) override alignment or display.
+      if (parentList && scopeRoot && scopeRoot.nodeType === 1 && !scopeRoot.contains(parentList)) {
+        parentList = null;
+      }
       var listDir = parentList ? (parentList.getAttribute("dir") || getDirection(parentList.textContent || "", currentDirMode)) : null;
 
       var dir = getDirection(text, currentDirMode);
 
-      // If this element is a list item or inside one, preserve list marker alignment
-      // so items never separate from their bullets or numbers with awkward gaps.
+      // If this element is a list item or a Persian-leading wrapper inside an
+      // RTL list (e.g. Sybil's `li.grid > div.min-w-0`), keep it aligned with
+      // the list marker so items never separate from their numbers or bullets.
       if (parentList && listDir) {
         if (el.matches && el.matches("li")) {
           if (dir === "rtl" || listDir === "rtl") {
             dir = "rtl";
           }
+        } else if (listDir === "rtl" && dir === "ltr" && startsWithRTL(text)) {
+          dir = "rtl";
         }
       }
 
@@ -195,14 +255,10 @@
         }
       }
       // Table cells: keep each cell's own smart `dir` (so English names/numbers stay LTR),
-      // but align all cells uniformly with the parent table's direction so headers and
-      // values in the same column always line up cleanly.
-      if (el.matches && el.matches("th, td")) {
-        var parentTable = el.closest ? el.closest("table") : null;
-        var tableDir = parentTable ? (parentTable.getAttribute("dir") || getDirection(parentTable.textContent || "", currentDirMode)) : null;
-        if (tableDir) {
-          textAlign = tableDir === "rtl" ? "right" : "left";
-        }
+      // but align all cells uniformly with the parent table's computed direction so headers
+      // and values in the same column always line up cleanly (never trusting stale dir="ltr").
+      if (parentTable && tableDir) {
+        textAlign = tableDir === "rtl" ? "right" : "left";
       }
       el.style.setProperty("text-align", textAlign, "important");
       el.classList.add("rc-done");
@@ -268,7 +324,7 @@
         if (c.closest && c.closest("pre, code-block")) continue;
         var txt = c.textContent || "";
         if (!txt.trim()) continue;
-        if (RTL_TEST_RE.test(txt)) {
+        if (RTL_TEST_RE.test(txt) && !/^[a-zA-Z_$][\w$.]*\s*\(/.test(txt.trim()) && getDirection(txt, "smart") === "rtl") {
           if (!c.classList.contains("rc-inline-code-rtl")) {
             c.classList.add("rc-inline-code-rtl");
             c.setAttribute("dir", "rtl");
@@ -279,20 +335,56 @@
       }
     }
 
+    function markPersianListMarkers(root) {
+      if (!config.gridListMarkerSelector || !root || !root.querySelectorAll) return;
+      var markers = root.querySelectorAll(config.gridListMarkerSelector);
+      for (var i = 0; i < markers.length; i++) {
+        var sp = markers[i];
+        if (!sp.closest || !sp.closest("li")) continue;
+        var raw = (sp.textContent || "").trim();
+        if (/^\d+\.$/.test(raw)) {
+          var fa = toPersianDigits(raw);
+          if (sp.getAttribute("data-rc-num") !== fa) {
+            sp.setAttribute("data-rc-num", fa);
+          }
+          if (!sp.classList.contains("rc-persian-num")) {
+            sp.classList.add("rc-persian-num");
+          }
+        }
+      }
+    }
+
     function processContainer(container) {
       if (container.isContentEditable || (container.matches && container.matches("input, textarea, select"))) return;
       if (config.exclude && container.matches && container.matches(config.exclude)) return;
       if (container.closest && container.closest("pre, code, [class*='not-prose']")) return;
 
-      // [PERF] Container memoization: if container text length, child count, and dirMode
-      // haven't changed since last scan, skip re-querying all descendant elements.
+      // [PERF] Container memoization: if container text length, child count,
+      // edge child references (catches innerHTML swaps of equal length), and
+      // dirMode haven't changed since last scan, skip re-querying descendants.
       var cLen = (container.textContent || "").length;
       var cChildren = container.childElementCount || 0;
+      var cFirst = container.firstElementChild || null;
+      var cLast = container.lastElementChild || null;
       var cCached = processedContainers.get(container);
-      if (cCached && cCached.len === cLen && cCached.children === cChildren && cCached.dirMode === currentDirMode) {
+      if (
+        cCached &&
+        container.classList.contains("bidi-scope") &&
+        cCached.len === cLen &&
+        cCached.children === cChildren &&
+        cCached.first === cFirst &&
+        cCached.last === cLast &&
+        cCached.dirMode === currentDirMode
+      ) {
         return;
       }
-      processedContainers.set(container, { len: cLen, children: cChildren, dirMode: currentDirMode });
+      processedContainers.set(container, {
+        len: cLen,
+        children: cChildren,
+        first: cFirst,
+        last: cLast,
+        dirMode: currentDirMode,
+      });
 
       if (!container.classList.contains("bidi-scope")) {
         container.classList.add("bidi-scope");
@@ -300,16 +392,18 @@
       // Some site configs (generic.js) point "containers" straight at
       // text-bearing tags instead of a wrapper div, so fix the container
       // itself too -- not just its descendants.
-      if (container.matches(LEAF_TAGS)) fixElement(container);
+      if (container.matches(LEAF_TAGS)) fixElement(container, container);
 
       // Text-bearing tags inside a message root.
-      container.querySelectorAll(LEAF_TAGS).forEach(fixElement);
+      container.querySelectorAll(LEAF_TAGS).forEach(function (el) {
+        fixElement(el, container);
+      });
 
       // If container contains no LEAF_TAGS, it may be a direct text bubble (e.g. user prompt card)
       if (!container.querySelector(LEAF_TAGS)) {
         var ct = container.textContent || "";
         if (ct.trim() && /[؀-ۿ]/.test(ct)) {
-          fixElement(container);
+          fixElement(container, container);
         }
       }
 
@@ -319,7 +413,7 @@
         if (d.querySelector(LEAF_TAGS)) return;
         var dt = d.textContent || "";
         if (dt.trim() && /[؀-ۿ]/.test(dt)) {
-          fixElement(d);
+          fixElement(d, container);
         }
       });
 
@@ -349,16 +443,19 @@
       // present, the table itself becomes RTL so the first column starts
       // on the right. English/code tables stay safely LTR.
       container.querySelectorAll("table").forEach(function (table) {
-        var tableText = table.textContent || "";
-        var tDir = getDirection(tableText, currentDirMode);
+        var tDir = getTableDir(table);
         table.setAttribute("dir", tDir);
         table.style.setProperty("direction", tDir, "important");
         table.style.setProperty("text-align", tDir === "rtl" ? "right" : "left", "important");
-        table.querySelectorAll("th, td").forEach(fixElement);
+        table.querySelectorAll("th, td").forEach(function (cell) {
+          fixElement(cell, container);
+        });
       });
 
       // Inline <code> chips with Persian text/numbers inside paragraphs/lists
       fixInlineCodes(container);
+      // Optional site-specific pseudo-grid ordered list markers (e.g. Sybil `1.` -> `۱.`)
+      markPersianListMarkers(container);
     }
 
     /* ---------- Scanning ---------- */
@@ -402,7 +499,7 @@
         // NotebookLM: whole-body scan of specific tags.
         document.body
           .querySelectorAll(config.scanSelector)
-          .forEach(fixElement);
+          .forEach(function (el) { fixElement(el, null); });
       } else {
         var containers = document.querySelectorAll(config.containers);
         containers.forEach(function (c) {
@@ -414,9 +511,12 @@
 
       // Optional: standalone leaf elements outside the normal container/tag
       // scan (a sidebar chat-title span, an echoed-prompt div with no <p>
-      // inside it, etc). fixElement runs on them directly.
+      // inside it, etc). Pass el itself as scopeRoot so outer sidebar lists
+      // never hijack text alignment.
       if (config.extraSelector) {
-        document.querySelectorAll(config.extraSelector).forEach(fixElement);
+        document.querySelectorAll(config.extraSelector).forEach(function (el) {
+          fixElement(el, el);
+        });
       }
 
       // Keep active prompt boxes synchronized even if text was pasted before
@@ -445,44 +545,44 @@
 
         // Treat the node itself as a potential message root or text tag.
         try {
+          var scopeEl = node.closest(".bidi-scope") || (config.containers && node.closest(config.containers));
           if (config.scanBody) {
-            if (node.matches(config.scanSelector)) fixElement(node);
+            if (node.matches(config.scanSelector)) fixElement(node, null);
           } else if (node.matches(config.containers)) {
             processContainer(node);
           } else if (config.extraSelector && node.matches(config.extraSelector)) {
-            fixElement(node);
-          } else if (node.closest(".bidi-scope") || (config.containers && node.closest(config.containers))) {
+            fixElement(node, node);
+          } else if (scopeEl) {
             // Node was inserted into an existing message container
-            if (node.matches(LEAF_TAGS)) fixElement(node);
-            node.querySelectorAll(LEAF_TAGS).forEach(fixElement);
+            if (node.matches(LEAF_TAGS)) fixElement(node, scopeEl);
+            node.querySelectorAll(LEAF_TAGS).forEach(function (el) { fixElement(el, scopeEl); });
             if (config.extraSelector) {
-              if (node.matches && node.matches(config.extraSelector)) fixElement(node);
-              node.querySelectorAll(config.extraSelector).forEach(fixElement);
+              if (node.matches && node.matches(config.extraSelector)) fixElement(node, node);
+              node.querySelectorAll(config.extraSelector).forEach(function (el) { fixElement(el, el); });
             }
             if (node.tagName === "DIV" && !node.querySelector(LEAF_TAGS)) {
               var nt = node.textContent || "";
-              if (nt.trim() && /[؀-ۿ]/.test(nt)) fixElement(node);
+              if (nt.trim() && /[؀-ۿ]/.test(nt)) fixElement(node, scopeEl);
             }
             node.querySelectorAll("div").forEach(function (d) {
               if (d.closest && d.closest("pre, code, [class*='not-prose']")) return;
               if (d.querySelector(LEAF_TAGS)) return;
               var dt = d.textContent || "";
-              if (dt.trim() && /[؀-ۿ]/.test(dt)) fixElement(d);
+              if (dt.trim() && /[؀-ۿ]/.test(dt)) fixElement(d, scopeEl);
             });
             if (node.matches("table")) {
-              var tt = node.textContent || "";
-              var tDir = getDirection(tt, currentDirMode);
+              var tDir = getTableDir(node);
               node.setAttribute("dir", tDir);
               node.style.setProperty("direction", tDir, "important");
               node.style.setProperty("text-align", tDir === "rtl" ? "right" : "left", "important");
-              node.querySelectorAll("th, td").forEach(fixElement);
+              node.querySelectorAll("th, td").forEach(function (cell) { fixElement(cell, scopeEl); });
             } else if (node.querySelectorAll) {
               node.querySelectorAll("table").forEach(function (tbl) {
-                var tDir = getDirection(tbl.textContent || "", currentDirMode);
+                var tDir = getTableDir(tbl);
                 tbl.setAttribute("dir", tDir);
                 tbl.style.setProperty("direction", tDir, "important");
                 tbl.style.setProperty("text-align", tDir === "rtl" ? "right" : "left", "important");
-                tbl.querySelectorAll("th, td").forEach(fixElement);
+                tbl.querySelectorAll("th, td").forEach(function (cell) { fixElement(cell, scopeEl); });
               });
             }
             if (config.numberedLists !== false) {
@@ -519,7 +619,7 @@
             }
             if ((node.tagName === "CODE" || (node.matches && node.matches("span.inline-code"))) && (!node.closest || !node.closest("pre, code-block"))) {
               var ct = node.textContent || "";
-              if (RTL_TEST_RE.test(ct) && !node.classList.contains("rc-inline-code-rtl")) {
+              if (RTL_TEST_RE.test(ct) && !/^[a-zA-Z_$][\w$.]*\s*\(/.test(ct.trim()) && getDirection(ct, "smart") === "rtl" && !node.classList.contains("rc-inline-code-rtl")) {
                 node.classList.add("rc-inline-code-rtl");
                 node.setAttribute("dir", "rtl");
                 node.style.setProperty("direction", "rtl", "important");
@@ -528,6 +628,7 @@
             } else {
               fixInlineCodes(node);
             }
+            markPersianListMarkers(node);
           }
         } catch (e) {
           /* node may be detached; ignore */
@@ -535,13 +636,13 @@
         // And process any relevant descendants if the node is not a leaf element.
         if (node.nodeType === 1 && (!node.matches || !node.matches(LEAF_TAGS))) {
           if (config.scanBody) {
-            node.querySelectorAll(config.scanSelector).forEach(fixElement);
+            node.querySelectorAll(config.scanSelector).forEach(function (el) { fixElement(el, null); });
           } else {
             node
               .querySelectorAll(config.containers)
               .forEach(processContainer);
             if (config.extraSelector) {
-              node.querySelectorAll(config.extraSelector).forEach(fixElement);
+              node.querySelectorAll(config.extraSelector).forEach(function (el) { fixElement(el, el); });
             }
           }
         }
@@ -604,9 +705,8 @@
 
     function syncEditable(inputEl) {
       if (!inputEl || !active) return;
-      var text = (inputEl.value !== undefined && inputEl.value !== null && inputEl.tagName !== "DIV" && inputEl.tagName !== "P")
-        ? inputEl.value
-        : (inputEl.textContent || "");
+      var isFormControl = inputEl.tagName === "TEXTAREA" || inputEl.tagName === "INPUT";
+      var text = isFormControl ? (inputEl.value || "") : (inputEl.textContent || "");
 
       if (!text.trim()) {
         delete inputEl.dataset.rcManualDir;
@@ -644,6 +744,17 @@
       var target = e.target;
       var inputEl = resolveEditable(target);
       if (!inputEl) return;
+
+      if (e && e.type === "beforeinput") {
+        // Lexical/Fluent editors (e.g. Microsoft Copilot) preventDefault() beforeinput
+        // and mutate the DOM asynchronously without bubbling a native `input` event.
+        setTimeout(function () {
+          if (active) syncEditable(inputEl);
+        }, 0);
+        setTimeout(function () {
+          if (active) syncEditable(inputEl);
+        }, 50);
+      }
 
       if (rafQueued) return;
       rafQueued = true;
@@ -759,7 +870,9 @@
       // catches streaming tokens in real time on the next animation frame.
       observer.observe(document.body, { childList: true, characterData: true, subtree: true });
 
+      document.addEventListener("beforeinput", handleDynamicInput, true);
       document.addEventListener("input", handleDynamicInput, true);
+      document.addEventListener("keyup", handleDynamicInput, true);
       document.addEventListener("paste", handleDynamicInput, true);
       document.addEventListener("focusin", handleDynamicInput, true);
       document.addEventListener("compositionend", handleDynamicInput, true);
@@ -807,7 +920,9 @@
         clearInterval(intervalId);
         intervalId = null;
       }
+      document.removeEventListener("beforeinput", handleDynamicInput, true);
       document.removeEventListener("input", handleDynamicInput, true);
+      document.removeEventListener("keyup", handleDynamicInput, true);
       document.removeEventListener("paste", handleDynamicInput, true);
       document.removeEventListener("focusin", handleDynamicInput, true);
       document.removeEventListener("compositionend", handleDynamicInput, true);
@@ -818,6 +933,7 @@
       processed = new WeakSet();
       processedLen = new WeakMap();
       processedContainers = new WeakMap();
+      tableDirCache = new WeakMap();
       rafQueued = false;
 
       // 1. Remove marker classes from containers and ancestors (no inline styles).
@@ -866,6 +982,10 @@
         el.removeAttribute("dir");
         el.style.removeProperty("direction");
         el.style.removeProperty("unicode-bidi");
+      });
+      document.querySelectorAll(".rc-persian-num").forEach(function (el) {
+        el.classList.remove("rc-persian-num");
+        el.removeAttribute("data-rc-num");
       });
 
       // 5. Remove font preference attribute and typography metrics from root.
@@ -932,11 +1052,7 @@
 
       var fontPref = (state && state.font) || "estedad";
       ensureFontLoaded(fontPref);
-      if (fontPref && fontPref !== "vazirmatn") {
-        document.documentElement.setAttribute("data-rc-font", fontPref);
-      } else {
-        document.documentElement.removeAttribute("data-rc-font");
-      }
+      document.documentElement.setAttribute("data-rc-font", fontPref);
 
       var fontSize = (state && state.fontSize) ? Number(state.fontSize) : 15;
       var lineHeight = (state && state.lineHeight) ? Number(state.lineHeight) : 1.8;
@@ -972,6 +1088,7 @@
           processed = new WeakSet();
           processedLen = new WeakMap();
           processedContainers = new WeakMap();
+          tableDirCache = new WeakMap();
           scanAll();
         } else {
           start();
@@ -994,6 +1111,8 @@
         if (area === "local" && changes.customFontFile) {
           syncUploadedFont(changes.customFontFile.newValue || null, latestState && latestState.customFontScope);
           if (latestState) applyState(latestState);
+        } else if (area === "local" && changes.state && changes.state.newValue) {
+          applyState(changes.state.newValue);
         }
       });
     }
@@ -1114,10 +1233,16 @@
         margin-right: 0 !important;
       }
       .bidi-scope ol.bidi-scope-list[dir="rtl"],
-      .bidi-scope ol[dir="rtl"] { list-style: decimal !important; list-style-position: outside !important; }
+      .bidi-scope ol[dir="rtl"],
+      ol.bidi-scope-list[dir="rtl"],
+      ol[dir="rtl"] { list-style-type: persian !important; list-style-position: outside !important; direction: rtl !important; text-align: right !important; }
+      .bidi-scope ol.bidi-scope-list[dir="rtl"] li,
+      .bidi-scope ol[dir="rtl"] li { list-style-type: persian !important; direction: rtl !important; text-align: right !important; }
       .bidi-scope ul.bidi-scope-list[dir="rtl"],
-      .bidi-scope ul[dir="rtl"] { list-style: disc !important; list-style-position: outside !important; }
+      .bidi-scope ul[dir="rtl"] { list-style: disc !important; list-style-position: outside !important; direction: rtl !important; text-align: right !important; }
       .bidi-scope blockquote.rc-done[dir="rtl"] {
+        border-inline-start: 3px solid rgba(148, 163, 184, 0.4) !important;
+        border-inline-end: none !important;
         border-right: 3px solid rgba(148, 163, 184, 0.4) !important;
         border-left: none !important;
         padding-right: 1em !important;
@@ -1125,13 +1250,14 @@
       }
       .bidi-scope table[dir="rtl"] {
         direction: rtl !important;
+        text-align: right !important;
         margin-right: 0 !important;
         margin-left: auto !important;
       }
-      .bidi-scope th.rc-done[dir="rtl"],
-      .bidi-scope td.rc-done[dir="rtl"] { text-align: right !important; }
-      .bidi-scope th.rc-done[dir="ltr"],
-      .bidi-scope td.rc-done[dir="ltr"] { text-align: left !important; }
+      .bidi-scope table[dir="rtl"] th,
+      .bidi-scope table[dir="rtl"] td { text-align: right !important; }
+      .bidi-scope table[dir="ltr"] th.rc-done[dir="ltr"],
+      .bidi-scope table[dir="ltr"] td.rc-done[dir="ltr"] { text-align: left !important; }
       .bidi-scope pre,
       .bidi-scope code,
       .bidi-scope .katex,

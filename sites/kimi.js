@@ -7,8 +7,9 @@
 RustChin.start({
   siteId: "kimi",
   host: "kimi.com",
+  altHost: "kimi.ai",
   containers:
-    ".markdown-container, .markdown, .message-content, .chat-detail-content, [class*='segment-content' i], [class*='markdown' i], [class*='message-content' i]",
+    ".markdown-container, .markdown, .toolcall-content-text",
   extraSelector:
     ".user-content, .sidebar-slot a, .sidebar-slot a span, .sidebar-slot [class*='title' i], .sidebar-slot [class*='name' i], .sidebar-slot .truncate, [class*='history' i] a, [class*='history' i] span, [class*='chat-item' i]",
   exclude:
@@ -72,22 +73,38 @@ RustChin.start({
     }
 
     :root {
-      --rc-font: 'Vazirmatn', system-ui, sans-serif;
+      --rc-font: 'Estedad', system-ui, sans-serif;
       --rc-font-size: 15px;
       --rc-line-height: 1.8;
     }
+    :root[data-rc-font="vazirmatn"] { --rc-font: 'Vazirmatn', system-ui, sans-serif; }
     :root[data-rc-font="estedad"] { --rc-font: 'Estedad', system-ui, sans-serif; }
     :root[data-rc-font="sahel"]   { --rc-font: 'Sahel', system-ui, sans-serif; }
     :root[data-rc-font="arad"]    { --rc-font: 'Arad', system-ui, sans-serif; }
     :root[data-rc-font="mikhak"]  { --rc-font: 'Mikhak', system-ui, sans-serif; }
     :root[data-rc-font="dastkhat"] { --rc-font: 'Dastkhat', system-ui, sans-serif; }
-    :root[data-rc-font="custom"]  { --rc-font: var(--rc-custom-font, 'Vazirmatn'), system-ui, sans-serif; }
+    :root[data-rc-font="custom"]  { --rc-font: var(--rc-custom-font, 'Estedad'), system-ui, sans-serif; }
 
-    .bidi-scope .rc-done:not(code):not(pre):not(.segment-code):not(.katex):not(.katex *):not(.math):not(.math *),
-    .bidi-scope .rc-done :not(svg):not(code):not(pre):not(.segment-code):not(.segment-code *):not(.katex):not(.katex *):not(.math):not(.math *),
-    .rc-done:not(code):not(pre):not(.segment-code):not(.katex):not(.katex *):not(.math):not(.math *),
-    .rc-done :not(svg):not(code):not(pre):not(.segment-code):not(.segment-code *):not(.katex):not(.katex *):not(.math):not(.math *) {
+    .bidi-scope .rc-done:not(code):not(pre):not(.segment-code):not(.segment-code-inline):not(.katex):not(.katex *):not(.math):not(.math *),
+    .bidi-scope .rc-done :not(svg):not(code):not(pre):not(.segment-code):not(.segment-code *):not(.segment-code-inline):not(.segment-code-inline *):not(.katex):not(.katex *):not(.math):not(.math *),
+    .rc-done:not(code):not(pre):not(.segment-code):not(.segment-code-inline):not(.katex):not(.katex *):not(.math):not(.math *),
+    .rc-done :not(svg):not(code):not(pre):not(.segment-code):not(.segment-code *):not(.segment-code-inline):not(.segment-code-inline *):not(.katex):not(.katex *):not(.math):not(.math *) {
       font-family: var(--rc-font) !important;
+    }
+
+    /* Keep Kimi's chat layout shells LTR so user bubbles stay right,
+       assistant avatar + Thinking header stay left, and action icons stay ordered */
+    .chat-content-container,
+    .chat-content-list,
+    .chat-content-item,
+    .chat-content-item-user,
+    .chat-content-item-assistant,
+    .segment-user,
+    .segment-assistant,
+    .segment-container,
+    .segment-assistant-actions,
+    .segment-user-action-row {
+      direction: ltr !important;
     }
 
     .bidi-scope p.rc-done[dir="rtl"],
@@ -180,33 +197,56 @@ RustChin.start({
     }
 
     .bidi-scope blockquote[dir="rtl"],
-    blockquote.rc-done[dir="rtl"],
-    .bidi-scope blockquote {
+    blockquote.rc-done[dir="rtl"] {
       border-inline-start: 4px solid rgba(150, 150, 150, 0.5) !important;
       border-inline-end: none !important;
-      padding-inline-start: 16px !important;
+      border-left: none !important;
+      border-right: 4px solid rgba(150, 150, 150, 0.5) !important;
+      padding: 2px 16px 2px 12px !important;
       direction: rtl !important;
       text-align: right !important;
     }
+    .bidi-scope blockquote[dir="rtl"]::before,
+    blockquote.rc-done[dir="rtl"]::before {
+      content: none !important;
+      display: none !important;
+    }
 
     .bidi-scope pre,
-    .bidi-scope code,
+    .bidi-scope code:not(.rc-inline-code-rtl),
     .bidi-scope .segment-code,
+    .bidi-scope .segment-code-inline:not(.rc-inline-code-rtl),
     .bidi-scope pre *,
-    .bidi-scope code *,
+    .bidi-scope code:not(.rc-inline-code-rtl) *,
     .bidi-scope .segment-code * {
       direction: ltr !important;
       unicode-bidi: isolate !important;
       text-align: left !important;
     }
+    .bidi-scope pre,
+    .bidi-scope pre *,
+    .bidi-scope code:not(.rc-inline-code-rtl),
+    .bidi-scope code:not(.rc-inline-code-rtl) *,
+    .bidi-scope .segment-code-inline:not(.rc-inline-code-rtl) {
+      font-family: "Fira Code", "Fira Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace !important;
+    }
 
-    .bidi-scope code:not(pre code),
-    .bidi-scope .segment-code-inline,
+    .bidi-scope code:not(pre code):not(.rc-inline-code-rtl),
+    .bidi-scope .segment-code-inline:not(.rc-inline-code-rtl),
     .bidi-scope .katex,
     .bidi-scope .math,
     .bidi-scope [class*='math' i] {
       direction: ltr !important;
       unicode-bidi: isolate !important;
+      display: inline-block;
+    }
+    .bidi-scope code.rc-inline-code-rtl,
+    code.rc-inline-code-rtl {
+      direction: rtl !important;
+      unicode-bidi: isolate !important;
+      font-family: var(--rc-font) !important;
+      line-height: 1.75 !important;
+      padding-block: 2px !important;
       display: inline-block;
     }
   `,

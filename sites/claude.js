@@ -12,9 +12,9 @@ RustChin.start({
   // Conversation title text only. Direction is still content-detected, so
   // English Claude titles stay LTR while Persian titles become RTL.
   extraSelector:
-    "a[href*='/chat/'] [class*='truncate' i], a[href*='/chat/'] [class*='line-clamp' i], a[href*='/chat/'] [title], nav a[href*='/chat/'] span",
+    "header[data-testid='chat-header'] h2 button span, a[href*='/chat/'] [class*='truncate' i], a[href*='/chat/'] [class*='line-clamp' i], a[href*='/chat/'] [title], nav a[href*='/chat/'] span",
   exclude:
-    'pre, code, .katex, .math, [class*="math" i], svg, [data-cds="Icon"]',
+    'pre, code, .katex, .math, [class*="math" i], svg, [data-cds="Icon"], div.overflow-x-auto:has(> pre), div[class*="group/copy"]:has(pre)',
   editableSelector:
     'textarea, input, [contenteditable="true"], .ProseMirror',
   numberedLists: true,
@@ -81,10 +81,11 @@ RustChin.start({
     }
 
     :root {
-      --rc-font: 'Vazirmatn', 'Söhne', 'ui-sans-serif', system-ui, sans-serif;
+      --rc-font: 'Estedad', 'Söhne', 'ui-sans-serif', system-ui, sans-serif;
       --rc-font-size: 15px;
       --rc-line-height: 1.8;
     }
+    :root[data-rc-font="vazirmatn"] { --rc-font: 'Vazirmatn', 'Söhne', 'ui-sans-serif', system-ui, sans-serif; }
     :root[data-rc-font="estedad"] {
       --rc-font: 'Estedad', 'Söhne', 'ui-sans-serif', system-ui, sans-serif;
     }
@@ -101,7 +102,7 @@ RustChin.start({
       --rc-font: 'Dastkhat', 'Söhne', 'ui-sans-serif', system-ui, sans-serif;
     }
     :root[data-rc-font="custom"] {
-      --rc-font: var(--rc-custom-font, 'Vazirmatn'), 'Söhne', 'ui-sans-serif', system-ui, sans-serif;
+      --rc-font: var(--rc-custom-font, 'Estedad'), 'Söhne', 'ui-sans-serif', system-ui, sans-serif;
     }
 
     .bidi-scope code:not(pre code) {
@@ -164,8 +165,47 @@ RustChin.start({
       font-family: var(--font-anthropicons, Anthropicons-Variable) !important;
     }
 
-    .bidi-scope pre, .bidi-scope code, .bidi-scope pre code, .code-block,
-    .bidi-scope pre *, .bidi-scope code * {
+    /* Top header chat title (only when RTL/Persian is detected) */
+    header[data-testid="chat-header"] h2 button span.rc-done[dir="rtl"] {
+      font-family: var(--rc-font) !important;
+      direction: rtl !important;
+      unicode-bidi: isolate !important;
+      text-align: right !important;
+    }
+
+    /* Fix Claude's native mixed-dir sidebar rule that injects 50px padding-inline-start
+       on Persian titles inside LTR rows (creating a dead gap on the right edge). */
+    li.sb-row > a > span.rc-done[dir="rtl"] {
+      padding-inline-start: 0 !important;
+      padding-inline-end: 0 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      mask: none !important;
+      -webkit-mask: none !important;
+      font-size: 13.5px !important;
+      line-height: 21px !important;
+      direction: rtl !important;
+      text-align: right !important;
+    }
+    li.sb-row:hover > a > span.rc-done[dir="rtl"],
+    li.sb-row:focus-within > a > span.rc-done[dir="rtl"] {
+      padding-inline-start: 28px !important;
+    }
+
+    /* Keep entire Claude code block card (language label, copy button, scrollport, pre) LTR */
+    .bidi-scope div[class*="group/copy"]:has(pre),
+    .bidi-scope div[class*="group/copy"]:has(pre) > div,
+    .bidi-scope div.overflow-x-auto:has(> pre),
+    .bidi-scope div:has(> pre.code-block__code) {
+      direction: ltr !important;
+      text-align: left !important;
+      unicode-bidi: isolate !important;
+    }
+
+    .bidi-scope pre, .bidi-scope code:not(.rc-inline-code-rtl), .bidi-scope pre code, .code-block,
+    .bidi-scope pre *, .bidi-scope code:not(.rc-inline-code-rtl) * {
       font-family: Consolas, Monaco, 'Courier New', monospace !important;
       direction: ltr !important;
       unicode-bidi: isolate !important;
@@ -175,7 +215,7 @@ RustChin.start({
     .bidi-scope .katex,
     .bidi-scope .math,
     .bidi-scope [class*='math' i],
-    .bidi-scope code:not(pre code) {
+    .bidi-scope code:not(pre code):not(.rc-inline-code-rtl) {
       direction: ltr !important;
       unicode-bidi: isolate !important;
       display: inline-block;
@@ -184,7 +224,7 @@ RustChin.start({
        font-family here: KaTeX picks its own size variants per symbol
        (KaTeX_Main, KaTeX_Size1 for large operators like ∫), and forcing
        one font breaks integrals. */
-    .bidi-scope :not(pre) > code {
+    .bidi-scope :not(pre) > code:not(.rc-inline-code-rtl) {
       unicode-bidi: isolate !important;
       direction: ltr !important;
       background-color: rgba(150, 150, 150, 0.15) !important;

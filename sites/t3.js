@@ -69,16 +69,17 @@ RustChin.start({
     }
 
     :root {
-      --rc-font: 'Vazirmatn', system-ui, sans-serif;
+      --rc-font: 'Estedad', 'ProximaVara', ui-sans-serif, system-ui, sans-serif;
       --rc-font-size: 15px;
       --rc-line-height: 1.8;
     }
-    :root[data-rc-font="estedad"] { --rc-font: 'Estedad', system-ui, sans-serif; }
-    :root[data-rc-font="sahel"]   { --rc-font: 'Sahel', system-ui, sans-serif; }
-    :root[data-rc-font="arad"]    { --rc-font: 'Arad', system-ui, sans-serif; }
-    :root[data-rc-font="mikhak"]  { --rc-font: 'Mikhak', system-ui, sans-serif; }
-    :root[data-rc-font="dastkhat"] { --rc-font: 'Dastkhat', system-ui, sans-serif; }
-    :root[data-rc-font="custom"]  { --rc-font: var(--rc-custom-font, 'Vazirmatn'), system-ui, sans-serif; }
+    :root[data-rc-font="vazirmatn"] { --rc-font: 'Vazirmatn', 'ProximaVara', ui-sans-serif, system-ui, sans-serif; }
+    :root[data-rc-font="estedad"] { --rc-font: 'Estedad', 'ProximaVara', ui-sans-serif, system-ui, sans-serif; }
+    :root[data-rc-font="sahel"]   { --rc-font: 'Sahel', 'ProximaVara', ui-sans-serif, system-ui, sans-serif; }
+    :root[data-rc-font="arad"]    { --rc-font: 'Arad', 'ProximaVara', ui-sans-serif, system-ui, sans-serif; }
+    :root[data-rc-font="mikhak"]  { --rc-font: 'Mikhak', 'ProximaVara', ui-sans-serif, system-ui, sans-serif; }
+    :root[data-rc-font="dastkhat"] { --rc-font: 'Dastkhat', 'ProximaVara', ui-sans-serif, system-ui, sans-serif; }
+    :root[data-rc-font="custom"]  { --rc-font: var(--rc-custom-font, 'Estedad'), 'ProximaVara', ui-sans-serif, system-ui, sans-serif; }
 
     .bidi-scope .rc-done:not(code):not(pre):not(.katex):not(.katex *):not(.math):not(.math *),
     .bidi-scope .rc-done :not(svg):not(code):not(pre):not(.katex):not(.katex *):not(.math):not(.math *),
@@ -146,14 +147,17 @@ RustChin.start({
     .bidi-scope ol[dir="rtl"],
     ol.bidi-scope-list[dir="rtl"],
     ol[dir="rtl"] {
+      font-family: var(--rc-font) !important;
       direction: rtl !important;
       text-align: right !important;
       list-style-type: persian !important;
-      padding-inline-start: 22px !important;
+      padding-inline-start: 28px !important;
+      padding-inline-end: 0 !important;
     }
     .bidi-scope ol[dir="rtl"] li,
     ol.bidi-scope-list[dir="rtl"] li,
     ol[dir="rtl"] li {
+      font-family: var(--rc-font) !important;
       direction: rtl !important;
       text-align: right !important;
       list-style-type: persian !important;
@@ -161,19 +165,32 @@ RustChin.start({
     .bidi-scope ul[dir="rtl"],
     ul.bidi-scope-list[dir="rtl"],
     ul[dir="rtl"] {
+      font-family: var(--rc-font) !important;
       direction: rtl !important;
       text-align: right !important;
-      padding-inline-start: 22px !important;
+      padding-inline-start: 24px !important;
+      padding-inline-end: 0 !important;
     }
     .bidi-scope ul { list-style-type: disc !important; }
 
     .bidi-scope table[dir="rtl"] {
+      font-family: var(--rc-font) !important;
       direction: rtl !important;
       text-align: right !important;
     }
     .bidi-scope table[dir="rtl"] th,
-    .bidi-scope table[dir="rtl"] td {
+    .bidi-scope table[dir="rtl"] td,
+    .bidi-scope table[dir="rtl"] thead th,
+    .bidi-scope table[dir="rtl"] tbody td,
+    .prose table[dir="rtl"] th,
+    .prose table[dir="rtl"] th.rc-done,
+    .prose table[dir="rtl"] td,
+    .prose table[dir="rtl"] td.rc-done,
+    table[dir="rtl"] th,
+    table[dir="rtl"] td {
+      font-family: var(--rc-font) !important;
       text-align: right !important;
+      direction: rtl !important;
     }
 
     .bidi-scope blockquote[dir="rtl"],
@@ -187,20 +204,29 @@ RustChin.start({
     }
 
     .bidi-scope pre,
-    .bidi-scope code,
+    .bidi-scope code:not(.rc-inline-code-rtl),
     .bidi-scope pre *,
-    .bidi-scope code * {
+    .bidi-scope code:not(.rc-inline-code-rtl) * {
       direction: ltr !important;
       unicode-bidi: isolate !important;
       text-align: left !important;
     }
 
-    .bidi-scope code:not(pre code),
+    .bidi-scope code:not(pre code):not(.rc-inline-code-rtl),
     .bidi-scope .katex,
     .bidi-scope .math,
     .bidi-scope [class*='math' i] {
       direction: ltr !important;
       unicode-bidi: isolate !important;
+      display: inline-block;
+    }
+    .bidi-scope code.rc-inline-code-rtl,
+    code.rc-inline-code-rtl {
+      direction: rtl !important;
+      unicode-bidi: isolate !important;
+      font-family: var(--rc-font) !important;
+      line-height: 1.75 !important;
+      padding-block: 2px !important;
       display: inline-block;
     }
   `,

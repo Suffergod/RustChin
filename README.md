@@ -28,7 +28,7 @@
 
 <p align="center">
   <a href="https://rust-chin.ir/"><img src="https://img.shields.io/badge/website-rust--chin.ir-blueviolet?style=flat-square" alt="Official Website"></a>
-  <img src="https://img.shields.io/badge/version-1.5.2-blue?style=flat-square" alt="Version 1.5.2">
+  <img src="https://img.shields.io/badge/version-1.5.3-blue?style=flat-square" alt="Version 1.5.3">
   <img src="https://img.shields.io/badge/platforms-35%2B-0ea5e9?style=flat-square" alt="35+ Supported AI Platforms">
   <img src="https://img.shields.io/badge/manifest-v3-orange?style=flat-square" alt="Manifest V3">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="MIT License"></a>
@@ -385,6 +385,42 @@
       <td align="center"><img src="https://img.shields.io/badge/%20-1384EA?style=flat-square" alt="#1384EA"></td>
       <td align="center">✅ سازگار کامل (چت Mia، سرچ وب، جداول، کد Shiki و کارت‌های فارسی)</td>
     </tr>
+    <tr>
+      <td align="right"><img src="icons/pocketbot.svg" width="20" align="center"> <b>PocketBot</b></td>
+      <td align="center"><code>pocketbot.gg</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/%20-0088FA?style=flat-square" alt="#0088FA"></td>
+      <td align="center">✅ سازگار کامل (چت، جداول، لیست‌های فارسی، سایدبار و باکس تایپ)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/sybil.svg" width="20" align="center"> <b>Sybil</b></td>
+      <td align="center"><code>sybil.com</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/%20-0B2618?style=flat-square" alt="#0B2618"></td>
+      <td align="center">✅ سازگار کامل (حفظ فونت Saira و berkeley، جداول و شماره‌گذاری فارسی)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/venice.svg" width="20" align="center"> <b>Venice AI</b></td>
+      <td align="center"><code>venice.ai</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/%20-4A1C22?style=flat-square" alt="#4A1C22"></td>
+      <td align="center">✅ سازگار کامل (هر دو حالت Agentic Chat و Classic Chat، حفظ فونت aeonik)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/freeai.svg" width="20" align="center"> <b>Free.ai</b></td>
+      <td align="center"><code>free.ai</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/%20-16A34A?style=flat-square" alt="#16A34A"></td>
+      <td align="center">✅ سازگار کامل (حباب‌های چت، جداول، کد LTR، سایدبار و باکس تایپ)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/hark.svg" width="20" align="center"> <b>Hark</b></td>
+      <td align="center"><code>hark.com</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/Mono-Responsive-18181B?style=flat-square" alt="#18181B"></td>
+      <td align="center">✅ سازگار کامل (چت، کارت‌های خلاصه، Summary Reader، حفظ GT Standard L و Hark Serif)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/x.svg" width="20" align="center"> <b>X (Twitter)</b></td>
+      <td align="center"><code>x.com</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/Mono-Responsive-111111?style=flat-square" alt="#111111"></td>
+      <td align="center">✅ سازگار کامل (تایپوگرافی فارسی، توییت‌های ترکیبی، کارت مقاله و ادیتور بدون دستکاری چیدمان)</td>
+    </tr>
   </tbody>
 </table>
 
@@ -536,7 +572,7 @@ RustChin/
 │   └── engine.js              # MutationObserver engine, direction detection, DOM isolation
 ├── sites/                     # Declarative platform targets (35+ supported AI & web platforms)
 │   ├── chatgpt.js ... kimi.js # 15 always-on core platforms
-│   └── infinall.js ... miniapps.js  # one-click optional platforms + gemini-widgets.js
+│   └── infinall.js ... x.js   # one-click optional platforms + gemini-widgets.js
 ├── fonts/                     # 6 bundled variable font assets (Estedad, Vazirmatn, Dastkhat, Sahel, Arad, Mikhak)
 ├── icons/                     # Official brand vectors & bespoke RustChin UI icons
 ├── popup/                     # Quick action popover with drag-toggles

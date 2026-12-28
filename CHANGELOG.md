@@ -1,5 +1,30 @@
 # Changelog
 
+## [1.5.3] - 2026-12-28
+
+### Added
+- **6 New Supported Platforms (45 Total via Zero-Disruption Optional Permissions)**:
+  - **PocketBot (`pocketbot.gg`)**: Dedicated `sites/pocketbot.js` + `icons/pocketbot.svg` covering assistant markdown, user bubbles, RTL tables, Persian numbered lists, code block & Copy isolation, sidebar history titles, and composer inputs.
+  - **Sybil (`sybil.com`)**: Dedicated `sites/sybil.js` + `icons/sybil.svg` preserving native `'Saira'` and `'berkeley'` fonts while fixing markdown, user bubbles, blockquotes, tables, pseudo-grid Persian numbered lists (`۱.`, `۲.`, `۳.`), sidebar hover, and single-line composer height.
+  - **Venice AI (`venice.ai`)**: Dedicated `sites/venice.js` + `icons/venice.svg` covering both **Agentic Chat** (`/chat/agent`) and **Classic Chat** (`/chat/classic`), preserving native `'aeonik'` display & monospace fonts, RTL tables/lists/blockquotes, LTR code blocks, clean sidebar titles, and single-line composer height.
+  - **Free.ai (`free.ai`)**: Dedicated `sites/freeai.js` + `icons/freeai.svg` covering user bubbles, direct-text AI replies, RTL tables, LTR code blocks & model telemetry badges, sidebar history titles with proper icon spacing, and single-line composer RTL.
+  - **Hark (`hark.com`)**: Dedicated `sites/hark.js` + `icons/hark.svg` covering chat bubbles, inline summary cards, and the full **Summary Reader** modal (headings, prose, tables, blockquotes, Persian numbered lists, LTR code) while preserving native `'GT Standard L'` for body English and `'Hark Serif'` for editorial headings.
+  - **X / Twitter (`x.com`, `twitter.com`)**: Minimal, future-proof `sites/x.js` + `icons/x.svg` applying Persian variable fonts via `unicode-range` (preserving native `XEmojiOverrides` & `TwitterChirp`), fixing mixed English-leading Persian tweets, X Article cards, and live post/DM composers without touching X's layout, navigation, or English tweets.
+
+### Fixed
+- **Scoped List Alignment & Pseudo-Grid Persian List Markers (`core/engine.js`)**: Scoped `parentList = el.closest("ol, ul")` strictly inside `scopeRoot` so outer thread wrapper lists (such as Sybil's `<ol>`) never override message alignment; added `startsWithRTL()` for Persian-leading wrappers inside RTL lists and reversible `gridListMarkerSelector` -> `.rc-persian-num` (`data-rc-num`).
+- **Gemini Widget CSP Error Elimination (`sites/gemini-widgets.js`)**: Removed the inline `<script>` injection in `triggerChartRedraw()` that triggered CSP violation errors inside `*.scf.usercontent.goog` iframes, replacing it with a clean `resize` event dispatch (0 extension errors verified in Chrome).
+- **Microsoft Copilot RTL Tables & Composer (`sites/copilot.js`)**: Fixed inverted logical corner radii and broken cell borders on RTL tables in Copilot plus Lexical composer RTL sync.
+- **Full Audit & Upgrade Across Flagship & Optional Sites (`sites/*.js`)**:
+  - Upgraded 21 existing optional platform configs (`base44`, `bolt`, `character`, `consensus`, `emergent`, `felo`, `genspark`, `lovable`, `manus`, `merlin`, `meta`, `monica`, `openrouter`, `pi`, `scite`, `v0`, etc.) with consistent RTL tables, Persian numbered lists, inline code isolation, and clean composer sizing.
+  - Restored native `'Inter'` Latin fallback inside `sites/aistudio.js` and fixed Kimi (`kimi.ai` + `kimi.com`) domain matching.
+  - Preserved DeepSeek's native chat column width, right-aligned user bubble, top header title, right-side hover menu spacing, and LTR code block banners (`sites/deepseek.js`).
+  - Added RTL top header chat titles on ChatGPT & Claude and isolated full Claude code-block cards (`sites/chatgpt.js`, `sites/claude.js`).
+  - Hardened mixed inline `<code>` detection so function-call chips stay LTR monospace while Persian inline chips stay RTL-isolated (`core/engine.js` + flagship sites).
+  - Fixed adaptive Light/Dark icon contrast and monochrome toggle polarity for `Venice AI`, `Hark`, and `X` in both Popup and Options Studio (`popup/popup.css`, `options/options.css`).
+
+---
+
 ## [1.5.2] - 2026-12-23
 
 ### Added

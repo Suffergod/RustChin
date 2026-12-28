@@ -70,16 +70,17 @@ RustChin.start({
     }
 
     :root {
-      --rc-font: 'Vazirmatn', system-ui, sans-serif;
+      --rc-font: 'Estedad', system-ui, sans-serif;
       --rc-font-size: 15px;
       --rc-line-height: 1.8;
     }
+    :root[data-rc-font="vazirmatn"] { --rc-font: 'Vazirmatn', system-ui, sans-serif; }
     :root[data-rc-font="estedad"] { --rc-font: 'Estedad', system-ui, sans-serif; }
     :root[data-rc-font="sahel"]   { --rc-font: 'Sahel', system-ui, sans-serif; }
     :root[data-rc-font="arad"]    { --rc-font: 'Arad', system-ui, sans-serif; }
     :root[data-rc-font="mikhak"]  { --rc-font: 'Mikhak', system-ui, sans-serif; }
     :root[data-rc-font="dastkhat"] { --rc-font: 'Dastkhat', system-ui, sans-serif; }
-    :root[data-rc-font="custom"]  { --rc-font: var(--rc-custom-font, 'Vazirmatn'), system-ui, sans-serif; }
+    :root[data-rc-font="custom"]  { --rc-font: var(--rc-custom-font, 'Estedad'), system-ui, sans-serif; }
 
     .bidi-scope .rc-done:not(code):not(pre):not(.hljs):not(.cs-code):not(.katex):not(.katex *):not(.math):not(.math *),
     .bidi-scope .rc-done :not(svg):not(code):not(pre):not(.hljs):not(.cs-code):not(.cs-code *):not(.katex):not(.katex *):not(.math):not(.math *),
@@ -192,23 +193,32 @@ RustChin.start({
     }
 
     .bidi-scope pre,
-    .bidi-scope code,
+    .bidi-scope code:not(.rc-inline-code-rtl),
     .bidi-scope .hljs,
     .bidi-scope .cs-code,
     .bidi-scope pre *,
-    .bidi-scope code *,
+    .bidi-scope code:not(.rc-inline-code-rtl) *,
     .bidi-scope .hljs * {
       direction: ltr !important;
       unicode-bidi: isolate !important;
       text-align: left !important;
     }
 
-    .bidi-scope code:not(pre code),
+    .bidi-scope code:not(pre code):not(.rc-inline-code-rtl),
     .bidi-scope .katex,
     .bidi-scope .math,
     .bidi-scope [class*='math' i] {
       direction: ltr !important;
       unicode-bidi: isolate !important;
+    }
+    .bidi-scope code.rc-inline-code-rtl,
+    code.rc-inline-code-rtl {
+      direction: rtl !important;
+      unicode-bidi: isolate !important;
+      font-family: var(--rc-font) !important;
+      line-height: 1.75 !important;
+      padding-block: 2px !important;
+      display: inline-block;
     }
   `
 });

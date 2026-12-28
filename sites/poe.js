@@ -75,10 +75,11 @@ RustChin.start({
     }
 
     :root {
-      --rc-font: 'Vazirmatn', ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --rc-font: 'Estedad', ui-sans-serif, system-ui, -apple-system, sans-serif;
       --rc-font-size: 15px;
       --rc-line-height: 1.8;
     }
+    :root[data-rc-font="vazirmatn"] { --rc-font: 'Vazirmatn', ui-sans-serif, system-ui, -apple-system, sans-serif; }
     :root[data-rc-font="estedad"] {
       --rc-font: 'Estedad', ui-sans-serif, system-ui, -apple-system, sans-serif;
     }
@@ -95,7 +96,7 @@ RustChin.start({
       --rc-font: 'Dastkhat', ui-sans-serif, system-ui, -apple-system, sans-serif;
     }
     :root[data-rc-font="custom"] {
-      --rc-font: var(--rc-custom-font, 'Vazirmatn'), ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --rc-font: var(--rc-custom-font, 'Estedad'), ui-sans-serif, system-ui, -apple-system, sans-serif;
     }
 
     .bidi-scope .rc-done:not(pre):not(code):not(pre *):not(code *):not(.katex):not(.katex *):not(math):not(.math),
@@ -144,7 +145,7 @@ RustChin.start({
       text-align: left !important;
     }
 
-    .bidi-scope code:not(pre code),
+    .bidi-scope code:not(pre code):not(.rc-inline-code-rtl),
     .bidi-scope .katex,
     .bidi-scope .math,
     .bidi-scope [class*='math' i] {
@@ -192,6 +193,27 @@ RustChin.start({
 
     ol[dir="rtl"] {
       list-style-type: persian !important;
+    }
+    .bidi-scope table[dir="rtl"],
+    table[dir="rtl"] {
+      direction: rtl !important;
+      text-align: right !important;
+    }
+    .bidi-scope table[dir="rtl"] th,
+    .bidi-scope table[dir="rtl"] td,
+    table[dir="rtl"] th,
+    table[dir="rtl"] td {
+      direction: rtl !important;
+      text-align: right !important;
+    }
+    .bidi-scope code.rc-inline-code-rtl,
+    code.rc-inline-code-rtl {
+      direction: rtl !important;
+      unicode-bidi: isolate !important;
+      font-family: var(--rc-font) !important;
+      line-height: 1.75 !important;
+      padding-block: 2px !important;
+      display: inline-block;
     }
   `,
 });

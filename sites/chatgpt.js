@@ -9,9 +9,9 @@ RustChin.start({
   containers:
     "article[data-message-author-role], article, .prose, [class*='prose']:not([class*='not-prose']):not(pre):not(code), .markdown, [class*='message-content'], [data-message-author-role='user'], [data-user-message-bubble], [data-markdown-text-tone='user-message'], .rich-text-user-turn, [data-markdown-text-style='assistant-message'], [data-response-body], [data-talvt-turn-state], nav a, nav li, [data-testid^='history-item']",
   extraSelector:
-    "[data-message-author-role='user'] [class*='whitespace-pre-wrap'], [data-message-author-role='user'] .user-message-bubble-color > div, [data-message-author-role='user'] p, [data-user-message-bubble] [class*='whitespace-pre-wrap'], [data-user-message-bubble] p, [data-markdown-text-tone='user-message'] p, .rich-text-user-turn p, [data-talvt-turn-state] h3, [data-talvt-turn-state] p, nav a span, [data-testid^='history-item'] span",
+    "button[data-chat-title-menu='true'] span.block.truncate, [data-message-author-role='user'] [class*='whitespace-pre-wrap'], [data-message-author-role='user'] .user-message-bubble-color > div, [data-message-author-role='user'] p, [data-user-message-bubble] [class*='whitespace-pre-wrap'], [data-user-message-bubble] p, [data-markdown-text-tone='user-message'] p, .rich-text-user-turn p, [data-talvt-turn-state] h3, [data-talvt-turn-state] p, nav a span, [data-testid^='history-item'] span",
   exclude:
-    "pre, code, .katex, .math, [class*='math' i], [contenteditable='true'], .ProseMirror",
+    "pre, code, .katex, .math, [class*='math' i], [contenteditable='true'], .ProseMirror, [class*='learning-block'], [class*='learning-block'] *",
   editableSelector:
     'textarea, input, [contenteditable="true"], [contenteditable=""], #prompt-textarea, .ProseMirror',
   numberedLists: true,
@@ -78,10 +78,11 @@ RustChin.start({
     }
 
     :root {
-      --rc-font: 'Vazirmatn', ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --rc-font: 'Estedad', ui-sans-serif, system-ui, -apple-system, sans-serif;
       --rc-font-size: 15px;
       --rc-line-height: 1.8;
     }
+    :root[data-rc-font="vazirmatn"] { --rc-font: 'Vazirmatn', ui-sans-serif, system-ui, -apple-system, sans-serif; }
     :root[data-rc-font="estedad"] {
       --rc-font: 'Estedad', ui-sans-serif, system-ui, -apple-system, sans-serif;
     }
@@ -98,13 +99,21 @@ RustChin.start({
       --rc-font: 'Dastkhat', ui-sans-serif, system-ui, -apple-system, sans-serif;
     }
     :root[data-rc-font="custom"] {
-      --rc-font: var(--rc-custom-font, 'Vazirmatn'), ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --rc-font: var(--rc-custom-font, 'Estedad'), ui-sans-serif, system-ui, -apple-system, sans-serif;
     }
 
     .bidi-scope code:not(pre code) {
       direction: ltr !important;
       unicode-bidi: isolate !important;
       display: inline-block;
+    }
+
+    /* Top header chat title (only when RTL/Persian is detected) */
+    button[data-chat-title-menu="true"] span.block.truncate.rc-done[dir="rtl"] {
+      font-family: var(--rc-font) !important;
+      direction: rtl !important;
+      unicode-bidi: isolate !important;
+      text-align: right !important;
     }
 
     /* Persian text uses active font (--rc-font); everything else falls through per-char.
@@ -212,6 +221,7 @@ RustChin.start({
     }
     .bidi-scope pre, .bidi-scope code:not(.rc-inline-code-rtl) {
       direction: ltr !important;
+      text-align: left !important;
       unicode-bidi: isolate !important;
     }
 
@@ -221,6 +231,16 @@ RustChin.start({
       direction: ltr !important;
       unicode-bidi: isolate !important;
       display: inline-block;
+    }
+
+    /* Keep ChatGPT interactive learning/visualizer widgets strictly LTR so
+       array grids, step traces, and share icons never flip backwards. */
+    .bidi-scope [class*="learning-block"],
+    .bidi-scope div:has(> [class*="learning-block"]),
+    .bidi-scope div:has(> div > [class*="learning-block"]) {
+      direction: ltr !important;
+      text-align: left !important;
+      unicode-bidi: isolate !important;
     }
 
     /* Persian numbering only for RTL ordered lists; leave <ul> as disc. */
@@ -270,6 +290,7 @@ RustChin.start({
     }
     .bidi-scope pre, .bidi-scope code:not(.rc-inline-code-rtl) {
       direction: ltr !important;
+      text-align: left !important;
       unicode-bidi: isolate !important;
     }
     .bidi-scope code.rc-inline-code-rtl,

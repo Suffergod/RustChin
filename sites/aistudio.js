@@ -72,16 +72,17 @@ RustChin.start({
     }
 
     :root {
-      --rc-font: 'Vazirmatn', system-ui, sans-serif;
+      --rc-font: 'Estedad', 'Inter', system-ui, sans-serif;
       --rc-font-size: 15px;
       --rc-line-height: 1.8;
     }
-    :root[data-rc-font="estedad"] { --rc-font: 'Estedad', system-ui, sans-serif; }
-    :root[data-rc-font="sahel"]   { --rc-font: 'Sahel', system-ui, sans-serif; }
-    :root[data-rc-font="arad"]    { --rc-font: 'Arad', system-ui, sans-serif; }
-    :root[data-rc-font="mikhak"]  { --rc-font: 'Mikhak', system-ui, sans-serif; }
-    :root[data-rc-font="dastkhat"] { --rc-font: 'Dastkhat', system-ui, sans-serif; }
-    :root[data-rc-font="custom"]  { --rc-font: var(--rc-custom-font, 'Vazirmatn'), system-ui, sans-serif; }
+    :root[data-rc-font="vazirmatn"] { --rc-font: 'Vazirmatn', 'Inter', system-ui, sans-serif; }
+    :root[data-rc-font="estedad"] { --rc-font: 'Estedad', 'Inter', system-ui, sans-serif; }
+    :root[data-rc-font="sahel"]   { --rc-font: 'Sahel', 'Inter', system-ui, sans-serif; }
+    :root[data-rc-font="arad"]    { --rc-font: 'Arad', 'Inter', system-ui, sans-serif; }
+    :root[data-rc-font="mikhak"]  { --rc-font: 'Mikhak', 'Inter', system-ui, sans-serif; }
+    :root[data-rc-font="dastkhat"] { --rc-font: 'Dastkhat', 'Inter', system-ui, sans-serif; }
+    :root[data-rc-font="custom"]  { --rc-font: var(--rc-custom-font, 'Estedad'), 'Inter', system-ui, sans-serif; }
 
     /* [PERF] Fast inherited font rule instead of heavy multi-clause :not(*) selector.
        Material icon ligatures, code blocks, and KaTeX math are explicitly protected below. */
@@ -97,7 +98,8 @@ RustChin.start({
     }
     .bidi-scope pre,
     .bidi-scope pre code,
-    .bidi-scope code:not(.rc-inline-code-rtl) {
+    .bidi-scope code:not(.rc-inline-code-rtl),
+    .bidi-scope span.inline-code:not(.rc-inline-code-rtl) {
       font-family: 'Google Sans Code', 'Roboto Mono', monospace !important;
     }
     .bidi-scope .katex .mord.text {
@@ -165,6 +167,10 @@ RustChin.start({
       text-align: right !important;
       list-style-type: persian !important;
       padding-inline-start: 22px !important;
+      padding-inline-end: 0 !important;
+      margin-inline: 0 !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
     }
     .bidi-scope ol[dir="rtl"] li,
     ol.bidi-scope-list[dir="rtl"] li,
@@ -179,6 +185,10 @@ RustChin.start({
       direction: rtl !important;
       text-align: right !important;
       padding-inline-start: 22px !important;
+      padding-inline-end: 0 !important;
+      margin-inline: 0 !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
     }
     .bidi-scope ul { list-style-type: disc !important; }
 
@@ -203,14 +213,17 @@ RustChin.start({
 
     .bidi-scope pre,
     .bidi-scope code:not(.rc-inline-code-rtl),
+    .bidi-scope span.inline-code:not(.rc-inline-code-rtl),
     .bidi-scope pre *,
-    .bidi-scope code:not(.rc-inline-code-rtl) * {
+    .bidi-scope code:not(.rc-inline-code-rtl) *,
+    .bidi-scope span.inline-code:not(.rc-inline-code-rtl) * {
       direction: ltr !important;
       unicode-bidi: isolate !important;
       text-align: left !important;
     }
 
     .bidi-scope code:not(pre code):not(.rc-inline-code-rtl),
+    .bidi-scope span.inline-code:not(.rc-inline-code-rtl),
     .bidi-scope .katex,
     .bidi-scope .math,
     .bidi-scope [class*='math' i] {

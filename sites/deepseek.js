@@ -1,19 +1,19 @@
 /* ============================================================
    RustChin: DeepSeek site config
-   Widens the chat frame ~50% and applies Persian numbering.
+   Preserves native chat width, right-aligned user bubble, LTR code blocks,
+   KaTeX math, header/sidebar Persian titles, and Persian numbering.
    ============================================================ */
 
 RustChin.start({
   siteId: "deepseek",
   host: "chat.deepseek.com",
-  containers: ".ds-message, .ds-markdown",
-  // Your own sent-prompt bubble is a plain <div> directly inside
-  // .ds-message (no <p> tag), so it's invisible to the normal p/li/etc
-  // scan. Sidebar/reasoning selectors are direct text targets only;
-  // getDirection() keeps non-Persian UI untouched.
+  // Target message children (.ds-message > div) and markdown roots instead of
+  // .ds-message itself so DeepSeek's flex wrapper stays LTR and keeps the user
+  // prompt bubble pinned on the right edge above its copy/edit buttons.
+  containers: ".ds-message > div, .ds-markdown",
   extraSelector:
-    ".ds-message > div, a[href^='/a/chat/s/'] div.c08e6e93, a[href^='/a/chat/s/'] > div:not(.ds-focus-ring):not([class*='button' i]):not([class*='icon' i]), [class*='conversation' i] [class*='title' i], [class*='chat' i] [class*='title' i], [class*='session' i] [class*='title' i], [class*='think' i], [class*='reason' i]",
-  exclude: "pre, code, .katex, .math, [class*='math' i]",
+    ".ds-message > div, a[href^='/a/chat/s/'] div.c08e6e93, a[href^='/a/chat/s/'] > div:not(.ds-focus-ring):not([class*='button' i]):not([class*='icon' i]), .afa34042.e0a1edb7, .d00ed9c9, [class*='conversation' i] [class*='title' i], [class*='chat' i] [class*='title' i], [class*='session' i] [class*='title' i], [class*='think' i], [class*='reason' i]",
+  exclude: ".md-code-block, .md-code-block-banner, pre, code, .katex, .math, [class*='math' i]",
   editableSelector:
     'textarea, input, [contenteditable="true"]',
   numberedLists: true,
@@ -80,10 +80,11 @@ RustChin.start({
     }
 
     :root {
-      --rc-font: 'Vazirmatn', system-ui, sans-serif;
+      --rc-font: 'Estedad', system-ui, sans-serif;
       --rc-font-size: 15px;
       --rc-line-height: 1.8;
     }
+    :root[data-rc-font="vazirmatn"] { --rc-font: 'Vazirmatn', system-ui, sans-serif; }
     :root[data-rc-font="estedad"] {
       --rc-font: 'Estedad', system-ui, sans-serif;
     }
@@ -100,7 +101,7 @@ RustChin.start({
       --rc-font: 'Dastkhat', system-ui, sans-serif;
     }
     :root[data-rc-font="custom"] {
-      --rc-font: var(--rc-custom-font, 'Vazirmatn'), system-ui, sans-serif;
+      --rc-font: var(--rc-custom-font, 'Estedad'), system-ui, sans-serif;
     }
 
     .bidi-scope code:not(pre code) {
@@ -113,10 +114,10 @@ RustChin.start({
        Since Vazirmatn/Estedad define unicode-range strictly for Persian/Arabic
        code points (U+0600-06FF, etc.), Latin characters naturally fall through
        without distorting English typography. */
-    .bidi-scope .rc-done:not(code):not(pre):not(.ds-icon):not(.ds-icon *):not(.katex):not(.katex *):not(.math):not(.math),
-    .bidi-scope .rc-done :not(svg):not(code):not(pre):not(.ds-icon):not(.ds-icon *):not(.katex):not(.katex *):not(.math):not(.math),
-    .rc-done:not(code):not(pre):not(.ds-icon):not(.ds-icon *):not(.katex):not(.katex *):not(.math):not(.math),
-    .rc-done :not(svg):not(code):not(pre):not(.ds-icon):not(.ds-icon *):not(.katex):not(.katex *):not(.math):not(.math) {
+    .bidi-scope .rc-done:not(code):not(pre):not(.md-code-block):not(.md-code-block *):not(.ds-icon):not(.ds-icon *):not(.katex):not(.katex *):not(.math):not(.math *),
+    .bidi-scope .rc-done :not(svg):not(code):not(pre):not(.md-code-block):not(.md-code-block *):not(.ds-icon):not(.ds-icon *):not(.katex):not(.katex *):not(.math):not(.math *),
+    .rc-done:not(code):not(pre):not(.md-code-block):not(.md-code-block *):not(.ds-icon):not(.ds-icon *):not(.katex):not(.katex *):not(.math):not(.math *),
+    .rc-done :not(svg):not(code):not(pre):not(.md-code-block):not(.md-code-block *):not(.ds-icon):not(.ds-icon *):not(.katex):not(.katex *):not(.math):not(.math *) {
       font-family: var(--rc-font) !important;
     }
 
@@ -147,13 +148,17 @@ RustChin.start({
       font-family: var(--rc-font) !important;
     }
 
-    /* Widen DeepSeek's chat frame (~50% larger). */
-    :root {
-      --message-list-max-width: 1200px !important;
+    /* Keep DeepSeek's native chat column width (~840px max / ~752px content)
+       for comfortable reading measure and clean user-bubble alignment. */
+    .ds-message:not(:has(.ds-markdown)) {
+      direction: ltr !important;
+      align-items: flex-end !important;
     }
 
-    /* DeepSeek chat-history titles. Keep this gated by rc-done+RTL so
-       English titles and action/menu wrappers are not visually flipped. */
+    /* DeepSeek top header title (collapsed sidebar) & chat-history titles.
+       Keep gated by rc-done+RTL so English titles stay untouched. */
+    .afa34042.e0a1edb7.rc-done[dir="rtl"],
+    .d00ed9c9.rc-done[dir="rtl"],
     a[href^="/a/chat/s/"] div.c08e6e93.rc-done[dir="rtl"],
     a[href^="/a/chat/s/"] > div.rc-done[dir="rtl"]:not(.ds-focus-ring):not([class*="button" i]):not([class*="icon" i]) {
       display: block !important;
@@ -161,6 +166,14 @@ RustChin.start({
       direction: rtl !important;
       unicode-bidi: isolate !important;
       text-align: right !important;
+      box-sizing: border-box !important;
+    }
+    /* Reserve space for DeepSeek's right-side active/hover "..." menu overlay
+       so it never clips the start of Persian chat titles. */
+    a[href^="/a/chat/s/"].b64fb9ae div.c08e6e93.rc-done[dir="rtl"],
+    a[href^="/a/chat/s/"]:hover div.c08e6e93.rc-done[dir="rtl"],
+    a[href^="/a/chat/s/"]:focus-within div.c08e6e93.rc-done[dir="rtl"] {
+      padding-right: 48px !important;
     }
 
     /* Persian numbering for RTL ordered lists; <ul> stays disc. */
@@ -207,10 +220,22 @@ RustChin.start({
       direction: rtl !important;
       text-align: right !important;
     }
-    .bidi-scope pre, .bidi-scope code:not(.rc-inline-code-rtl),
-    .bidi-scope pre *, .bidi-scope code:not(.rc-inline-code-rtl) * {
+    .bidi-scope .md-code-block,
+    .bidi-scope .md-code-block-banner,
+    .bidi-scope .md-code-block-banner *,
+    .bidi-scope pre,
+    .bidi-scope code:not(.rc-inline-code-rtl) {
       direction: ltr !important;
+      text-align: left !important;
+    }
+    .bidi-scope .md-code-block,
+    .bidi-scope pre,
+    .bidi-scope code:not(.rc-inline-code-rtl) {
       unicode-bidi: isolate !important;
+    }
+    .bidi-scope pre *,
+    .bidi-scope code:not(.rc-inline-code-rtl) * {
+      direction: ltr !important;
     }
 
     .bidi-scope .katex,
@@ -233,5 +258,17 @@ RustChin.start({
     /* Math (.katex/math) is already excluded from the global rule above.
        Do NOT override its font-family: KaTeX picks its own size variants
        per symbol; forcing one font breaks large operators like ∫. */
+    .bidi-scope table[dir="rtl"],
+    table[dir="rtl"] {
+      direction: rtl !important;
+      text-align: right !important;
+    }
+    .bidi-scope table[dir="rtl"] th,
+    .bidi-scope table[dir="rtl"] td,
+    table[dir="rtl"] th,
+    table[dir="rtl"] td {
+      direction: rtl !important;
+      text-align: right !important;
+    }
   `,
 });

@@ -7,11 +7,11 @@
    ============================================================ */
 
 const SITES = [
-  { host: "chatgpt.com",           name: "ChatGPT",    nameFa: "چت جی‌پی‌تی", color: "#10A37F", logo: "../icons/chatgpt.svg",    siteId: "chatgpt" },
+  { host: "chatgpt.com",           name: "ChatGPT",    nameFa: "چت‌جی‌پی‌تی", color: "#10A37F", logo: "../icons/chatgpt.svg",    siteId: "chatgpt" },
   { host: "claude.ai",             name: "Claude",     nameFa: "کلاد",       color: "#D97757", logo: "../icons/claude.svg",     siteId: "claude" },
   { host: "gemini.google.com",     name: "Gemini",     nameFa: "جمنای",      color: "#8E75B2", logo: "../icons/gemini.svg",     siteId: "gemini", extraOptionalOrigins: ["https://*.scf.usercontent.goog/*"] },
   { host: "notebook.google.com",   name: "Gemini Notebook", nameFa: "جمنای نوت‌بوک", color: "#34A853", logo: "../icons/notebooklm.svg", siteId: "notebooklm", altHost: "notebooklm.google.com" },
-  { host: "chat.deepseek.com",     name: "DeepSeek",   nameFa: "دیپ سیک",    color: "#4D6BFE", logo: "../icons/deepseek.svg",   siteId: "deepseek" },
+  { host: "chat.deepseek.com",     name: "DeepSeek",   nameFa: "دیپ‌سیک",    color: "#4D6BFE", logo: "../icons/deepseek.svg",   siteId: "deepseek" },
   { host: "copilot.microsoft.com", name: "Copilot",    nameFa: "کوپایلت",   color: "#0EA5E9", logo: "../icons/copilot.svg",    siteId: "copilot", altHost: "copilot.com" },
   { host: "perplexity.ai",         name: "Perplexity", nameFa: "پرپلکسیتی", color: "#1FB8CD", logo: "../icons/perplexity.svg", siteId: "perplexity" },
   { host: "poe.com",               name: "Poe",        nameFa: "پو",        color: "#A855F7", logo: "../icons/poe.svg",        siteId: "poe" },
@@ -25,7 +25,7 @@ const SITES = [
   { host: "app.infinall.ai",       name: "Infinall",   nameFa: "اینفینال",     color: "#6C4DFF", logo: "../icons/infinall.svg",   siteId: "infinall",   optional: true, origins: ["https://app.infinall.ai/*"] },
   { host: "chat.mistral.ai",       name: "Mistral",    nameFa: "میسترال",      color: "#FA500F", gradient: "linear-gradient(135deg, #FFD800 0%, #FF8205 55%, #E10500 100%)", logo: "../icons/mistral.svg",    siteId: "mistral",    optional: true, origins: ["https://chat.mistral.ai/*"] },
   { host: "openrouter.ai",         name: "OpenRouter", nameFa: "اوپن‌روتر",     color: "#6466F1", logo: "../icons/openrouter.svg", siteId: "openrouter", optional: true, origins: ["https://openrouter.ai/*"] },
-  { host: "manus.im",              name: "Manus",      nameFa: "مانوس",        color: "#334155", logo: "../icons/manus.svg",      siteId: "manus",      optional: true, origins: ["https://manus.im/*", "https://*.manus.im/*"] },
+  { host: "manus.im",              name: "Manus",      nameFa: "منوس",        color: "#334155", logo: "../icons/manus.svg",      siteId: "manus",      optional: true, origins: ["https://manus.im/*", "https://*.manus.im/*"] },
   { host: "www.meta.ai",           name: "Meta AI",    nameFa: "متا ای‌آی",     color: "#0081FB", gradient: "linear-gradient(135deg, #00C2FF 0%, #0082FB 50%, #0064E0 100%)", logo: "../icons/meta.svg",       siteId: "meta",       altHost: "meta.ai", optional: true, origins: ["https://www.meta.ai/*", "https://meta.ai/*"] },
   { host: "arena.ai",              name: "Arena",      nameFa: "آرنا",         color: "#475569", logo: "../icons/arena.svg",      siteId: "arena",      altHost: "lmarena.ai", optional: true, origins: ["https://arena.ai/*", "https://*.arena.ai/*", "https://lmarena.ai/*", "https://*.lmarena.ai/*"] },
   { host: "lovable.dev",           name: "Lovable",    nameFa: "لاوبل",        color: "#EC4899", gradient: "linear-gradient(135deg, #4F46E5 0%, #EC4899 55%, #FF6B2B 100%)", logo: "../icons/lovable.svg",    siteId: "lovable",    optional: true, origins: ["https://lovable.dev/*", "https://*.lovable.dev/*"] },
@@ -46,6 +46,12 @@ const SITES = [
   { host: "translate.google.com",  name: "Google Translate", nameFa: "گوگل ترنسلیت", color: "#4285F4", logo: "../icons/translate.svg", siteId: "translate", optional: true, origins: ["https://translate.google.com/*"] },
   { host: "web.telegram.org",      name: "Telegram Web",     nameFa: "تلگرام وب",    color: "#2AABEE", gradient: "linear-gradient(135deg, #2AABEE 0%, #229ED9 100%)", logo: "../icons/telegram.svg",  siteId: "telegram",  optional: true, origins: ["https://web.telegram.org/*"] },
   { host: "miniapps.ai",           name: "Miniapps.ai",      nameFa: "مینی‌اپس",      color: "#1384EA", gradient: "linear-gradient(135deg, #0A65CA 0%, #1384EA 45%, #EC45EE 100%)", logo: "../icons/miniapps.svg",  siteId: "miniapps",  optional: true, origins: ["https://miniapps.ai/*", "https://*.miniapps.ai/*"] },
+  { host: "pocketbot.gg",          name: "PocketBot",        nameFa: "پاکت‌بات",      color: "#0088FA", gradient: "linear-gradient(135deg, #0088FA 0%, #086BBC 100%)", logo: "../icons/pocketbot.svg", siteId: "pocketbot", optional: true, origins: ["https://pocketbot.gg/*", "https://*.pocketbot.gg/*"] },
+  { host: "sybil.com",             name: "Sybil",            nameFa: "سیبیل",         color: "#030504", gradient: "linear-gradient(135deg, #030504 0%, #0B2618 100%)", logo: "../icons/sybil.svg",     siteId: "sybil",     optional: true, origins: ["https://sybil.com/*", "https://*.sybil.com/*"] },
+  { host: "venice.ai",             name: "Venice AI",        nameFa: "ونیس",          color: "#1B1517", gradient: "linear-gradient(135deg, #161618 0%, #4A1C22 100%)", logo: "../icons/venice.svg",    siteId: "venice",    optional: true, origins: ["https://venice.ai/*", "https://*.venice.ai/*"] },
+  { host: "free.ai",               name: "Free.ai",          nameFa: "فری‌ای‌آی",     color: "#16A34A", gradient: "linear-gradient(135deg, #15803D 0%, #22C55E 100%)", logo: "../icons/freeai.svg",    siteId: "freeai",    altHost: "www.free.ai", optional: true, origins: ["https://free.ai/*", "https://*.free.ai/*"] },
+  { host: "hark.com",              name: "Hark",             nameFa: "هارک",          color: "#18181B", logo: "../icons/hark.svg",      siteId: "hark",      altHost: "www.hark.com", optional: true, origins: ["https://hark.com/*", "https://*.hark.com/*"] },
+  { host: "x.com",                 name: "X (Twitter)",      nameFa: "ایکس (توییتر)", color: "#111111", logo: "../icons/x.svg",         siteId: "x",         altHost: "twitter.com",  optional: true, origins: ["https://x.com/*", "https://*.x.com/*", "https://twitter.com/*", "https://*.twitter.com/*"] },
 ];
 
 let grantedOrigins = new Set();
@@ -66,8 +72,8 @@ const FONTS = {
 
 const VERSION =
   typeof chrome !== "undefined" && chrome.runtime && chrome.runtime.getManifest
-    ? chrome.runtime.getManifest()?.version || "1.5.0"
-    : "1.5.0";
+    ? chrome.runtime.getManifest()?.version || "1.5.3"
+    : "1.5.3";
 
 const I18N = {
   en: {
@@ -104,8 +110,6 @@ const I18N = {
     dashboardTitle: "Settings & Studio",
     themeLightTitle: "Light theme",
     themeDarkTitle: "Dark theme",
-    modeSmartTitle: "Smart: Balanced RTL for mixed text",
-    modeAlwaysTitle: "Always RTL: Force RTL on any Persian text",
     weightTitle: "Font weight",
     weightDecTitle: "Lighter weight",
     weightIncTitle: "Bolder weight",
@@ -133,7 +137,7 @@ const I18N = {
     badgeGeometric: "هندسی",
     badgeCasual: "صمیمی",
     badgeCustom: "شخصی",
-    customFontPrompt: "نام فونت دلخواه را وارد کنید (مانند شبنم، ایران‌سنس):",
+    customFontPrompt: "نام فونت دلخواه رو وارد کن (مثل شبنم، ایران‌سنس):",
     modeSmart: "هوشمند",
     modeAlways: "همیشه",
     modeSmartTitle: "هوشمند: تشخیص متعادل جهت متن",
@@ -157,14 +161,14 @@ const I18N = {
     requestSite: "پیشنهاد سایت",
     requestSiteTitle: "پیشنهاد افزودن وب‌سایت هوش مصنوعی جدید",
     requestSiteFor: (host) => `پیشنهاد افزودن ${host} به راست‌چین`,
-    enableMasterFirst: "برای مدیریت سایت‌ها، راست‌چین را فعال کنید",
+    enableMasterFirst: "برای مدیریت سایت‌ها، اول راست‌چین رو فعال کن",
     zeroData: "هیچ داده‌ای جمع‌آوری نمی‌شه",
     rate: "امتیاز", report: "بازخورد",
     rateCta: "امتیاز ۵ ستاره",
     rateDismissLabel: "بستن",
     rateTitle: "ثبت امتیاز در فروشگاه کروم",
     reportTitle: "ارسال انتقاد و پیشنهاد",
-    reloadHint: "برای فعال‌سازی راست‌چین، این تب را رفرش کن.",
+    reloadHint: "برای فعال‌سازی راست‌چین، این تب رو رفرش کن.",
     pausedOnSite: "متوقف در این سایت",
     dir: "rtl",
   },

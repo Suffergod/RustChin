@@ -9,7 +9,7 @@ RustChin.start({
   containers:
     ".prose, [class*='prose']:not([class*='not-prose']):not(pre):not(code), [class*='text-content'], [class*='query'], [class*='answer'], [data-testid*='thread']",
   extraSelector:
-    "#ask-input, [id='ask-input'], a[href*='/session/'] span, [class*='title' i], [class*='history' i] span, nav a span",
+    "#ask-input, [id='ask-input'], a[href*='/session/'] span, [class*='title' i], [class*='history' i] span, nav a span, button.interactable + label",
   exclude:
     "pre, code, .katex, .math, [class*='math' i], [class*='not-prose']",
   editableSelector:
@@ -75,27 +75,28 @@ RustChin.start({
     }
 
     :root {
-      --rc-font: 'Vazirmatn', ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --rc-font: 'Estedad', 'pplxSans', ui-sans-serif, system-ui, -apple-system, sans-serif;
       --rc-font-size: 15px;
       --rc-line-height: 1.8;
     }
+    :root[data-rc-font="vazirmatn"] { --rc-font: 'Vazirmatn', 'pplxSans', ui-sans-serif, system-ui, -apple-system, sans-serif; }
     :root[data-rc-font="estedad"] {
-      --rc-font: 'Estedad', ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --rc-font: 'Estedad', 'pplxSans', ui-sans-serif, system-ui, -apple-system, sans-serif;
     }
     :root[data-rc-font="sahel"] {
-      --rc-font: 'Sahel', ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --rc-font: 'Sahel', 'pplxSans', ui-sans-serif, system-ui, -apple-system, sans-serif;
     }
     :root[data-rc-font="arad"] {
-      --rc-font: 'Arad', ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --rc-font: 'Arad', 'pplxSans', ui-sans-serif, system-ui, -apple-system, sans-serif;
     }
     :root[data-rc-font="mikhak"] {
-      --rc-font: 'Mikhak', ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --rc-font: 'Mikhak', 'pplxSans', ui-sans-serif, system-ui, -apple-system, sans-serif;
     }
     :root[data-rc-font="dastkhat"] {
-      --rc-font: 'Dastkhat', ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --rc-font: 'Dastkhat', 'pplxSans', ui-sans-serif, system-ui, -apple-system, sans-serif;
     }
     :root[data-rc-font="custom"] {
-      --rc-font: var(--rc-custom-font, 'Vazirmatn'), ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --rc-font: var(--rc-custom-font, 'Estedad'), 'pplxSans', ui-sans-serif, system-ui, -apple-system, sans-serif;
     }
 
     .bidi-scope .rc-done:not(pre):not(code):not(pre *):not(code *):not(.katex):not(.katex *):not(math):not(.math),
@@ -127,7 +128,12 @@ RustChin.start({
       line-height: 1.45 !important;
     }
 
-    .rc-input[dir="rtl"] {
+    .rc-input[dir="rtl"],
+    .rc-input[dir="rtl"] *,
+    .rc-input[dir="rtl"] p,
+    .rc-input p[dir="rtl"],
+    [contenteditable="true"].rc-input:has(p[dir="rtl"]),
+    [contenteditable="true"].rc-input:has(p[dir="rtl"]) p {
       font-family: var(--rc-font) !important;
       font-size: var(--rc-font-size) !important;
       line-height: var(--rc-line-height) !important;
@@ -144,12 +150,21 @@ RustChin.start({
       text-align: left !important;
     }
 
-    .bidi-scope code:not(pre code),
+    .bidi-scope code:not(pre code):not(.rc-inline-code-rtl),
     .bidi-scope .katex,
     .bidi-scope .math,
     .bidi-scope [class*='math' i] {
       direction: ltr !important;
       unicode-bidi: isolate !important;
+      display: inline-block;
+    }
+    .bidi-scope code.rc-inline-code-rtl,
+    code.rc-inline-code-rtl {
+      direction: rtl !important;
+      unicode-bidi: isolate !important;
+      font-family: var(--rc-font) !important;
+      line-height: 1.75 !important;
+      padding-block: 2px !important;
       display: inline-block;
     }
 
@@ -166,9 +181,19 @@ RustChin.start({
       unicode-bidi: isolate !important;
     }
 
+    /* Follow-up suggestion labels: keep mixed Persian+English prompts RTL */
+    button.interactable + label.rc-done[dir="rtl"] {
+      display: block !important;
+      direction: rtl !important;
+      unicode-bidi: isolate !important;
+      text-align: right !important;
+      font-family: var(--rc-font) !important;
+    }
+
     .bidi-scope ol[dir="rtl"],
     ol.bidi-scope-list[dir="rtl"],
     ol[dir="rtl"] {
+      font-family: var(--rc-font) !important;
       direction: rtl !important;
       text-align: right !important;
       list-style-type: persian !important;
@@ -199,6 +224,18 @@ RustChin.start({
 
     ol[dir="rtl"] {
       list-style-type: persian !important;
+    }
+    .bidi-scope table[dir="rtl"],
+    table[dir="rtl"] {
+      direction: rtl !important;
+      text-align: right !important;
+    }
+    .bidi-scope table[dir="rtl"] th,
+    .bidi-scope table[dir="rtl"] td,
+    table[dir="rtl"] th,
+    table[dir="rtl"] td {
+      direction: rtl !important;
+      text-align: right !important;
     }
   `,
 });

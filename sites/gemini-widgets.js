@@ -40,19 +40,9 @@
 
   function triggerChartRedraw() {
     try {
-      // Content scripts run in an Isolated World so window.Chart is in the MAIN world.
-      // Inject a tiny self-removing script to redraw Chart.js / ECharts canvases in-place.
-      var s = document.createElement("script");
-      s.textContent =
-        "(function(){try{" +
-        "if(window.Chart&&window.Chart.instances){" +
-        "var inst=window.Chart.instances;" +
-        "var list=Array.isArray(inst)?inst:Object.values(inst);" +
-        "for(var i=0;i<list.length;i++){if(list[i]&&typeof list[i].update==='function'){list[i].update('none');}}" +
-        "}" +
-        "}catch(e){}})();";
-      (document.head || document.documentElement).appendChild(s);
-      s.remove();
+      // Widget iframes enforce strict CSPs without 'unsafe-inline', so inline <script>
+      // injection gets blocked and logs extension errors. Dispatching resize prompts
+      // Chart.js / ECharts listeners cleanly with zero CSP violations.
       window.dispatchEvent(new Event("resize"));
     } catch (e) {}
   }

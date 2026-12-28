@@ -77,10 +77,11 @@ RustChin.start({
     }
 
     :root {
-      --rc-font: 'Vazirmatn', 'Google Sans', Roboto, system-ui, sans-serif;
+      --rc-font: 'Estedad', 'Google Sans', Roboto, system-ui, sans-serif;
       --rc-font-size: 15px;
       --rc-line-height: 1.8;
     }
+    :root[data-rc-font="vazirmatn"] { --rc-font: 'Vazirmatn', 'Google Sans', Roboto, system-ui, sans-serif; }
     :root[data-rc-font="estedad"] {
       --rc-font: 'Estedad', 'Google Sans', Roboto, system-ui, sans-serif;
     }
@@ -97,7 +98,7 @@ RustChin.start({
       --rc-font: 'Dastkhat', 'Google Sans', Roboto, system-ui, sans-serif;
     }
     :root[data-rc-font="custom"] {
-      --rc-font: var(--rc-custom-font, 'Vazirmatn'), 'Google Sans', Roboto, system-ui, sans-serif;
+      --rc-font: var(--rc-custom-font, 'Estedad'), 'Google Sans', Roboto, system-ui, sans-serif;
     }
 
     .bidi-scope .rc-done:not(.google-material-icons):not(.material-icons):not([class*="material-icons"]):not([class*="material-symbols"]):not(svg):not(i):not(.UdTY9),

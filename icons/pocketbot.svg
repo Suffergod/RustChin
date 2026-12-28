@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024" fill="#0088fa">
+  <title>PocketBot</title>
+  <rect width="512" height="512" rx="114" fill="white"/>
+  <g transform="translate(256 256) scale(1.1) translate(-256 -256)">
+    <circle cx="256" cy="256" r="207"/>
+    <g fill="white" transform="translate(256 264) scale(.78) translate(-256 -279.5)">
+      <rect x="165" y="128" width="48" height="95" rx="24" transform="rotate(-8 189 175)"/>
+      <rect x="299" y="128" width="48" height="95" rx="24" transform="rotate(8 323 175)"/>
+      <path d="M209 186H303C363 186 406 229 406 289V299C406 342 374 373 331 373H181C138 373 106 342 106 299V289C106 229 149 186 209 186Z"/>
+    </g>
+    <g fill="#0b2041" transform="translate(256 264) scale(.86) translate(-256 -223.5)">
+      <path fill="#086bbc" d="M232 243 C247 248 266 248 280 243 C286 241 290 249 284 253 C267 265 244 265 228 253 C222 249 226 241 232 243Z"/>
+      <rect x="196" y="187.5" width="24" height="51" rx="12"/>
+      <rect x="292" y="187.5" width="24" height="51" rx="12"/>
+    </g>
+  </g>
+</svg>
