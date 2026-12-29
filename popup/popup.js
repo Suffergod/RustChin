@@ -683,7 +683,10 @@ function updateVersionBadge() {
   if (!versionBadge) return;
   if (lang === "fa") {
     const faVer = String(VERSION).replace(/[0-9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
-    versionBadge.innerHTML = `نسخه <bdi dir="ltr">${faVer}</bdi>`;
+    const bdi = document.createElement("bdi");
+    bdi.dir = "ltr";
+    bdi.textContent = faVer;
+    versionBadge.replaceChildren(document.createTextNode("نسخه "), bdi);
   } else {
     versionBadge.textContent = `v${VERSION}`;
   }

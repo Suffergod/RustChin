@@ -64,7 +64,17 @@ const SITES = [
 const STORE_URL = "https://chromewebstore.google.com/detail/rustchin-%D8%B1%D8%A7%D8%B3%D8%AA%E2%80%8C%DA%86%DB%8C%D9%86-persian/mhmnoojpobfgkpdkdmaaejiimolgagck";
 const REVIEW_URL = STORE_URL + "/reviews";
 const PERSIAN_UNICODE_RANGE = "U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F";
-const DEFAULT_PARAGRAPH_HTML = 'وقتی متن فارسی کنار اصطلاح‌های فنی مثل <code class="ic">async / await</code> یا آدرس‌های وب قرار می‌گیره، موتور راست‌چین هر بخش رو جداگانه می‌سنجه تا خواندن طولانی روی نمایشگر خسته‌کننده نشه و نقطه‌گذاری سر جای خودش بمونه.';
+function renderDefaultDemoParagraph(target) {
+  if (!target) return;
+  const code = document.createElement("code");
+  code.className = "ic";
+  code.textContent = "async / await";
+  target.replaceChildren(
+    document.createTextNode("وقتی متن فارسی کنار اصطلاح‌های فنی مثل "),
+    code,
+    document.createTextNode(" یا آدرس‌های وب قرار می‌گیره، موتور راست‌چین هر بخش رو جداگانه می‌سنجه تا خواندن طولانی روی نمایشگر خسته‌کننده نشه و نقطه‌گذاری سر جای خودش بمونه.")
+  );
+}
 
 function getAltHosts(site) {
   return site.altHosts || (site.altHost ? [site.altHost] : []);
@@ -327,7 +337,10 @@ function updateVersionBadge() {
   if (!versionBadge) return;
   if (lang === "fa") {
     const faVer = String(EXT_VERSION).replace(/[0-9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
-    versionBadge.innerHTML = `نسخه <bdi dir="ltr">${faVer}</bdi>`;
+    const bdi = document.createElement("bdi");
+    bdi.dir = "ltr";
+    bdi.textContent = faVer;
+    versionBadge.replaceChildren(document.createTextNode("نسخه "), bdi);
   } else {
     versionBadge.textContent = `v${EXT_VERSION}`;
   }
@@ -572,7 +585,7 @@ function detectFontHasWeights(fontFamily) {
   }
   const weights = [200, 400, 700, 900];
   const sampleText = "بسیار خوب و خوانا برای تست وزن فونت فارسی در چت‌بات‌های هوش مصنوعی";
-  weightProbeContainer.innerHTML = "";
+  weightProbeContainer.replaceChildren();
   const spans = weights.map((w) => {
     const s = document.createElement("span");
     s.style.fontFamily = fontFamily;
@@ -1130,7 +1143,7 @@ if (liveInput && dynamicParagraph) {
       dynamicParagraph.textContent = val;
       if (resetTextBtn) resetTextBtn.hidden = false;
     } else {
-      dynamicParagraph.innerHTML = DEFAULT_PARAGRAPH_HTML;
+      renderDefaultDemoParagraph(dynamicParagraph);
       if (resetTextBtn) resetTextBtn.hidden = true;
     }
   });
@@ -1139,7 +1152,7 @@ if (liveInput && dynamicParagraph) {
 if (resetTextBtn && liveInput && dynamicParagraph) {
   resetTextBtn.addEventListener("click", () => {
     liveInput.value = "";
-    dynamicParagraph.innerHTML = DEFAULT_PARAGRAPH_HTML;
+    renderDefaultDemoParagraph(dynamicParagraph);
     resetTextBtn.hidden = true;
   });
 }
