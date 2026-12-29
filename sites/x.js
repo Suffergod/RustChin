@@ -16,9 +16,9 @@ RustChin.start({
   host: "x.com",
   altHost: "twitter.com",
   containers:
-    "article [dir='auto'][lang='fa'], article [dir='auto'][lang='ar'], article [dir='auto'][lang='ur'], article [dir='auto'][lang='ps'], article [dir='auto'][class*='whitespace-pre-wrap'], article [dir='auto'][class*='line-clamp-'], [data-testid='tweetText'], [data-testid='UserDescription'], [data-testid='grok-message'], [data-testid='messageEntry'], [data-testid='longformRichTextComponent']",
+    "main [dir='auto'][lang='fa'], main [dir='auto'][lang='ar'], main [dir='auto'][lang='ur'], main [dir='auto'][lang='ps'], main [dir='auto'][class*='whitespace-pre-wrap'], article [class*='whitespace-pre-wrap'], article [class*='line-clamp-'], [data-testid='tweetText'], [data-testid='UserDescription'], [data-testid='grok-message'], [data-testid='messageEntry'], [data-testid='longformRichTextComponent']",
   exclude:
-    "nav, time, [role='tablist'], [data-testid='User-Name'], pre, code, .hljs, .katex, .math, svg",
+    "nav, time, [role='tablist'], [data-testid='User-Name'], pre, code, .hljs, .katex, .math, svg, button",
   editableSelector:
     "[data-testid='tweetTextarea_0'], [data-testid='dmComposerTextInput'], [contenteditable='true'][role='textbox'], textarea:not([aria-hidden='true'])",
   numberedLists: true,
@@ -80,6 +80,7 @@ RustChin.start({
 
     :root {
       --rc-font: XEmojiOverrides, 'Estedad', TwitterChirp, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Noto Color Emoji', XEmojiFlags, 'Segoe UI Emoji', 'Twemoji Mozilla', sans-serif;
+      --x-font-sans: var(--rc-font) !important;
       --rc-font-size: 15px;
       --rc-line-height: 1.8;
     }
@@ -91,18 +92,24 @@ RustChin.start({
     :root[data-rc-font="dastkhat"]  { --rc-font: XEmojiOverrides, 'Dastkhat', TwitterChirp, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Noto Color Emoji', XEmojiFlags, 'Segoe UI Emoji', 'Twemoji Mozilla', sans-serif; }
     :root[data-rc-font="custom"]    { --rc-font: XEmojiOverrides, var(--rc-custom-font, 'Estedad'), TwitterChirp, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Noto Color Emoji', XEmojiFlags, 'Segoe UI Emoji', 'Twemoji Mozilla', sans-serif; }
 
-    /* Future-proof Persian/Arabic font upgrade without touching English or layout */
+    /* Future-proof Persian/Arabic font upgrade page-wide (unicode-range protects English & emojis) */
+    html,
+    body,
+    .font-chirp,
+    .font-article,
     .bidi-scope .rc-done,
     .rc-done,
-    [dir="auto"][lang="fa"],
-    [dir="auto"][lang="ar"],
-    [dir="auto"][lang="ur"],
-    [dir="auto"][lang="ps"] {
+    [dir="auto"] {
       font-family: var(--rc-font) !important;
+    }
+
+    .font-emoji {
+      font-family: XEmojiOverrides, 'Apple Color Emoji', 'Noto Color Emoji', XEmojiFlags, 'Segoe UI Emoji', 'Twemoji Mozilla', sans-serif !important;
     }
 
     /* Gentle readable line-height & user font-size only on Persian tweet/post bodies
        (never override headline sizes on X Article cards) */
+    main [dir="rtl"][class*="whitespace-pre-wrap"].rc-done,
     article [dir="rtl"][class*="whitespace-pre-wrap"].rc-done,
     [data-testid="tweetText"].rc-done[dir="rtl"],
     [data-testid="UserDescription"].rc-done[dir="rtl"],
@@ -165,6 +172,8 @@ RustChin.start({
     }
 
     /* Code blocks & inline code stay strictly LTR */
+    .font-mono,
+    .font-mono *,
     .bidi-scope pre,
     .bidi-scope pre *,
     .bidi-scope code:not(.rc-inline-code-rtl) {

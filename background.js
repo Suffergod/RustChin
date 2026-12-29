@@ -65,7 +65,23 @@ const SUPPORTED_SITES = [
   "hark.com",
   "www.hark.com",
   "x.com",
-  "twitter.com"
+  "twitter.com",
+  "lumo.proton.me",
+  "chatpdf.com",
+  "www.chatpdf.com",
+  "linkedin.com",
+  "www.linkedin.com",
+  "deepl.com",
+  "www.deepl.com",
+  "chat.cerebras.ai",
+  "github.com",
+  "gist.github.com",
+  "www.google.com",
+  "google.com",
+  "mail.google.com",
+  "youtube.com",
+  "www.youtube.com",
+  "m.youtube.com"
 ];
 
 const OPTIONAL_SCRIPTS = [
@@ -99,6 +115,15 @@ const OPTIONAL_SCRIPTS = [
   { id: "freeai",         matches: ["https://free.ai/*", "https://*.free.ai/*"],                                   js: ["core/engine.js", "sites/freeai.js"] },
   { id: "hark",           matches: ["https://hark.com/*", "https://*.hark.com/*"],                                 js: ["core/engine.js", "sites/hark.js"] },
   { id: "x",              matches: ["https://x.com/*", "https://*.x.com/*", "https://twitter.com/*", "https://*.twitter.com/*"], js: ["core/engine.js", "sites/x.js"] },
+  { id: "lumo",           matches: ["https://lumo.proton.me/*"],                                                   js: ["core/engine.js", "sites/lumo.js"] },
+  { id: "chatpdf",        matches: ["https://chatpdf.com/*", "https://*.chatpdf.com/*"],                           js: ["core/engine.js", "sites/chatpdf.js"] },
+  { id: "linkedin",       matches: ["https://linkedin.com/*", "https://*.linkedin.com/*"],                         js: ["core/engine.js", "sites/linkedin.js"] },
+  { id: "deepl",          matches: ["https://deepl.com/*", "https://*.deepl.com/*"],                               js: ["core/engine.js", "sites/deepl.js"] },
+  { id: "cerebras",       matches: ["https://chat.cerebras.ai/*"],                                                 js: ["core/engine.js", "sites/cerebras.js"] },
+  { id: "github",         matches: ["https://github.com/*", "https://gist.github.com/*"],                          js: ["core/engine.js", "sites/github.js"] },
+  { id: "google",         matches: ["https://www.google.com/*", "https://google.com/*"],                              js: ["core/engine.js", "sites/google.js"] },
+  { id: "gmail",          matches: ["https://mail.google.com/*"],                                                     js: ["core/engine.js", "sites/gmail.js"] },
+  { id: "youtube",        matches: ["https://www.youtube.com/*", "https://youtube.com/*", "https://m.youtube.com/*"], js: ["core/engine.js", "sites/youtube.js"] },
   { id: "gemini-widgets", matches: ["https://*.scf.usercontent.goog/*"], parentTabMatches: ["https://gemini.google.com/*"], js: ["sites/gemini-widgets.js"], allFrames: true, matchOriginAsFallback: true, hiddenFromBadge: true }
 ];
 

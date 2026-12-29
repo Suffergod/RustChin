@@ -1,15 +1,24 @@
 # Changelog
 
-## [1.5.3] - 2026-12-28
+## [1.5.3] - 2026-12-29
 
 ### Added
-- **6 New Supported Platforms (45 Total via Zero-Disruption Optional Permissions)**:
+- **15 New Supported Platforms (54 Total via Zero-Disruption Optional Permissions)**:
   - **PocketBot (`pocketbot.gg`)**: Dedicated `sites/pocketbot.js` + `icons/pocketbot.svg` covering assistant markdown, user bubbles, RTL tables, Persian numbered lists, code block & Copy isolation, sidebar history titles, and composer inputs.
   - **Sybil (`sybil.com`)**: Dedicated `sites/sybil.js` + `icons/sybil.svg` preserving native `'Saira'` and `'berkeley'` fonts while fixing markdown, user bubbles, blockquotes, tables, pseudo-grid Persian numbered lists (`۱.`, `۲.`, `۳.`), sidebar hover, and single-line composer height.
   - **Venice AI (`venice.ai`)**: Dedicated `sites/venice.js` + `icons/venice.svg` covering both **Agentic Chat** (`/chat/agent`) and **Classic Chat** (`/chat/classic`), preserving native `'aeonik'` display & monospace fonts, RTL tables/lists/blockquotes, LTR code blocks, clean sidebar titles, and single-line composer height.
   - **Free.ai (`free.ai`)**: Dedicated `sites/freeai.js` + `icons/freeai.svg` covering user bubbles, direct-text AI replies, RTL tables, LTR code blocks & model telemetry badges, sidebar history titles with proper icon spacing, and single-line composer RTL.
   - **Hark (`hark.com`)**: Dedicated `sites/hark.js` + `icons/hark.svg` covering chat bubbles, inline summary cards, and the full **Summary Reader** modal (headings, prose, tables, blockquotes, Persian numbered lists, LTR code) while preserving native `'GT Standard L'` for body English and `'Hark Serif'` for editorial headings.
-  - **X / Twitter (`x.com`, `twitter.com`)**: Minimal, future-proof `sites/x.js` + `icons/x.svg` applying Persian variable fonts via `unicode-range` (preserving native `XEmojiOverrides` & `TwitterChirp`), fixing mixed English-leading Persian tweets, X Article cards, and live post/DM composers without touching X's layout, navigation, or English tweets.
+  - **X / Twitter (`x.com`, `twitter.com`)**: Minimal, future-proof `sites/x.js` + `icons/x.svg` applying Persian variable fonts via `unicode-range` (preserving native `XEmojiOverrides` & `TwitterChirp`), fixing mixed English-leading Persian tweets, profiles/bios, X Article cards, and live post/DM composers without touching X's layout, navigation, or English tweets.
+  - **Proton Lumo (`lumo.proton.me`)**: Dedicated `sites/lumo.js` + `icons/lumo.svg` covering assistant markdown, user prompt bubbles, right-anchored blockquotes, RTL tables, Persian numbered lists, PrismJS/`JetBrains Mono` LTR code isolation, sidebar & header chat titles, and live chat composer.
+  - **ChatPDF (`chatpdf.com`)**: Dedicated `sites/chatpdf.js` + `icons/chatpdf.svg` covering Persian chat answers, numbered lists, blockquotes, citation chips, and live composer while keeping the left PDF viewer and toolbar untouched.
+  - **LinkedIn (`linkedin.com`)**: Dedicated `sites/linkedin.js` + `icons/linkedin.svg` covering feed posts, activity pages, comments, profile sidebar bios, messaging, and composers with full `Estedad` coverage and untouched English navigation/posts.
+  - **DeepL (`deepl.com`)**: Dedicated `sites/deepl.js` + `icons/deepl.svg` covering source/target translation boxes, alternatives, dictionary/glossary snippets, and dropdowns while preserving LTR for English source text.
+  - **Cerebras (`chat.cerebras.ai`)**: Dedicated `sites/cerebras.js` + `icons/cerebras.svg` covering user bubbles, assistant markdown, RTL tables/lists, LTR code/telemetry badges, and composer inputs.
+  - **GitHub (`github.com`, `gist.github.com`)**: Dedicated `sites/github.js` + `icons/github.svg` covering Persian READMEs, issues, PRs, discussions, search results, profile bios, and tables while strictly protecting fenced code blocks, diffs, and ASCII monospace chips.
+  - **Google Search & AI Mode (`www.google.com`, `google.com`)**: Dedicated `sites/google.js` + `icons/google.svg` covering AI Mode answers, RTL tables, citation cards, search result titles/snippets, autocomplete dropdowns, and search input RTL without the right-edge fade mask clipping.
+  - **Gmail (`mail.google.com`)**: Dedicated `sites/gmail.js` + `icons/gmail.svg` covering inbox rows, subjects, email bodies, quoted replies, search, and Compose header/subject/body while keeping English signatures and HTML newsletter layout tables untouched.
+  - **YouTube (`youtube.com`, `www.youtube.com`, `m.youtube.com`)**: Dedicated `sites/youtube.js` + `icons/youtube.svg` covering watch titles, descriptions, comments, search results, playlist/sidebar titles, and live chat messages with synced alt-host toggling (`m.youtube.com`).
 
 ### Fixed
 - **Scoped List Alignment & Pseudo-Grid Persian List Markers (`core/engine.js`)**: Scoped `parentList = el.closest("ol, ul")` strictly inside `scopeRoot` so outer thread wrapper lists (such as Sybil's `<ol>`) never override message alignment; added `startsWithRTL()` for Persian-leading wrappers inside RTL lists and reversible `gridListMarkerSelector` -> `.rc-persian-num` (`data-rc-num`).
@@ -21,7 +30,10 @@
   - Preserved DeepSeek's native chat column width, right-aligned user bubble, top header title, right-side hover menu spacing, and LTR code block banners (`sites/deepseek.js`).
   - Added RTL top header chat titles on ChatGPT & Claude and isolated full Claude code-block cards (`sites/chatgpt.js`, `sites/claude.js`).
   - Hardened mixed inline `<code>` detection so function-call chips stay LTR monospace while Persian inline chips stay RTL-isolated (`core/engine.js` + flagship sites).
-  - Fixed adaptive Light/Dark icon contrast and monochrome toggle polarity for `Venice AI`, `Hark`, and `X` in both Popup and Options Studio (`popup/popup.css`, `options/options.css`).
+  - Fixed adaptive Light/Dark icon contrast and monochrome toggle polarity for `Venice AI`, `Hark`, `X`, `DeepL`, and `GitHub` in both Popup and Options Studio (`popup/popup.css`, `options/options.css`).
+  - **Non-`<pre>` Fenced Code Block Isolation (`core/engine.js`, `sites/lumo.js`)**: Guarded `fixInlineCodes()` and `scanNodes()` with `isBlockCode()` (`.prismjs`, `.hljs`, `.shiki`, `language-*`, multiline code) and excluded Lumo code wrappers with normal inner token bidi so fenced Python/JS blocks containing Persian strings never reverse or receive `.rc-inline-code-rtl`.
+  - **Google Search, Gmail, LinkedIn, X & YouTube Polish**: Removed Google Search RTL input right-edge fade mask (`sites/google.js`), fixed Gmail Compose header `.aYF` font/line-height/RTL alignment (`sites/gmail.js`), enabled LinkedIn profile activity sidebar bio RTL (`sites/linkedin.js`), ensured full profile/bio font coverage on X (`sites/x.js`), synced `m.youtube.com` with YouTube toggles (`popup/popup.js`, `options/options.js`), and updated `options.html` fallback count (`15/54`) and balanced web + AI subtitles.
+- **Faceless Pixar Golden Star Mascot (`popup/*`, `options/*`)**: Pure inline SVG + JS physics animation (0 GIFs, 0 idle CPU) for the rated supporter star featuring an anticipation backflip, celebratory double-hop, LTR/RTL-safe popup footer stroll (auto-starts calmly after `1.5s`, max `2` per session, celebrates immediately on rating click) with instant hover-brake + golden glow for effortless clicking, and full `prefers-reduced-motion` support.
 
 ---
 

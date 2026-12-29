@@ -22,6 +22,7 @@
   var RTL_RE = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/g;
   var RTL_TEST_RE = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
   var LATIN_RE = /[a-zA-Z]/g;
+  var LATIN_TEST_RE = /[a-zA-Z]/;
   var PERSIAN_DIGITS = ["\u06F0", "\u06F1", "\u06F2", "\u06F3", "\u06F4", "\u06F5", "\u06F6", "\u06F7", "\u06F8", "\u06F9"];
 
   function toPersianDigits(str) {
@@ -77,14 +78,12 @@
     var firstStrong = "";
     for (var i = 0; i < cleaned.length; i++) {
       var ch = cleaned[i];
-      if (RTL_RE.test(ch)) {
+      if (RTL_TEST_RE.test(ch)) {
         firstStrong = "rtl";
-        RTL_RE.lastIndex = 0;
         break;
       }
-      if (LATIN_RE.test(ch)) {
+      if (LATIN_TEST_RE.test(ch)) {
         firstStrong = "ltr";
-        LATIN_RE.lastIndex = 0;
         break;
       }
     }
@@ -316,12 +315,25 @@
      * reversing word/number order under LTR monospace rules.
      * Block code (<pre><code> or <code-block>) is never touched.
      */
+    var BLOCK_CODE_SEL =
+      "pre, code-block, .prismjs, .hljs, .shiki, [class*='syntax-highlighter'], [class*='code-block']";
+
+    function isBlockCode(el) {
+      if (!el) return true;
+      if (el.closest && el.closest(BLOCK_CODE_SEL)) return true;
+      var cls = typeof el.className === "string" ? el.className : "";
+      if (/\b(?:language|lang)-[a-z0-9_+-]+/i.test(cls)) return true;
+      var t = (el.textContent || "").trim();
+      if (t.indexOf("\n") !== -1) return true;
+      return false;
+    }
+
     function fixInlineCodes(root) {
       if (!root || !root.querySelectorAll) return;
       var codes = root.querySelectorAll("code, span.inline-code");
       for (var i = 0; i < codes.length; i++) {
         var c = codes[i];
-        if (c.closest && c.closest("pre, code-block")) continue;
+        if (isBlockCode(c)) continue;
         var txt = c.textContent || "";
         if (!txt.trim()) continue;
         if (RTL_TEST_RE.test(txt) && !/^[a-zA-Z_$][\w$.]*\s*\(/.test(txt.trim()) && getDirection(txt, "smart") === "rtl") {
@@ -617,7 +629,7 @@
                 ul.classList.add("bidi-scope-list");
               });
             }
-            if ((node.tagName === "CODE" || (node.matches && node.matches("span.inline-code"))) && (!node.closest || !node.closest("pre, code-block"))) {
+            if ((node.tagName === "CODE" || (node.matches && node.matches("span.inline-code"))) && !isBlockCode(node)) {
               var ct = node.textContent || "";
               if (RTL_TEST_RE.test(ct) && !/^[a-zA-Z_$][\w$.]*\s*\(/.test(ct.trim()) && getDirection(ct, "smart") === "rtl" && !node.classList.contains("rc-inline-code-rtl")) {
                 node.classList.add("rc-inline-code-rtl");
@@ -801,7 +813,7 @@
 
     /* ---------- Observer (debatched) ---------- */
 
-    var batchNodes = [];
+    var batchNodes = new Set();
     var batchScheduled = false;
 
     function scheduleBatch() {
@@ -811,9 +823,12 @@
       // prevent microtask starvation and allow smooth browser rendering.
       requestAnimationFrame(function () {
         batchScheduled = false;
-        var nodes = batchNodes;
-        batchNodes = [];
-        if (!active || !nodes.length) return;
+        if (!active || !batchNodes.size) {
+          batchNodes.clear();
+          return;
+        }
+        var nodes = Array.from(batchNodes);
+        batchNodes.clear();
         scanNodes(nodes);
       });
     }
@@ -830,7 +845,7 @@
         }
         if (m.type === "childList") {
           for (var j = 0; j < m.addedNodes.length; j++) {
-            batchNodes.push(m.addedNodes[j]);
+            batchNodes.add(m.addedNodes[j]);
           }
         } else if (m.type === "characterData") {
           var p = tgt && tgt.parentElement;
@@ -839,11 +854,17 @@
             !p.isContentEditable &&
             (!p.closest || !p.closest('[contenteditable="true"], [contenteditable="plaintext-only"], textarea, input'))
           ) {
-            batchNodes.push(p);
+            batchNodes.add(p);
           }
         }
       }
-      if (batchNodes.length) scheduleBatch();
+      if (batchNodes.size) scheduleBatch();
+    }
+
+    function handleVisibilityChange() {
+      if (!active || document.hidden) return;
+      if (bailIfExtensionGone()) return;
+      scanAll();
     }
 
     /* ---------- Engine lifecycle ---------- */
@@ -877,6 +898,7 @@
       document.addEventListener("focusin", handleDynamicInput, true);
       document.addEventListener("compositionend", handleDynamicInput, true);
       document.addEventListener("keydown", handleKeydown, true);
+      document.addEventListener("visibilitychange", handleVisibilityChange);
       scanEditables();
 
       // [PERF] Safety net: re-scan every 2s unconditionally. fixElement()
@@ -892,6 +914,8 @@
            cannot run cleanup for a script it has just detached. Within two
            seconds of that happening the engine reverts the page itself. */
         if (bailIfExtensionGone()) return;
+        // [PERF] Skip periodic scans on hidden background tabs; visibilitychange scans on return.
+        if (document.hidden) return;
         // [PERF] Never interrupt active typing with a full DOM safety scan
         if (Date.now() - lastInputAt < 1800) return;
         if (global.requestIdleCallback) {
@@ -927,6 +951,8 @@
       document.removeEventListener("focusin", handleDynamicInput, true);
       document.removeEventListener("compositionend", handleDynamicInput, true);
       document.removeEventListener("keydown", handleKeydown, true);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      batchNodes.clear();
 
       // [PERF] Reset memoization so a later start() re-processes everything
       // fresh. Old WeakSet/WeakMap are GC'd; can't iterate them to clear.

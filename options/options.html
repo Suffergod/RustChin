@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,8 +10,8 @@
 <body>
   <div class="dashboard-wrapper">
 
-    <!-- Top Header Bar -->
-    <header class="header-bar">
+    <!-- Floating Frosted Header (Exact Popup DNA + Animated 5-Star Rating Pill) -->
+    <header class="glass-panel header-bar">
       <div class="brand-group">
         <img class="brand-logo" src="../icons/circleicon48.png" alt="RustChin">
         <div class="brand-info">
@@ -19,308 +19,382 @@
             <h1 class="brand-title" data-i18n="appName">RustChin</h1>
             <span class="version-pill" id="versionBadge">v1.5.3</span>
           </div>
-          <p class="brand-subtitle" data-i18n="studioSubtitle">RTL &amp; Persian Fonts Typography Studio</p>
+          <p class="brand-subtitle" data-i18n="studioSubtitle">Persian RTL &amp; Typography Suite for Web &amp; AI Platforms</p>
         </div>
       </div>
 
       <div class="header-controls">
-        <!-- Solar Theme Segment -->
-        <div class="segmented-control" id="themeSeg" role="tablist" aria-label="Theme">
-          <button type="button" class="seg-item" data-value="light" title="Light">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><g><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5"/></g></svg>
+        <!-- RTL Direction Mode Segment -->
+        <div class="seg seg-text" id="dirModeSeg" role="tablist" aria-label="RTL Mode">
+          <button type="button" class="seg-btn" data-value="smart" data-i18n="modeSmart" data-i18n-title="modeSmartTitle" title="Smart: Balanced RTL for mixed text">Smart</button>
+          <button type="button" class="seg-btn" data-value="always" data-i18n="modeAlways" data-i18n-title="modeAlwaysTitle" title="Always RTL: Force RTL on any Persian text">Always</button>
+        </div>
+
+        <!-- Theme Segment (Exact Even SVG Box + Rotating Inner <g>) -->
+        <div class="seg" id="themeSeg" role="tablist" aria-label="Theme">
+          <button type="button" class="seg-btn icon-btn" data-value="light" data-i18n-title="themeLightTitle" title="Light">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><g><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5"/></g></svg>
           </button>
-          <button type="button" class="seg-item" data-value="dark" title="Dark">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><g><path d="M19.2 14.2A7.7 7.7 0 0 1 9.8 4.8a7.7 7.7 0 1 0 9.4 9.4Z"/></g></svg>
+          <button type="button" class="seg-btn icon-btn" data-value="dark" data-i18n-title="themeDarkTitle" title="Dark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><g><path d="M19.2 14.2A7.7 7.7 0 0 1 9.8 4.8a7.7 7.7 0 1 0 9.4 9.4Z"/></g></svg>
           </button>
         </div>
 
         <!-- Language Segment -->
-        <div class="segmented-control seg-text" id="langSeg" role="tablist" aria-label="Language">
-          <button type="button" class="seg-item" data-value="en">EN</button>
-          <button type="button" class="seg-item" data-value="fa">فا</button>
+        <div class="seg seg-text" id="langSeg" role="tablist" aria-label="Language">
+          <button type="button" class="seg-btn" data-value="en">EN</button>
+          <button type="button" class="seg-btn" data-value="fa">فا</button>
         </div>
 
-        <!-- Store Link Button with Solar Compass/Store Icon -->
-        <a href="https://chromewebstore.google.com/detail/rustchin-%D8%B1%D8%A7%D8%B3%D8%AA%E2%80%8C%DA%86%DB%8C%D9%86-persian/mhmnoojpobfgkpdkdmaaejiimolgagck" target="_blank" rel="noopener noreferrer" class="btn-store" id="storeLink">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"/>
-            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor"/>
-          </svg>
-          <span data-i18n="storeLink">Web Store</span>
-        </a>
+        <!-- Animated 5-Star Rating Pill (Synced with Popup rcRated / rcRateMuted) -->
+        <div class="rate-pill" id="rateWrap">
+          <div class="rate-stars" id="rateStars" role="group" aria-label="Rate 1 to 5 stars">
+            <a href="https://chromewebstore.google.com/detail/rustchin-%D8%B1%D8%A7%D8%B3%D8%AA%E2%80%8C%DA%86%DB%8C%D9%86-persian/mhmnoojpobfgkpdkdmaaejiimolgagck/reviews" id="rateLink" class="rate-star-item rate-star-lead is-lit" data-star="1" target="_blank" rel="noopener noreferrer" title="Rate on Chrome Web Store" aria-label="1 star">
+              <svg viewBox="0 0 24 24" class="star-rounded star-mascot" aria-hidden="true">
+                <defs>
+                  <linearGradient id="rcStarGradO" gradientUnits="userSpaceOnUse" x1="4" y1="3" x2="20" y2="21">
+                    <stop offset="0%" stop-color="#FFE680"/>
+                    <stop offset="52%" stop-color="#FBBF24"/>
+                    <stop offset="100%" stop-color="#F59E0B"/>
+                  </linearGradient>
+                </defs>
+                <path class="rc-star-static" d="M11.1 3.35c.35-.73 1.45-.73 1.8 0l2.15 4.35c.14.29.42.5.74.54l4.8.7c.82.12 1.15 1.13.55 1.71l-3.47 3.38c-.23.22-.34.55-.28.87l.82 4.78c.14.82-.72 1.44-1.45 1.06l-4.29-2.26a1 1 0 0 0-.94 0l-4.29 2.26c-.73.38-1.59-.24-1.45-1.06l.82-4.78a1 1 0 0 0-.28-.87L2.86 10.65c-.6-.58-.27-1.59.55-1.71l4.8-.7c.32-.04.6-.25.74-.54l2.15-4.35Z"/>
+                <g class="rc-star-rig">
+                  <ellipse class="rc-star-shadow" cx="12" cy="21.4" rx="5.2" ry="1.15" opacity="0"/>
+                  <g class="rc-star-body">
+                    <path class="rc-star-morph" d="M11.23 4.71C11.74 3.75 12.26 3.75 12.77 4.71C13.24 5.60 13.71 6.50 14.18 7.39C14.62 8.24 15.34 8.76 16.28 8.92C17.28 9.09 18.27 9.26 19.27 9.43C20.34 9.62 20.50 10.11 19.74 10.89C19.04 11.61 18.33 12.34 17.63 13.06C16.96 13.75 16.68 14.59 16.82 15.53C16.97 16.53 17.11 17.53 17.26 18.53C17.41 19.61 16.99 19.92 16.02 19.43C15.11 18.99 14.21 18.54 13.30 18.09C12.44 17.67 11.56 17.67 10.70 18.09C9.79 18.54 8.89 18.99 7.98 19.43C7.01 19.92 6.59 19.61 6.74 18.53C6.89 17.53 7.03 16.53 7.18 15.53C7.32 14.59 7.04 13.75 6.37 13.06C5.69 12.36 5.01 11.66 4.33 10.96C3.52 10.14 3.69 9.61 4.83 9.42C5.80 9.25 6.76 9.09 7.72 8.92C8.66 8.76 9.38 8.24 9.82 7.39C10.29 6.50 10.76 5.60 11.23 4.71Z"/>
+                  </g>
+                </g>
+              </svg>
+            </a>
+            <div class="rate-rest-wrap" id="rateRestWrap">
+              <div class="rate-rest-inner">
+                <a href="#" class="rate-star-item" data-star="2" target="_blank" rel="noopener noreferrer" title="2/5" aria-label="2 stars">
+                  <svg viewBox="0 0 24 24" class="star-rounded"><path d="M11.1 3.35c.35-.73 1.45-.73 1.8 0l2.15 4.35c.14.29.42.5.74.54l4.8.7c.82.12 1.15 1.13.55 1.71l-3.47 3.38c-.23.22-.34.55-.28.87l.82 4.78c.14.82-.72 1.44-1.45 1.06l-4.29-2.26a1 1 0 0 0-.94 0l-4.29 2.26c-.73.38-1.59-.24-1.45-1.06l.82-4.78a1 1 0 0 0-.28-.87L2.86 10.65c-.6-.58-.27-1.59.55-1.71l4.8-.7c.32-.04.6-.25.74-.54l2.15-4.35Z"/></svg>
+                </a>
+                <a href="#" class="rate-star-item" data-star="3" target="_blank" rel="noopener noreferrer" title="3/5" aria-label="3 stars">
+                  <svg viewBox="0 0 24 24" class="star-rounded"><path d="M11.1 3.35c.35-.73 1.45-.73 1.8 0l2.15 4.35c.14.29.42.5.74.54l4.8.7c.82.12 1.15 1.13.55 1.71l-3.47 3.38c-.23.22-.34.55-.28.87l.82 4.78c.14.82-.72 1.44-1.45 1.06l-4.29-2.26a1 1 0 0 0-.94 0l-4.29 2.26c-.73.38-1.59-.24-1.45-1.06l.82-4.78a1 1 0 0 0-.28-.87L2.86 10.65c-.6-.58-.27-1.59.55-1.71l4.8-.7c.32-.04.6-.25.74-.54l2.15-4.35Z"/></svg>
+                </a>
+                <a href="#" class="rate-star-item" data-star="4" target="_blank" rel="noopener noreferrer" title="4/5" aria-label="4 stars">
+                  <svg viewBox="0 0 24 24" class="star-rounded"><path d="M11.1 3.35c.35-.73 1.45-.73 1.8 0l2.15 4.35c.14.29.42.5.74.54l4.8.7c.82.12 1.15 1.13.55 1.71l-3.47 3.38c-.23.22-.34.55-.28.87l.82 4.78c.14.82-.72 1.44-1.45 1.06l-4.29-2.26a1 1 0 0 0-.94 0l-4.29 2.26c-.73.38-1.59-.24-1.45-1.06l.82-4.78a1 1 0 0 0-.28-.87L2.86 10.65c-.6-.58-.27-1.59.55-1.71l4.8-.7c.32-.04.6-.25.74-.54l2.15-4.35Z"/></svg>
+                </a>
+                <a href="#" class="rate-star-item" data-star="5" target="_blank" rel="noopener noreferrer" title="5/5" aria-label="5 stars">
+                  <svg viewBox="0 0 24 24" class="star-rounded"><path d="M11.1 3.35c.35-.73 1.45-.73 1.8 0l2.15 4.35c.14.29.42.5.74.54l4.8.7c.82.12 1.15 1.13.55 1.71l-3.47 3.38c-.23.22-.34.55-.28.87l.82 4.78c.14.82-.72 1.44-1.45 1.06l-4.29-2.26a1 1 0 0 0-.94 0l-4.29 2.26c-.73.38-1.59-.24-1.45-1.06l.82-4.78a1 1 0 0 0-.28-.87L2.86 10.65c-.6-.58-.27-1.59.55-1.71l4.8-.7c.32-.04.6-.25.74-.54l2.15-4.35Z"/></svg>
+                </a>
+                <button type="button" class="rate-dismiss-btn" id="rateDismissBtn" title="Hide prompt" aria-label="Hide prompt">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <a href="#" id="rateLabelLink" class="rate-label-wrap" target="_blank" rel="noopener noreferrer">
+            <span class="rate-label-inner">
+              <span class="rate-label" id="ratePillText" data-i18n="rateCta">Rate us</span>
+            </span>
+          </a>
+        </div>
       </div>
     </header>
 
     <main class="dashboard-content">
 
-      <!-- TIER 1: Wide Horizontal Font Gallery (5 Authentic Typefaces) -->
-      <section class="section-container">
-        <div class="section-title-row">
-          <div>
-            <h2 class="section-heading" data-i18n="typographyHeading">Persian Typography Suite</h2>
-            <p class="section-subheading" data-i18n="typographySub">Select the active Persian variable font. Changes apply instantly across all open AI chat sessions.</p>
-          </div>
-        </div>
+      <!-- TIER 1: Above-the-Fold Split Workbench (Control Rail + Expansive Live Demo Window) -->
+      <section class="hero-split" id="heroSplit">
 
-        <div class="font-gallery" id="fontGrid">
-          <!-- Card 1: Vazirmatn -->
-          <div class="font-card active" data-font="vazirmatn" role="button" tabindex="0">
-            <div class="font-title-specimen font-vazir">وزیرمتن</div>
-            <div class="font-card-meta">
-              <span class="font-en-name">Vazirmatn</span>
-            </div>
-            <div class="font-designer">Saber Rastikerdar</div>
-            <div class="font-card-actions">
-              <a href="https://github.com/rastikerdar/vazirmatn" target="_blank" rel="noopener noreferrer" class="font-github-link" title="GitHub Repository">
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-                <span>GitHub Source</span>
-              </a>
-            </div>
-          </div>
+        <!-- Control Rail -->
+        <aside class="rail">
 
-          <!-- Card 2: Estedad -->
-          <div class="font-card" data-font="estedad" role="button" tabindex="0">
-            <div class="font-title-specimen font-estedad">استعداد</div>
-            <div class="font-card-meta">
-              <span class="font-en-name">Estedad</span>
+          <!-- Fonts 3x2 + Prominent Custom Font Drag-and-Drop Zone -->
+          <div class="glass-panel rail-card">
+            <div class="card-hd">
+              <h2 class="card-title" data-i18n="typographyHeading">Persian Typography Suite</h2>
+              <span class="card-hint" data-i18n="typographyHint">Instant across open tabs</span>
             </div>
-            <div class="font-designer">Amin Abedi</div>
-            <div class="font-card-actions">
-              <a href="https://github.com/aminabedi68/Estedad" target="_blank" rel="noopener noreferrer" class="font-github-link" title="GitHub Repository">
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-                <span>GitHub Source</span>
-              </a>
-            </div>
-          </div>
 
-          <!-- Card 3: Sahel -->
-          <div class="font-card" data-font="sahel" role="button" tabindex="0">
-            <div class="font-title-specimen font-sahel">ساحل</div>
-            <div class="font-card-meta">
-              <span class="font-en-name">Sahel</span>
-            </div>
-            <div class="font-designer">Saber Rastikerdar</div>
-            <div class="font-card-actions">
-              <a href="https://github.com/rastikerdar/sahel-font" target="_blank" rel="noopener noreferrer" class="font-github-link" title="GitHub Repository">
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-                <span>GitHub Source</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Card 4: Arad -->
-          <div class="font-card" data-font="arad" role="button" tabindex="0">
-            <div class="font-title-specimen font-arad">آراد</div>
-            <div class="font-card-meta">
-              <span class="font-en-name">Arad</span>
-            </div>
-            <div class="font-designer">M. Darvishi</div>
-            <div class="font-card-actions">
-              <a href="https://github.com/MDarvishi5124/Arad" target="_blank" rel="noopener noreferrer" class="font-github-link" title="GitHub Repository">
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-                <span>GitHub Source</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Card 5: Mikhak -->
-          <div class="font-card" data-font="mikhak" role="button" tabindex="0">
-            <div class="font-title-specimen font-mikhak">میخک</div>
-            <div class="font-card-meta">
-              <span class="font-en-name">Mikhak</span>
-            </div>
-            <div class="font-designer">Amin Abedi · امین عابدی</div>
-            <div class="font-card-actions">
-              <a href="https://github.com/aminabedi68/Mikhak" target="_blank" rel="noopener noreferrer" class="font-github-link" title="GitHub Repository">
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-                <span>GitHub Source</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Card 6: Dastkhat -->
-          <div class="font-card" data-font="dastkhat" role="button" tabindex="0">
-            <div class="font-title-specimen font-dastkhat">دستخط</div>
-            <div class="font-card-meta">
-              <span class="font-en-name">Dastkhat</span>
-            </div>
-            <div class="font-designer">Dastyar · تیم دستیار</div>
-            <div class="font-card-actions">
-              <a href="https://github.com/dastyar-io/dastkhat-font" target="_blank" rel="noopener noreferrer" class="font-github-link" title="GitHub Repository">
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-                <span>GitHub Source</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Card 7: Custom Local Font (Upload Only) -->
-          <div class="font-card" data-font="custom" id="customFontCard" role="button" tabindex="0">
-            <div class="font-title-specimen" id="customSpecimen">فونت دلخواه</div>
-            <div class="font-card-meta">
-              <span class="font-en-name">Custom Font</span>
-            </div>
-            <div class="font-designer" data-i18n="customFontLabel">Uploaded Font File</div>
-            <div class="font-card-actions custom-font-actions" style="width: 100%;">
-              <div class="custom-upload-row">
-                <input type="file" id="customFontFileInput" accept=".woff2,.woff,.ttf,.otf" hidden />
-                <button type="button" id="uploadFontBtn" class="custom-upload-btn" data-i18n="uploadFontBtn">Upload .woff2 / .ttf</button>
-                <button type="button" id="removeFontBtn" class="custom-remove-btn" hidden title="Remove uploaded font" aria-label="Remove uploaded font">&times;</button>
-              </div>
-              <div id="customFontFileName" class="custom-font-file-name" hidden></div>
-              <button type="button" id="customFontScopeBtn" class="custom-scope-btn" hidden></button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TIER 2: Live Workbench Split (Controls & Metrics vs Real-Time Canvas) -->
-      <section class="section-container">
-        <div class="workbench-layout">
-
-          <!-- Left Controls Column -->
-          <div class="workbench-sidebar">
-
-            <!-- Metrics Sliders -->
-            <div class="sidebar-box">
-              <div class="box-title-row">
-                <h3 class="box-title" data-i18n="metricsTitle">Typography Metrics</h3>
-                <button type="button" class="btn-text-reset" id="resetMetricsBtn" data-i18n="resetDefaults">Default</button>
+            <div class="font-grid-3x2" id="fontGrid">
+              <!-- Card 1: Estedad (Default) -->
+              <div class="font-card f-tile active" data-font="estedad" role="button" tabindex="0" aria-checked="true">
+                <a href="https://github.com/aminabedi68/Estedad" target="_blank" rel="noopener noreferrer" class="font-github-link" title="Estedad on GitHub" aria-label="Estedad on GitHub">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+                </a>
+                <span class="f-spec font-estedad">استعداد</span>
+                <span class="f-en">Estedad</span>
               </div>
 
-              <div class="slider-control">
-                <div class="slider-header">
-                  <span class="slider-title" id="fontSizeTitle" data-i18n="fontSize">Font Scale</span>
-                  <span class="slider-value-badge" id="fontSizeVal">15</span>
-                </div>
-                <input type="range" class="smooth-slider" id="fontSizeSlider" min="12" max="24" value="15" step="0.01" aria-labelledby="fontSizeTitle" aria-valuemin="12" aria-valuemax="24" aria-valuenow="15" aria-valuetext="15">
-                <div class="slider-ticks" aria-hidden="true">
-                  <span class="slider-tick-label" data-tick="12">12</span>
-                  <span class="slider-tick-label tick-default"><span data-tick="15">15</span> <span class="tick-tag" data-i18n="defaultBadge">Default</span></span>
-                  <span class="slider-tick-label" data-tick="24">24</span>
+              <!-- Card 2: Vazirmatn -->
+              <div class="font-card f-tile" data-font="vazirmatn" role="button" tabindex="0" aria-checked="false">
+                <a href="https://github.com/rastikerdar/vazirmatn" target="_blank" rel="noopener noreferrer" class="font-github-link" title="Vazirmatn on GitHub" aria-label="Vazirmatn on GitHub">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+                </a>
+                <span class="f-spec font-vazir">وزیرمتن</span>
+                <span class="f-en">Vazirmatn</span>
+              </div>
+
+              <!-- Card 3: Sahel -->
+              <div class="font-card f-tile" data-font="sahel" role="button" tabindex="0" aria-checked="false">
+                <a href="https://github.com/rastikerdar/sahel-font" target="_blank" rel="noopener noreferrer" class="font-github-link" title="Sahel on GitHub" aria-label="Sahel on GitHub">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+                </a>
+                <span class="f-spec font-sahel">ساحل</span>
+                <span class="f-en">Sahel</span>
+              </div>
+
+              <!-- Card 4: Arad -->
+              <div class="font-card f-tile" data-font="arad" role="button" tabindex="0" aria-checked="false">
+                <a href="https://github.com/MDarvishi5124/Arad" target="_blank" rel="noopener noreferrer" class="font-github-link" title="Arad on GitHub" aria-label="Arad on GitHub">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+                </a>
+                <span class="f-spec font-arad">آراد</span>
+                <span class="f-en">Arad</span>
+              </div>
+
+              <!-- Card 5: Mikhak -->
+              <div class="font-card f-tile" data-font="mikhak" role="button" tabindex="0" aria-checked="false">
+                <a href="https://github.com/aminabedi68/Mikhak" target="_blank" rel="noopener noreferrer" class="font-github-link" title="Mikhak on GitHub" aria-label="Mikhak on GitHub">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+                </a>
+                <span class="f-spec font-mikhak">میخک</span>
+                <span class="f-en">Mikhak</span>
+              </div>
+
+              <!-- Card 6: Dastkhat -->
+              <div class="font-card f-tile" data-font="dastkhat" role="button" tabindex="0" aria-checked="false">
+                <a href="https://github.com/dastyar-io/dastkhat-font" target="_blank" rel="noopener noreferrer" class="font-github-link" title="Dastkhat on GitHub" aria-label="Dastkhat on GitHub">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+                </a>
+                <span class="f-spec font-dastkhat">دستخط</span>
+                <span class="f-en">Dastkhat</span>
+              </div>
+            </div>
+
+            <!-- Hero Custom Font Drag-and-Drop Upload Zone -->
+            <div class="dropzone" id="customFontCard" data-font="custom" role="button" tabindex="0" aria-checked="false">
+              <input type="file" id="customFontFileInput" accept=".woff2,.woff,.ttf,.otf" hidden>
+
+              <!-- Empty State -->
+              <div class="dz-empty">
+                <span class="dz-ico" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5V4m0 0l-4.2 4.2M12 4l4.2 4.2"/><path d="M4 16.5v1.5A2.5 2.5 0 0 0 6.5 20.5h11a2.5 2.5 0 0 0 2.5-2.5v-1.5"/></svg>
+                </span>
+                <div class="dz-title" data-i18n="dropzoneTitle">Drop your custom font file here</div>
+                <div class="dz-sub" data-i18n="dropzoneSub">WOFF2, TTF, and OTF fonts (up to 6 MB)</div>
+                <div class="dz-actions">
+                  <button type="button" id="uploadFontBtn" class="btn-upload-cta">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                    <span data-i18n="uploadFontBtn">Select Font File</span>
+                  </button>
+                  <span class="dz-local-note">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 5 5.6v5.7c0 4.4 3 7.5 7 9.1 4-1.6 7-4.7 7-9.1V5.6Z"/></svg>
+                    <span data-i18n="dropzoneLocal">Stored in your browser</span>
+                  </span>
                 </div>
               </div>
 
-              <div class="slider-control">
-                <div class="slider-header">
-                  <span class="slider-title" id="lineHeightTitle" data-i18n="lineHeight">Line Height</span>
-                  <span class="slider-value-badge" id="lineHeightVal">1.8</span>
+              <!-- Loaded State -->
+              <div class="dz-loaded">
+                <div class="dz-l-top">
+                  <div class="dz-l-brand">
+                    <span class="dz-ico" aria-hidden="true">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h16v2M12 5v14M8.5 19h7"/></svg>
+                    </span>
+                    <div class="dz-l-meta">
+                      <div class="dz-l-name">
+                        <span id="customSpecimen" dir="auto">Custom Font</span>
+                        <span id="customFontFileName" class="dz-file-tag" dir="ltr"></span>
+                      </div>
+                      <div class="dz-l-spec" data-i18n="customSpecimenSub">Persian sample rendered with your uploaded font</div>
+                    </div>
+                  </div>
+                  <button type="button" id="removeFontBtn" class="dz-remove-btn" title="Remove uploaded font" aria-label="Remove uploaded font">
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+                  </button>
                 </div>
-                <input type="range" class="smooth-slider" id="lineHeightSlider" min="1.4" max="2.6" value="1.8" step="0.01" aria-labelledby="lineHeightTitle" aria-valuemin="1.4" aria-valuemax="2.6" aria-valuenow="1.8" aria-valuetext="1.8">
-                <div class="slider-ticks" aria-hidden="true">
-                  <span class="slider-tick-label" data-tick="1.4">1.4</span>
-                  <span class="slider-tick-label tick-default"><span data-tick="1.8">1.8</span> <span class="tick-tag" data-i18n="defaultBadge">Default</span></span>
-                  <span class="slider-tick-label" data-tick="2.6">2.6</span>
-                </div>
-              </div>
-
-              <div class="slider-control" id="fontWeightControl">
-                <div class="slider-header">
-                  <span class="slider-title" id="fontWeightTitle" data-i18n="fontWeight">Font Weight</span>
-                  <span class="slider-value-badge" id="fontWeightVal">400</span>
-                </div>
-                <input type="range" class="smooth-slider" id="fontWeightSlider" min="100" max="900" value="400" step="50" aria-labelledby="fontWeightTitle" aria-valuemin="100" aria-valuemax="900" aria-valuenow="400" aria-valuetext="400">
-                <div class="slider-ticks" aria-hidden="true">
-                  <span class="slider-tick-label" data-tick="100">100</span>
-                  <span class="slider-tick-label tick-default"><span data-tick="400">400</span> <span class="tick-tag" data-i18n="defaultBadge">Default</span></span>
-                  <span class="slider-tick-label" data-tick="900">900</span>
+                <div class="dz-l-hint" data-i18n="dropzoneReplaceHint">Drag and drop a new font file here to replace it</div>
+                <div class="dz-l-foot">
+                  <div class="seg seg-text" id="scopeSeg" role="tablist" aria-label="Custom font scope">
+                    <button type="button" class="seg-btn active" data-value="persian" data-i18n="customScopePersianShort">Persian only</button>
+                    <button type="button" class="seg-btn" data-value="all" data-i18n="customScopeAllShort">All text</button>
+                  </div>
+                  <button type="button" id="replaceFontBtn" class="btn-glass">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5V4m0 0l-4 4m4-4l4 4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                    <span data-i18n="replaceFontBtn">Replace File</span>
+                  </button>
                 </div>
               </div>
             </div>
 
-            <!-- Custom Interactive Text Tester -->
-            <div class="sidebar-box">
-              <div class="box-title-row">
-                <h3 class="box-title" data-i18n="testerTitle">Interactive Text Tester</h3>
-                <button type="button" class="btn-text-reset" id="resetTextBtn" data-i18n="resetBtn">Reset</button>
-              </div>
-              <textarea id="liveInput" rows="3" dir="rtl" placeholder="اینجا متن دلخواهت رو بنویس تا همون لحظه پیش‌نمایشش رو ببینی..."></textarea>
-            </div>
-
+            <div class="dz-error" id="dzError" role="alert" hidden></div>
           </div>
 
-          <!-- Right Live Render Showcase Canvas -->
-          <div class="workbench-canvas" id="sandboxView">
-            <div class="canvas-header">
-              <span class="canvas-title" data-i18n="workbenchHeading">Live Sandbox Preview</span>
+          <!-- Typography Metrics Card (White Pill-Capsule Sliders + Tactile Steppers) -->
+          <div class="glass-panel metrics-card">
+            <div class="card-hd">
+              <h3 class="card-title" data-i18n="metricsTitle">Typography Metrics</h3>
+              <button type="button" class="link-reset" id="resetMetricsBtn" data-i18n="resetDefaults">Default</button>
             </div>
 
-            <div class="specimen-content" dir="rtl">
-              <h3 class="specimen-headline" id="dynamicHeading">هوش مصنوعی و پردازش زبان فارسی در وب مدرن</h3>
-              <p class="specimen-paragraph" id="dynamicParagraph">
-                رندر صحیح زبان‌های راست‌چین مانند فارسی در بستر وب نیازمند رعایت چند اصل بنیادی است: محاسبه دقیق نسبت کاراکترهای راست‌به‌چپ، استفاده از فونت متغیر بهینه‌سازی‌شده برای صفحه نمایش و ایزولاسیون کامل کلمات لاتین مانند <code class="code-inline">async / await</code> یا متغیرهای فنی.
-              </p>
-            </div>
-
-            <!-- Monospace Code Box (LTR isolated) -->
-            <div class="code-block" dir="ltr">
-              <div class="code-header">
-                <span>Rust Code Block</span>
-                <span class="code-tag">LTR Monospace</span>
+            <div class="metric-row" id="fontSizeControl">
+              <div class="metric-top">
+                <span class="metric-lbl" id="fontSizeTitle" data-i18n="fontSize">Font Scale</span>
+                <div class="stepper">
+                  <button type="button" class="step-btn" id="fontSizeDecBtn" aria-label="Decrease font size">&minus;</button>
+                  <span class="step-val" id="fontSizeVal">15px</span>
+                  <button type="button" class="step-btn" id="fontSizeIncBtn" aria-label="Increase font size">+</button>
+                </div>
               </div>
-              <pre><code>pub fn calculate_direction(text: &str) -> &'static str {
-    let rtl_chars = text.chars().filter(|c| is_persian_or_arabic(*c)).count();
-    let ltr_chars = text.chars().filter(|c| c.is_ascii_alphabetic()).count();
-    if rtl_chars >= ltr_chars { "rtl" } else { "ltr" }
+              <div class="smooth-slider" data-slider="fontSize">
+                <div class="ss-track" aria-hidden="true"><div class="ss-fill"></div></div>
+                <div class="ss-thumb" aria-hidden="true"></div>
+                <input type="range" class="capsule-slider" id="fontSizeSlider" min="12" max="24" value="15" step="0.5" aria-labelledby="fontSizeTitle">
+              </div>
+            </div>
+
+            <div class="metric-row" id="lineHeightControl">
+              <div class="metric-top">
+                <span class="metric-lbl" id="lineHeightTitle" data-i18n="lineHeight">Line Height</span>
+                <div class="stepper">
+                  <button type="button" class="step-btn" id="lineHeightDecBtn" aria-label="Decrease line height">&minus;</button>
+                  <span class="step-val" id="lineHeightVal">1.8</span>
+                  <button type="button" class="step-btn" id="lineHeightIncBtn" aria-label="Increase line height">+</button>
+                </div>
+              </div>
+              <div class="smooth-slider" data-slider="lineHeight">
+                <div class="ss-track" aria-hidden="true"><div class="ss-fill"></div></div>
+                <div class="ss-thumb" aria-hidden="true"></div>
+                <input type="range" class="capsule-slider" id="lineHeightSlider" min="1.4" max="2.6" value="1.8" step="0.05" aria-labelledby="lineHeightTitle">
+              </div>
+            </div>
+
+            <div class="metric-row" id="fontWeightControl">
+              <div class="metric-top">
+                <span class="metric-lbl" id="fontWeightTitle" data-i18n="fontWeight">Font Weight</span>
+                <div class="stepper">
+                  <button type="button" class="step-btn" id="fontWeightDecBtn" aria-label="Lighter font weight">&minus;</button>
+                  <span class="step-val" id="fontWeightVal">400</span>
+                  <button type="button" class="step-btn" id="fontWeightIncBtn" aria-label="Bolder font weight">+</button>
+                </div>
+              </div>
+              <div class="smooth-slider" data-slider="fontWeight">
+                <div class="ss-track" aria-hidden="true"><div class="ss-fill"></div></div>
+                <div class="ss-thumb" aria-hidden="true"></div>
+                <input type="range" class="capsule-slider" id="fontWeightSlider" min="100" max="900" value="400" step="50" aria-labelledby="fontWeightTitle">
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Expansive Live Demo Window -->
+        <div class="glass-panel demo-window" id="sandboxView">
+          <div class="demo-titlebar">
+            <div class="demo-tb-right">
+              <label class="toggle-switch demo-rtl-switch" title="Toggle live RTL preview">
+                <input type="checkbox" id="demoRtlToggle" checked aria-label="Toggle live RTL preview">
+                <span class="switch-slider"></span>
+              </label>
+              <span class="demo-tb-label" data-i18n="demoRtlLabel">Smart RTL</span>
+              <span class="kbd-hint" dir="ltr">Alt+Shift+X</span>
+            </div>
+            <span class="demo-meta" id="demoMeta" dir="ltr">Estedad / 15px / 1.8 / 400</span>
+          </div>
+
+          <div class="demo-body" id="demoBody" dir="rtl">
+            <h1 class="specimen-headline" id="dynamicHeading">تایپوگرافی دقیق فارسی کنار کد و متن انگلیسی</h1>
+            <p class="specimen-paragraph" id="dynamicParagraph">وقتی متن فارسی کنار اصطلاح‌های فنی مثل <code class="ic">async / await</code> یا آدرس‌های وب قرار می‌گیره، موتور راست‌چین هر بخش رو جداگانه می‌سنجه تا خواندن طولانی روی نمایشگر خسته‌کننده نشه و نقطه‌گذاری سر جای خودش بمونه.</p>
+            <blockquote class="pq">«تفاوت یه ابزار معمولی و حرفه‌ای توی همون جزئیات ریزیه که کاربر بدون فکر کردن حس می‌کنه درسته.»</blockquote>
+            <ol class="pol">
+              <li>شماره‌گذاری خودکار فارسی برای لیست‌های ترتیبی بدون دستکاری لیست انگلیسی</li>
+              <li>حفظ فونت بومی انگلیسی در GitHub و X و سرویس‌های هوش مصنوعی</li>
+            </ol>
+            <div class="code-box" dir="ltr">
+              <div class="code-hd">
+                <span>direction.rs</span>
+                <span>LTR Monospace</span>
+              </div>
+              <pre><code><span class="ck">pub fn</span> <span class="cf">calculate_direction</span>(text: &amp;str) -&gt; &amp;<span class="cs">'static str</span> {
+    <span class="ck">let</span> rtl_chars = text.chars().filter(|c| is_persian_or_arabic(*c)).count();
+    <span class="ck">let</span> ltr_chars = text.chars().filter(|c| c.is_ascii_alphabetic()).count();
+    <span class="ck">if</span> rtl_chars &gt;= ltr_chars { <span class="cs">"rtl"</span> } <span class="ck">else</span> { <span class="cs">"ltr"</span> }
 }</code></pre>
             </div>
           </div>
 
+          <div class="demo-input-bar">
+            <input type="text" id="liveInput" dir="auto" placeholder="Type custom text to preview it live above...">
+            <button type="button" class="link-reset" id="resetTextBtn" data-i18n="resetBtn" hidden>Reset</button>
+          </div>
         </div>
       </section>
 
-      <!-- TIER 3: Supported AI Platforms (Horizontal 5-Column Grid) -->
-      <section class="section-container">
-        <div class="section-title-row">
+      <!-- TIER 2: 54 Platforms Glass Panel (Lens Tabs + Liquid Glass Search + Popup Switches) -->
+      <section class="glass-panel section-box">
+        <div class="sec-head">
           <div>
-            <h2 class="section-heading" data-i18n="platformsHeading">Supported Platforms</h2>
-            <p class="section-subheading" data-i18n="platformsSub">Enable or disable RustChin independently per platform or control all simultaneously.</p>
+            <h2 class="sec-title" data-i18n="platformsHeading">Supported Platforms</h2>
+            <p class="sec-sub" data-i18n="platformsSub">Toggle extension behavior independently per service or control all simultaneously.</p>
           </div>
           <div class="master-switch-box">
             <button type="button" id="enableAllOptionsBtn" class="btn-enable-all" hidden></button>
-            <span class="master-switch-status" id="masterStatusLabel">15/42 sites enabled</span>
+            <span class="master-switch-status" id="masterStatusLabel">15/54 sites enabled</span>
             <label class="toggle-switch">
-              <input type="checkbox" id="masterToggle" checked>
+              <input type="checkbox" id="masterToggle" checked aria-label="Toggle all supported platforms">
               <span class="switch-slider"></span>
             </label>
           </div>
         </div>
 
-        <div class="platforms-grid" id="sitesGrid">
-          <!-- Populated dynamically via options.js -->
+        <div class="plat-controls">
+          <div class="lens-tabs" id="catTabs" role="tablist" aria-label="Platform categories">
+            <button type="button" class="lens-tab active" data-cat="all" role="tab" aria-selected="true"><span data-i18n="catAll">All</span> <span class="tab-n" data-cat-count="all">54</span></button>
+            <button type="button" class="lens-tab" data-cat="chat" role="tab" aria-selected="false"><span data-i18n="catChat">AI Chat</span> <span class="tab-n" data-cat-count="chat">29</span></button>
+            <button type="button" class="lens-tab" data-cat="code" role="tab" aria-selected="false"><span data-i18n="catCode">Coding</span> <span class="tab-n" data-cat-count="code">9</span></button>
+            <button type="button" class="lens-tab" data-cat="research" role="tab" aria-selected="false"><span data-i18n="catResearch">Research &amp; Translate</span> <span class="tab-n" data-cat-count="research">9</span></button>
+            <button type="button" class="lens-tab" data-cat="web" role="tab" aria-selected="false"><span data-i18n="catWeb">Web &amp; Social</span> <span class="tab-n" data-cat-count="web">7</span></button>
+          </div>
+          <div class="lg-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input type="search" id="platformSearch" autocomplete="off" placeholder="Search 54 platforms...">
+            <button type="button" id="searchClearBtn" class="lg-search-clear" title="Clear search" aria-label="Clear search" hidden>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="platforms-grid" id="sitesGrid"></div>
+        <div class="platforms-empty" id="platformsEmpty" hidden>
+          <span data-i18n="platformsEmpty">No platforms match your filter.</span>
+          <button type="button" class="link-reset" id="clearFiltersBtn" data-i18n="clearFilters">Show all</button>
         </div>
       </section>
 
-      <!-- TIER 4: Privacy & Security Guarantee Card -->
-      <section class="section-container privacy-banner">
-        <div class="privacy-inner">
-          <div class="shield-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2L4 6V12.5C4 17.5 7.4 21.2 12 22C16.6 21.2 20 17.5 20 12.5V6L12 2Z"/>
-              <path d="M9 12L11 14L15 10"/>
-            </svg>
-          </div>
-          <div class="privacy-details">
-            <h3 class="privacy-heading" data-i18n="privacyTitle">100% Private, Secure &amp; Free Forever</h3>
-            <p class="privacy-body" data-i18n="privacyBody">RustChin operates strictly inside your local browser instance. It contains zero analytics, zero external network requests, zero telemetry, and zero tracking. Your conversations, prompts, and personal data are never read, stored, or transmitted anywhere.</p>
-            <div class="privacy-links">
-              <a href="https://github.com/Suffergod/RustChin" target="_blank" rel="noopener noreferrer" data-i18n="linkGithub">GitHub Repository</a>
-              <span class="sep">•</span>
-              <a href="https://github.com/Suffergod/RustChin/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="linkLicense">MIT License</a>
-              <span class="sep">•</span>
-              <a href="https://rust-chin.ir/feedback" target="_blank" rel="noopener noreferrer" data-i18n="linkFeedback">Send Feedback</a>
-              <span class="sep">•</span>
-              <a href="https://rust-chin.ir/feedback?category=platform" target="_blank" rel="noopener noreferrer" data-i18n="linkRequest">Request Site</a>
-              <span class="sep">•</span>
-              <a href="https://rust-chin.ir/welcome" target="_blank" rel="noopener noreferrer" data-i18n="linkGuide">Setup Guide</a>
-            </div>
-          </div>
+      <!-- TIER 3: 3-Column Glass Privacy Strip -->
+      <section class="glass-panel privacy-3col">
+        <div class="priv-cell">
+          <b data-i18n="privacy1Title">100% Offline in Your Browser</b>
+          <span data-i18n="privacy1Desc">RustChin runs directly on your pages with no proxy servers or external requests.</span>
+        </div>
+        <div class="priv-cell">
+          <b data-i18n="privacy2Title">Zero Data Collection</b>
+          <span data-i18n="privacy2Desc">Your conversations, emails, prompts, and settings are never read, stored, or transmitted.</span>
+        </div>
+        <div class="priv-cell">
+          <b data-i18n="privacy3Title">Open Source MIT License</b>
+          <span data-i18n="privacy3Desc">Full source code is published openly on GitHub for transparent review and contributions.</span>
         </div>
       </section>
 
     </main>
 
-    <footer class="dashboard-footer">
-      <span data-i18n="footerText">RustChin • Open Source Persian Typography &amp; RTL Engine • Zero Telemetry</span>
+    <footer class="foot-links">
+      <span data-i18n="footerText">RustChin | Open Source Persian Typography &amp; RTL Engine</span>
+      <nav>
+        <a href="https://github.com/Suffergod/RustChin" target="_blank" rel="noopener noreferrer" data-i18n="linkGithub">GitHub</a>
+        <a href="https://chromewebstore.google.com/detail/rustchin-%D8%B1%D8%A7%D8%B3%D8%AA%E2%80%8C%DA%86%DB%8C%D9%86-persian/mhmnoojpobfgkpdkdmaaejiimolgagck" target="_blank" rel="noopener noreferrer" id="footerStoreLink" data-i18n="linkStore">Web Store</a>
+        <a href="https://github.com/Suffergod/RustChin/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="linkLicense">MIT License</a>
+        <a href="https://rust-chin.ir/feedback" target="_blank" rel="noopener noreferrer" data-i18n="linkFeedback">Send Feedback</a>
+        <a href="https://rust-chin.ir/feedback?category=platform" target="_blank" rel="noopener noreferrer" data-i18n="linkRequest">Request Site</a>
+        <a href="https://rust-chin.ir/welcome" target="_blank" rel="noopener noreferrer" data-i18n="linkGuide">Setup Guide</a>
+      </nav>
     </footer>
 
   </div>

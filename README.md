@@ -9,12 +9,12 @@
 <h1 align="center">راست‌چین | RustChin</h1>
 
 <p align="center">
-  <b>راست‌چین‌سازی هوشمند، پشتیبانی از بیش از ۳۵ پلتفرم هوش مصنوعی و وب (چت‌جی‌پی‌تی، جمنای، کلاد، دیپ‌سیک، گوگل ترنسلیت و...)، ۶ فونت متغیر فارسی، تنظیم وزن فونت و آپلود فونت دلخواه</b><br>
+  <b>راست‌چین‌سازی هوشمند، پشتیبانی از بیش از ۵۰ پلتفرم هوش مصنوعی و وب (چت‌جی‌پی‌تی، جمنای، کلاد، دیپ‌سیک، گوگل ترنسلیت و...)، ۶ فونت متغیر فارسی، تنظیم وزن فونت و آپلود فونت دلخواه</b><br>
   سبک، پرسرعت، کاملاً متن‌باز و بدون ارسال حتی یک بایت داده.
 </p>
 
 <p align="center">
-  <sub>Open-source Chrome &amp; Firefox extension for clean Persian RTL layout (also supporting Arabic, Urdu &amp; Kurdish), tables, code isolation, 6 variable Persian fonts, weight control (100–900), and <b>custom local font upload (.woff2 / .ttf)</b> across 35+ AI &amp; web platforms.</sub>
+  <sub>Open-source Chrome &amp; Firefox extension for clean Persian RTL layout (also supporting Arabic, Urdu &amp; Kurdish), tables, code isolation, 6 variable Persian fonts, weight control (100–900), and <b>custom local font upload (.woff2 / .ttf)</b> across 50+ AI &amp; web platforms.</sub>
 </p>
 
 <p align="center">
@@ -29,7 +29,7 @@
 <p align="center">
   <a href="https://rust-chin.ir/"><img src="https://img.shields.io/badge/website-rust--chin.ir-blueviolet?style=flat-square" alt="Official Website"></a>
   <img src="https://img.shields.io/badge/version-1.5.3-blue?style=flat-square" alt="Version 1.5.3">
-  <img src="https://img.shields.io/badge/platforms-35%2B-0ea5e9?style=flat-square" alt="35+ Supported AI Platforms">
+  <img src="https://img.shields.io/badge/platforms-50%2B-0ea5e9?style=flat-square" alt="50+ Supported AI &amp; Web Platforms">
   <img src="https://img.shields.io/badge/manifest-v3-orange?style=flat-square" alt="Manifest V3">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="MIT License"></a>
   <a href="PRIVACY.md"><img src="https://img.shields.io/badge/privacy-zero%20data-brightgreen?style=flat-square" alt="Zero Data"></a>
@@ -419,7 +419,61 @@
       <td align="right"><img src="icons/x.svg" width="20" align="center"> <b>X (Twitter)</b></td>
       <td align="center"><code>x.com</code></td>
       <td align="center"><img src="https://img.shields.io/badge/Mono-Responsive-111111?style=flat-square" alt="#111111"></td>
-      <td align="center">✅ سازگار کامل (تایپوگرافی فارسی، توییت‌های ترکیبی، کارت مقاله و ادیتور بدون دستکاری چیدمان)</td>
+      <td align="center">✅ سازگار کامل (تایپوگرافی فارسی، توییت‌های ترکیبی، پروفایل، کارت مقاله و ادیتور بدون دستکاری چیدمان)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/lumo.svg" width="20" align="center"> <b>Proton Lumo</b></td>
+      <td align="center"><code>lumo.proton.me</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/%20-6D4AFF?style=flat-square" alt="#6D4AFF"></td>
+      <td align="center">✅ سازگار کامل (چت، جداول، نقل‌قول، لیست‌های فارسی، کد LTR با JetBrains Mono و سایدبار)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/chatpdf.svg" width="20" align="center"> <b>ChatPDF</b></td>
+      <td align="center"><code>chatpdf.com</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/%20-7C3AED?style=flat-square" alt="#7C3AED"></td>
+      <td align="center">✅ سازگار کامل (پاسخ‌های فارسی، لیست‌های شماره‌دار، برچسب ارجاع و حفظ نمایشگر PDF)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/linkedin.svg" width="20" align="center"> <b>LinkedIn</b></td>
+      <td align="center"><code>linkedin.com</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/%20-0A66C2?style=flat-square" alt="#0A66C2"></td>
+      <td align="center">✅ سازگار کامل (پست‌ها، کامنت‌ها، بایوی سایدبار پروفایل، پیام‌ها و حفظ رابط انگلیسی)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/deepl.svg" width="20" align="center"> <b>DeepL</b></td>
+      <td align="center"><code>deepl.com</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/%20-0F2B46?style=flat-square" alt="#0F2B46"></td>
+      <td align="center">✅ سازگار کامل (کادر مبدا و مقصد، گزینه‌های جایگزین و دیکشنری با حفظ LTR انگلیسی)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/cerebras.svg" width="20" align="center"> <b>Cerebras</b></td>
+      <td align="center"><code>chat.cerebras.ai</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/%20-F15A29?style=flat-square" alt="#F15A29"></td>
+      <td align="center">✅ سازگار کامل (حباب‌های چت، جداول، لیست‌های فارسی، نشانگر سرعت و کد LTR)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/github.svg" width="20" align="center"> <b>GitHub</b></td>
+      <td align="center"><code>github.com</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/Mono-Responsive-24292F?style=flat-square" alt="#24292F"></td>
+      <td align="center">✅ سازگار کامل (README، ایشوها، PRها، جداول، بایوی پروفایل و محافظت کامل از بلوک‌های کد)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/google.svg" width="20" align="center"> <b>Google Search</b></td>
+      <td align="center"><code>www.google.com</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/Google-Multi-4285F4?style=flat-square" alt="#4285F4"></td>
+      <td align="center">✅ سازگار کامل (AI Mode، جداول، نتایج جستجو، اتوکامپلیت و رفع محوشدگی کادر جستجو)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/gmail.svg" width="20" align="center"> <b>Gmail</b></td>
+      <td align="center"><code>mail.google.com</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/%20-EA4335?style=flat-square" alt="#EA4335"></td>
+      <td align="center">✅ سازگار کامل (صندوق ایمیل، موضوع، متن، هدر Compose و حفظ امضای انگلیسی و خبرنامه‌ها)</td>
+    </tr>
+    <tr>
+      <td align="right"><img src="icons/youtube.svg" width="20" align="center"> <b>YouTube</b></td>
+      <td align="center"><code>youtube.com</code></td>
+      <td align="center"><img src="https://img.shields.io/badge/%20-FF0000?style=flat-square" alt="#FF0000"></td>
+      <td align="center">✅ سازگار کامل (عنوان ویدیو، توضیحات، کامنت‌ها، نتایج جستجو، چت زنده و نسخه موبایل)</td>
     </tr>
   </tbody>
 </table>
@@ -549,7 +603,7 @@ chrome://extensions
 <details>
 <summary><b>چگونه فونت یا اندازه متن را تغییر دهم؟</b></summary>
 <p>
-روی آیکون افزونه کلیک کنید و از منوی فونت، قلم دلخواهتان (استعداد، وزیرمتن، دستخط، ساحل، آراد، میخک یا آپلود فایل فونت دلخواه از سیستم) را انتخاب کنید. همچنین هم از خود پاپ‌آپ و هم از داشبورد (آیکون چرخ‌دنده)، می‌توانید سایز، فاصله خطوط و وزن فونت (۱۰۰ تا ۹۰۰) را دقیقاً مطابق سلیقه خود تنظیم کنید.
+روی آیکون افزونه کلیک کنید و از منوی فونت، قلم دلخواهتان (استعداد، وزیرمتن، دستخط، ساحل، آراد، میخک یا آپلود فایل فونت دلخواه از سیستم) را انتخاب کنید. همچنین هم از خود پاپ‌آپ و هم از داشبورد (آیکون چرخ‌دنده)، می‌توانید سایز، فاصله خطوط و وزن فونت (۱۰۰ تا ۹۰۰) را به دلخواه تنظیم کنید.
 </p>
 </details>
 
@@ -570,9 +624,9 @@ chrome://extensions
 RustChin/
 ├── core/
 │   └── engine.js              # MutationObserver engine, direction detection, DOM isolation
-├── sites/                     # Declarative platform targets (35+ supported AI & web platforms)
+├── sites/                     # Declarative platform targets (50+ supported AI & web platforms)
 │   ├── chatgpt.js ... kimi.js # 15 always-on core platforms
-│   └── infinall.js ... x.js   # one-click optional platforms + gemini-widgets.js
+│   └── infinall.js ... youtube.js   # one-click optional platforms + gemini-widgets.js
 ├── fonts/                     # 6 bundled variable font assets (Estedad, Vazirmatn, Dastkhat, Sahel, Arad, Mikhak)
 ├── icons/                     # Official brand vectors & bespoke RustChin UI icons
 ├── popup/                     # Quick action popover with drag-toggles

@@ -52,7 +52,20 @@ const SITES = [
   { host: "free.ai",               name: "Free.ai",          nameFa: "فری‌ای‌آی",     color: "#16A34A", gradient: "linear-gradient(135deg, #15803D 0%, #22C55E 100%)", logo: "../icons/freeai.svg",    siteId: "freeai",    altHost: "www.free.ai", optional: true, origins: ["https://free.ai/*", "https://*.free.ai/*"] },
   { host: "hark.com",              name: "Hark",             nameFa: "هارک",          color: "#18181B", logo: "../icons/hark.svg",      siteId: "hark",      altHost: "www.hark.com", optional: true, origins: ["https://hark.com/*", "https://*.hark.com/*"] },
   { host: "x.com",                 name: "X (Twitter)",      nameFa: "ایکس (توییتر)", color: "#111111", logo: "../icons/x.svg",         siteId: "x",         altHost: "twitter.com",  optional: true, origins: ["https://x.com/*", "https://*.x.com/*", "https://twitter.com/*", "https://*.twitter.com/*"] },
+  { host: "lumo.proton.me",        name: "Proton Lumo",      nameFa: "پروتون لومو",   color: "#6D4AFF", gradient: "linear-gradient(135deg, #6D4AFF 0%, #9F7AEA 100%)", logo: "../icons/lumo.svg",      siteId: "lumo",      optional: true, origins: ["https://lumo.proton.me/*"] },
+  { host: "chatpdf.com",           name: "ChatPDF",          nameFa: "چت‌پی‌دی‌اف",   color: "#7C3AED", gradient: "linear-gradient(135deg, #A35BFF 0%, #5C19AF 100%)", logo: "../icons/chatpdf.svg",   siteId: "chatpdf",   altHost: "www.chatpdf.com", optional: true, origins: ["https://chatpdf.com/*", "https://*.chatpdf.com/*"] },
+  { host: "linkedin.com",          name: "LinkedIn",         nameFa: "لینکدین",       color: "#0A66C2", gradient: "linear-gradient(135deg, #0A66C2 0%, #004182 100%)", logo: "../icons/linkedin.svg",  siteId: "linkedin",  altHost: "www.linkedin.com", optional: true, origins: ["https://linkedin.com/*", "https://*.linkedin.com/*"] },
+  { host: "deepl.com",             name: "DeepL",            nameFa: "دیپ‌ال",        color: "#0F2B46", gradient: "linear-gradient(135deg, #0F2B46 0%, #0066CC 100%)", logo: "../icons/deepl.svg",     siteId: "deepl",     altHost: "www.deepl.com",    optional: true, origins: ["https://deepl.com/*", "https://*.deepl.com/*"] },
+  { host: "chat.cerebras.ai",      name: "Cerebras",         nameFa: "سربراس",        color: "#F15A29", gradient: "linear-gradient(135deg, #F15A29 0%, #D94516 100%)", logo: "../icons/cerebras.svg",  siteId: "cerebras",                              optional: true, origins: ["https://chat.cerebras.ai/*"] },
+  { host: "github.com",            name: "GitHub",           nameFa: "گیت‌هاب",       color: "#24292F",                                                              logo: "../icons/github.svg",    siteId: "github",    altHost: "gist.github.com",  optional: true, origins: ["https://github.com/*", "https://gist.github.com/*"] },
+  { host: "www.google.com",        name: "Google Search",    nameFa: "گوگل سرچ",      color: "#4285F4", gradient: "linear-gradient(135deg, #4285F4 0%, #34A853 50%, #FBBC05 80%, #EA4335 100%)", logo: "../icons/google.svg",  siteId: "google",  altHost: "google.com",      optional: true, origins: ["https://www.google.com/*", "https://google.com/*"] },
+  { host: "mail.google.com",       name: "Gmail",            nameFa: "جیمیل",         color: "#EA4335", gradient: "linear-gradient(135deg, #EA4335 0%, #FBBC04 55%, #34A853 100%)",               logo: "../icons/gmail.svg",   siteId: "gmail",                                optional: true, origins: ["https://mail.google.com/*"] },
+  { host: "youtube.com",           name: "YouTube",          nameFa: "یوتیوب",        color: "#FF0000", gradient: "linear-gradient(135deg, #FF0000 0%, #CC0000 100%)",                            logo: "../icons/youtube.svg", siteId: "youtube", altHosts: ["www.youtube.com", "m.youtube.com"], optional: true, origins: ["https://www.youtube.com/*", "https://youtube.com/*", "https://m.youtube.com/*"] },
 ];
+
+function getAltHosts(site) {
+  return site.altHosts || (site.altHost ? [site.altHost] : []);
+}
 
 let grantedOrigins = new Set();
 function hasSitePermission(site) {
@@ -77,7 +90,7 @@ const VERSION =
 
 const I18N = {
   en: {
-    name: "RustChin", subtitle: "RTL & Persian Fonts for web platforms",
+    name: "RustChin",
     font: "Font",
     dashboard: "Dashboard",
     badgeStandard: "Standard",
@@ -125,7 +138,7 @@ const I18N = {
     dir: "ltr",
   },
   fa: {
-    name: "RustChin", subtitle: "راست‌چین و فونت‌های فارسی برای پلتفرم‌های وب",
+    name: "راست‌چین",
     font: "فونت",
     dashboard: "داشبورد",
     dashboardTitle: "تنظیمات و استودیو فونت",
@@ -203,6 +216,8 @@ function defaultState() {
 }
 
 let currentState = defaultState();
+let selfWriteCount = 0;
+const SITE_BY_HOST = new Map(SITES.map((s) => [s.host, s]));
 
 function getStateFromUI() {
   const state = {
@@ -219,8 +234,10 @@ function getStateFromUI() {
   };
   sitesList.querySelectorAll("input[data-host]").forEach((cb) => {
     state.sites[cb.dataset.host] = cb.checked;
-    if (cb.dataset.altHost) {
-      state.sites[cb.dataset.altHost] = cb.checked;
+    if (cb.dataset.altHosts) {
+      cb.dataset.altHosts.split(",").filter(Boolean).forEach((h) => {
+        state.sites[h] = cb.checked;
+      });
     }
   });
   return state;
@@ -228,19 +245,23 @@ function getStateFromUI() {
 
 function saveState(state, options = {}) {
   currentState = state;
+  const broadcast = options.broadcast !== false;
+  const shouldRender = options.render !== false;
   if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.local) {
+    selfWriteCount++;
     chrome.storage.local.set({ state }, () => {
-      if (chrome.runtime && chrome.runtime.sendMessage) {
+      if (broadcast && chrome.runtime && chrome.runtime.sendMessage) {
         chrome.runtime.sendMessage({ type: "STATE_CHANGED", state });
       }
-      if (options.render === false) {
+      setTimeout(() => { selfWriteCount = Math.max(0, selfWriteCount - 1); }, 60);
+      if (!shouldRender) {
         updateStatus(state);
         return;
       }
       render(state);
     });
   } else {
-    if (options.render === false) {
+    if (!shouldRender) {
       updateStatus(state);
       return;
     }
@@ -300,7 +321,7 @@ function buildSites(state) {
   }
   if (sitesLock) sitesLock.hidden = !locked;
 
-  SITES.forEach((site) => {
+  SITES.forEach((site, idx) => {
     const enabled = state.sites[site.host] !== false && hasSitePermission(site);
     const row = document.createElement("div");
     row.className = "site-row" + (enabled ? "" : " dim");
@@ -314,6 +335,10 @@ function buildSites(state) {
 
     const img = document.createElement("img");
     img.className = "site-icon";
+    img.width = 17;
+    img.height = 17;
+    img.decoding = "async";
+    if (idx >= 15) img.loading = "lazy";
     img.src = site.logo;
     img.alt = site.name;
 
@@ -346,7 +371,8 @@ function buildSites(state) {
     const input = document.createElement("input");
     input.type = "checkbox";
     input.dataset.host = site.host;
-    if (site.altHost) input.dataset.altHost = site.altHost;
+    const altHosts = getAltHosts(site);
+    if (altHosts.length > 0) input.dataset.altHosts = altHosts.join(",");
     input.checked = enabled;
     input.disabled = locked;
 
@@ -457,7 +483,7 @@ if (enableAllSitesBtn) {
       allOrigins.forEach((o) => grantedOrigins.add(o));
       missing.forEach((s) => {
         currentState.sites[s.host] = true;
-        if (s.altHost) currentState.sites[s.altHost] = true;
+        getAltHosts(s).forEach((h) => { currentState.sites[h] = true; });
       });
       saveState(currentState, { render: true });
       chrome.runtime.sendMessage({ type: "SYNC_OPTIONAL_SCRIPTS", injectAll: true }, () => {
@@ -613,11 +639,53 @@ function syncPopupUploadedFont(fileObj, scope) {
   }
 }
 
-function applyTheme(theme) {
+function applyTheme(theme, options = {}) {
+  const smooth = Boolean(options.smooth);
+  const root = document.documentElement;
+  if (smooth) root.classList.add("theme-switching");
   if (theme === "light" || theme === "dark") {
-    document.documentElement.dataset.theme = theme;
+    root.dataset.theme = theme;
   } else {
-    document.documentElement.removeAttribute("data-theme");
+    root.removeAttribute("data-theme");
+  }
+  if (smooth) {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        root.classList.remove("theme-switching");
+      });
+    });
+  }
+}
+
+function updateSiteLabels() {
+  if (!sitesList) return;
+  sitesList.querySelectorAll(".site-row").forEach((row) => {
+    const site = SITE_BY_HOST.get(row.dataset.host);
+    if (!site) return;
+    const nameEl = row.querySelector(".site-name");
+    if (nameEl) nameEl.textContent = lang === "fa" && site.nameFa ? site.nameFa : site.name;
+    const tagEl = row.querySelector(".paused-tag");
+    if (tagEl) tagEl.textContent = t.pausedOnSite;
+  });
+}
+
+function syncMasterLockUI(masterOn) {
+  const locked = !masterOn;
+  if (sitesList) {
+    if (locked) sitesList.setAttribute("inert", "");
+    else sitesList.removeAttribute("inert");
+  }
+  if (sitesLock) sitesLock.hidden = !locked;
+  detectActiveTab();
+}
+
+function updateVersionBadge() {
+  if (!versionBadge) return;
+  if (lang === "fa") {
+    const faVer = String(VERSION).replace(/[0-9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
+    versionBadge.innerHTML = `نسخه <bdi dir="ltr">${faVer}</bdi>`;
+  } else {
+    versionBadge.textContent = `v${VERSION}`;
   }
 }
 
@@ -656,6 +724,7 @@ function applyI18n() {
   const alwaysBtn = dirModeSeg ? dirModeSeg.querySelector('[data-value="always"]') : null;
   if (smartBtn) smartBtn.title = t.modeSmartTitle || "";
   if (alwaysBtn) alwaysBtn.title = t.modeAlwaysTitle || "";
+  updateVersionBadge();
   if (masterLabel && currentState) updateStatus(currentState);
 }
 
@@ -848,7 +917,7 @@ function getUnsupportedHostFromTab(tab) {
     if (!host || host === "rust-chin.ir" || host === "chromewebstore.google.com") return "";
     const isSupported = SITES.some((s) =>
       host === s.host || host.endsWith("." + s.host) ||
-      (s.altHost && (host === s.altHost || host.endsWith("." + s.altHost)))
+      getAltHosts(s).some((ah) => host === ah || host.endsWith("." + ah))
     );
     return isSupported ? "" : host;
   } catch {
@@ -951,9 +1020,9 @@ function setupSeg(segEl, onPick) {
 }
 
 setupSeg(themeSeg, (value) => {
-  applyTheme(value);
+  applyTheme(value, { smooth: true });
   currentState.theme = value;
-  saveState(currentState);
+  saveState(currentState, { render: false, broadcast: false });
 });
 
 if (window.matchMedia) {
@@ -967,7 +1036,7 @@ if (window.matchMedia) {
 
 setupSeg(dirModeSeg, (value) => {
   currentState.dirMode = value;
-  saveState(currentState);
+  saveState(currentState, { render: false });
 });
 
 setupSeg(langSeg, (value) => {
@@ -975,7 +1044,9 @@ setupSeg(langSeg, (value) => {
   lang = resolveLang(value);
   t = I18N[lang];
   applyI18n();
-  saveState(currentState);
+  updateSiteLabels();
+  requestAnimationFrame(syncAllSegThumbs);
+  saveState(currentState, { render: false, broadcast: false });
 });
 
 // Popover dropdown toggle
@@ -1022,7 +1093,8 @@ if (fontDropdown) {
         fontPicker.classList.remove("open");
         if (fontPickerBtn) fontPickerBtn.setAttribute("aria-expanded", "false");
       }
-      saveState(currentState);
+      renderPrefs(currentState);
+      saveState(currentState, { render: false });
     });
   });
 }
@@ -1121,7 +1193,9 @@ const masterWrap = masterToggle ? masterToggle.closest(".toggle") : null;
 if (masterWrap) makeToggleDraggable(masterWrap);
 
 masterToggle.addEventListener("change", () => {
-  saveState(getStateFromUI());
+  const next = getStateFromUI();
+  syncMasterLockUI(next.masterEnabled !== false);
+  saveState(next, { render: false });
 });
 
 function openDashboard() {
@@ -1147,13 +1221,411 @@ if (dashboardLink) {
 if (rateLink) rateLink.href = REVIEW_URL;
 if (rateLabelLink) rateLabelLink.href = REVIEW_URL;
 if (reportLink) reportLink.href = REPORT_URL;
-if (versionBadge) versionBadge.textContent = "v" + VERSION;
+updateVersionBadge();
 
-/* ---------- Interactive 5-Star Rating Widget ---------- */
-function applyRateQuietState(rated, muted) {
+/* ---------- Interactive 5-Star Rating Widget + Faceless Pixar Mascot & Footer Patrol ---------- */
+const STAR_REST = [11.23,4.71,11.74,3.75,12.26,3.75,12.77,4.71,13.24,5.6,13.71,6.5,14.18,7.39,14.62,8.24,15.34,8.76,16.28,8.92,17.28,9.09,18.27,9.26,19.27,9.43,20.34,9.62,20.5,10.11,19.74,10.89,19.04,11.61,18.33,12.34,17.63,13.06,16.96,13.75,16.68,14.59,16.82,15.53,16.97,16.53,17.11,17.53,17.26,18.53,17.41,19.61,16.99,19.92,16.02,19.43,15.11,18.99,14.21,18.54,13.3,18.09,12.44,17.67,11.56,17.67,10.7,18.09,9.79,18.54,8.89,18.99,7.98,19.43,7.01,19.92,6.59,19.61,6.74,18.53,6.89,17.53,7.03,16.53,7.18,15.53,7.32,14.59,7.04,13.75,6.37,13.06,5.69,12.36,5.01,11.66,4.33,10.96,3.52,10.14,3.69,9.61,4.83,9.42,5.8,9.25,6.76,9.09,7.72,8.92,8.66,8.76,9.38,8.24,9.82,7.39,10.29,6.5,10.76,5.6,11.23,4.71];
+const STAR_DELTAS_UP = [[78,-0.02],[80,-0.04],[81,-0.04],[82,-0.04],[83,-0.08],[84,-0.06],[85,-0.11],[86,-0.08],[87,-0.12],[89,-0.19],[90,0.16],[91,-0.31],[92,0.23],[93,-0.57],[94,0.3],[95,-0.84],[96,0.37],[97,-1.11],[98,0.57],[99,-1.26],[100,0.67],[101,-1.19],[102,0.69],[103,-0.92],[104,0.41],[105,-0.7],[106,0.15],[107,-0.49],[108,-0.12],[109,-0.27],[110,-0.1],[111,-0.04],[112,-0.1],[113,0.08],[114,-0.09],[115,0.09],[116,-0.06],[117,0.05],[118,-0.03],[119,0.03]];
+const STAR_DELTAS_DOWN = [[80,0.01],[81,0.02],[82,0.02],[83,0.04],[84,0.02],[85,0.05],[86,0.03],[87,0.05],[89,0.08],[90,-0.05],[91,0.15],[92,-0.05],[93,0.27],[94,-0.06],[95,0.4],[96,-0.06],[97,0.52],[98,-0.13],[99,0.59],[100,-0.18],[101,0.58],[102,-0.2],[103,0.46],[104,-0.12],[105,0.35],[106,-0.02],[107,0.22],[108,0.07],[109,0.1],[110,0.06],[112,0.04],[113,-0.04],[114,0.04],[115,-0.03],[116,0.03],[117,-0.03],[118,0.02]];
+const STAR_CAN_ROAM = true;
+const starCoordsBuf = STAR_REST.slice();
+
+let starRaf = 0;
+let starMode = "idle"; // "idle" | "backflip" | "hopWave" | "roam"
+let starMoveStart = 0;
+let starHoverCount = 0;
+let starLastArmW = NaN;
+let starGreetTimer = null;
+let starIdleRoamTimer = null;
+let starAutoRoamCount = 0;
+let starUserInteracted = false;
+let starResumeTimer = null;
+
+// Roam state (popup footer runway patrol)
+let starRoamPhase = "outbound"; // "outbound" | "pauseFlip" | "returnHome"
+let starRoamPhaseStart = 0;
+let starRoamStartTs = 0;
+let starRoamDir = -1;
+let starRoamDist = 0;
+let starRoamFromX = 0;
+let starRoamReturnDur = 1300;
+let starRoamOutboundDur = 1450;
+let starRoamX = 0;
+let starRoamBraked = false;
+let starCatchHopStart = 0;
+let starTriggeredFromHover = false;
+
+function prefersReducedMotion() {
+  return typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function easeInOutCubic(t) {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+
+function easeInOutSine(t) {
+  return -(Math.cos(Math.PI * t) - 1) / 2;
+}
+
+function buildStarPathD(w) {
+  for (let i = 0; i < STAR_REST.length; i++) starCoordsBuf[i] = STAR_REST[i];
+  if (w > 0.0005) {
+    for (let k = 0; k < STAR_DELTAS_UP.length; k++) {
+      starCoordsBuf[STAR_DELTAS_UP[k][0]] += STAR_DELTAS_UP[k][1] * w;
+    }
+  } else if (w < -0.0005) {
+    const s = -w / 0.44;
+    for (let k = 0; k < STAR_DELTAS_DOWN.length; k++) {
+      starCoordsBuf[STAR_DELTAS_DOWN[k][0]] += STAR_DELTAS_DOWN[k][1] * s;
+    }
+  }
+  let d = `M${starCoordsBuf[0].toFixed(2)} ${starCoordsBuf[1].toFixed(2)}`;
+  for (let i = 2; i < starCoordsBuf.length; i += 6) {
+    d += `C${starCoordsBuf[i].toFixed(2)} ${starCoordsBuf[i + 1].toFixed(2)} ${starCoordsBuf[i + 2].toFixed(2)} ${starCoordsBuf[i + 3].toFixed(2)} ${starCoordsBuf[i + 4].toFixed(2)} ${starCoordsBuf[i + 5].toFixed(2)}`;
+  }
+  return d + "Z";
+}
+
+function renderStarFrame(xPx, yVb, rotDeg, sx, sy, armW, shadowAlpha) {
+  if (!rateWrap || !rateLink) return;
+  const morphEl = rateWrap.querySelector(".rc-star-morph");
+  const bodyEl = rateWrap.querySelector(".rc-star-body");
+  const shadowEl = rateWrap.querySelector(".rc-star-shadow");
+  if (!morphEl || !bodyEl) return;
+
+  rateLink.style.transform = Math.abs(xPx) > 0.05 ? `translate3d(${xPx.toFixed(2)}px, 0, 0)` : "";
+
+  const clampedW = Math.abs(armW) < 0.002 ? 0 : Math.round(armW * 1000) / 1000;
+  if (clampedW !== starLastArmW) {
+    starLastArmW = clampedW;
+    morphEl.setAttribute("d", buildStarPathD(clampedW));
+  }
+
+  const isRest =
+    Math.abs(yVb) < 0.01 &&
+    Math.abs(rotDeg) < 0.05 &&
+    Math.abs(sx - 1) < 0.002 &&
+    Math.abs(sy - 1) < 0.002;
+  bodyEl.setAttribute(
+    "transform",
+    isRest
+      ? ""
+      : `translate(0 ${yVb.toFixed(2)}) translate(12 20.5) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) translate(-12 -20.5) rotate(${rotDeg.toFixed(2)} 12 12.6)`
+  );
+
+  if (shadowEl) {
+    if (shadowAlpha <= 0.005) {
+      shadowEl.setAttribute("opacity", "0");
+    } else {
+      const s = 1 / (1 + Math.max(0, -yVb) * 0.085);
+      shadowEl.setAttribute("rx", (5.2 * s).toFixed(2));
+      shadowEl.setAttribute("opacity", (shadowAlpha * s).toFixed(3));
+    }
+  }
+}
+
+function sampleBackflip(p) {
+  if (p < 0.15) {
+    const k = p / 0.15;
+    const ease = k * k;
+    return {
+      yVb: 0.8 * ease,
+      rotDeg: 14 * ease,
+      sx: 1 + 0.2 * ease,
+      sy: 1 - 0.22 * ease,
+      armW: -0.35 * ease,
+      shadow: 0.22 * ease,
+    };
+  }
+  if (p < 0.72) {
+    const u = (p - 0.15) / 0.57;
+    const arc = Math.sin(u * Math.PI);
+    const stretch = Math.max(0, Math.abs(Math.cos(u * Math.PI))) * 0.14;
+    return {
+      yVb: -9.2 * 4 * u * (1 - u),
+      rotDeg: 14 - 374 * easeInOutCubic(u),
+      sx: 1 - stretch * 0.85,
+      sy: 1 + stretch,
+      armW: 0.45 * arc,
+      shadow: 0.26,
+    };
+  }
+  const v = (p - 0.72) / 0.28;
+  const imp = Math.sin(v * Math.PI * 1.5) * Math.exp(-3.2 * v);
+  return {
+    yVb: 0,
+    rotDeg: 0,
+    sx: 1 + 0.22 * imp,
+    sy: 1 - 0.19 * imp,
+    armW: 0,
+    shadow: 0.22 * (1 - v),
+  };
+}
+
+function sampleHopWave(p) {
+  // Two bouncy celebratory hops with volume-preserving squash-stretch + subtle arm wave
+  let yVb = 0;
+  let sx = 1;
+  let sy = 1;
+  let shadow = 0.18 * Math.sin(p * Math.PI);
+  if (p < 0.11) {
+    const k = p / 0.11;
+    sx = 1 + 0.14 * k;
+    sy = 1 - 0.14 * k;
+    yVb = 0.5 * k;
+  } else if (p < 0.46) {
+    const u = (p - 0.11) / 0.35;
+    yVb = -4.8 * 4 * u * (1 - u);
+    const sq = Math.sin(u * Math.PI);
+    sx = 1 - 0.08 * sq;
+    sy = 1 + 0.1 * sq;
+    shadow = 0.24;
+  } else if (p < 0.56) {
+    const k = Math.sin(((p - 0.46) / 0.1) * Math.PI);
+    sx = 1 + 0.15 * k;
+    sy = 1 - 0.14 * k;
+    shadow = 0.22;
+  } else if (p < 0.84) {
+    const u = (p - 0.56) / 0.28;
+    yVb = -3.2 * 4 * u * (1 - u);
+    const sq = Math.sin(u * Math.PI);
+    sx = 1 - 0.06 * sq;
+    sy = 1 + 0.08 * sq;
+    shadow = 0.2;
+  } else {
+    const v = (p - 0.84) / 0.16;
+    const imp = Math.sin(v * Math.PI * 1.3) * Math.exp(-3 * v);
+    sx = 1 + 0.12 * imp;
+    sy = 1 - 0.1 * imp;
+    shadow = 0.18 * (1 - v);
+  }
+  const env = Math.sin(p * Math.PI);
+  const wave = Math.sin(p * Math.PI * 3);
+  const rotDeg = 3.8 * wave * env + (p < 0.11 ? -2.5 * (p / 0.11) : 0);
+  const armW = (wave >= 0 ? wave : wave * 0.4) * env;
+  return { yVb, rotDeg, sx, sy, armW, shadow };
+}
+
+function clearStarTimers() {
+  if (starGreetTimer) { clearTimeout(starGreetTimer); starGreetTimer = null; }
+  if (starIdleRoamTimer) { clearTimeout(starIdleRoamTimer); starIdleRoamTimer = null; }
+  if (starResumeTimer) { clearTimeout(starResumeTimer); starResumeTimer = null; }
+}
+
+function stopStarHard() {
+  clearStarTimers();
+  if (starRaf) { cancelAnimationFrame(starRaf); starRaf = 0; }
+  starMode = "idle";
+  starRoamX = 0;
+  starRoamBraked = false;
+  starTriggeredFromHover = false;
+  starLastArmW = NaN;
+  if (rateWrap) {
+    rateWrap.classList.remove("is-star-roaming", "is-star-caught");
+  }
+  renderStarFrame(0, 0, 0, 1, 1, 0, 0);
+}
+
+function startStarMove(mode, opts = {}) {
+  if (!rateWrap || !rateWrap.classList.contains("is-rated")) return;
+  if (prefersReducedMotion()) return;
+  if (starResumeTimer) { clearTimeout(starResumeTimer); starResumeTimer = null; }
+
+  let nextMode = mode;
+  if (nextMode === "roam") {
+    if (!STAR_CAN_ROAM) {
+      nextMode = "backflip";
+    } else {
+      const zeroEl = document.querySelector(".zero-badge");
+      const zeroRect = zeroEl ? zeroEl.getBoundingClientRect() : null;
+      const dockRect = rateWrap.getBoundingClientRect();
+      const isRtl = document.documentElement.dir === "rtl";
+      const free = zeroRect
+        ? (isRtl ? zeroRect.left - dockRect.right - 22 : dockRect.left - zeroRect.right - 22)
+        : 0;
+      if (!zeroRect || free < 65) {
+        nextMode = "backflip";
+      } else {
+        starRoamDir = isRtl ? 1 : -1;
+        starRoamDist = Math.min(free * 0.72, 175);
+        starRoamOutboundDur = Math.max(1050, Math.round(1450 * (starRoamDist / 160)));
+        starRoamReturnDur = Math.max(950, Math.round(1300 * (starRoamDist / 160)));
+        starRoamPhase = "outbound";
+        starRoamPhaseStart = performance.now();
+        starRoamStartTs = starRoamPhaseStart;
+        starRoamFromX = 0;
+        starRoamX = 0;
+        starRoamBraked = false;
+        starTriggeredFromHover = Boolean(opts.fromHover);
+        rateWrap.classList.add("is-star-roaming");
+        rateWrap.classList.remove("is-star-caught");
+      }
+    }
+  } else {
+    rateWrap.classList.remove("is-star-roaming", "is-star-caught");
+    starRoamX = 0;
+    starRoamBraked = false;
+  }
+
+  starMode = nextMode;
+  starMoveStart = performance.now();
+  if (!starRaf) starRaf = requestAnimationFrame(tickStarLoop);
+}
+
+function tickStarLoop(now) {
+  if (!rateWrap || !rateWrap.classList.contains("is-rated") || starMode === "idle") {
+    stopStarHard();
+    return;
+  }
+
+  if (starMode === "backflip") {
+    const p = Math.min(1, (now - starMoveStart) / 680);
+    const f = sampleBackflip(p);
+    renderStarFrame(0, f.yVb, f.rotDeg, f.sx, f.sy, f.armW, f.shadow);
+    if (p >= 1) {
+      starMode = "idle";
+      starRaf = 0;
+      renderStarFrame(0, 0, 0, 1, 1, 0, 0);
+      return;
+    }
+  } else if (starMode === "hopWave") {
+    const p = Math.min(1, (now - starMoveStart) / 780);
+    const f = sampleHopWave(p);
+    renderStarFrame(0, f.yVb, f.rotDeg, f.sx, f.sy, f.armW, f.shadow);
+    if (p >= 1) {
+      starMode = "idle";
+      starRaf = 0;
+      renderStarFrame(0, 0, 0, 1, 1, 0, 0);
+      return;
+    }
+  } else if (starMode === "roam") {
+    if (starRoamBraked) {
+      const cp = Math.min(1, (now - starCatchHopStart) / 380);
+      let yVb = 0, sx = 1, sy = 1, armW = 0, shadow = 0.2;
+      if (cp < 0.72) {
+        const u = cp / 0.72;
+        yVb = -4.0 * 4 * u * (1 - u);
+        const sq = Math.sin(u * Math.PI);
+        sx = 1 - 0.08 * sq;
+        sy = 1 + 0.1 * sq;
+        armW = 0.75 * sq;
+      } else {
+        const v = (cp - 0.72) / 0.28;
+        const imp = Math.sin(v * Math.PI * 1.4) * Math.exp(-3 * v);
+        sx = 1 + 0.14 * imp;
+        sy = 1 - 0.12 * imp;
+      }
+      renderStarFrame(starRoamX, yVb, 0, sx, sy, armW, shadow);
+      if (cp >= 1) {
+        // Stay completely stationary under the cursor with 0 CPU until pointerleave
+        starRaf = 0;
+        renderStarFrame(starRoamX, 0, 0, 1, 1, 0, 0.18);
+        return;
+      }
+    } else if (starRoamPhase === "outbound") {
+      const p = Math.min(1, (now - starRoamPhaseStart) / starRoamOutboundDur);
+      const eased = easeInOutSine(p);
+      starRoamX = starRoamDir * starRoamDist * eased;
+      const steps = Math.max(4, Math.round(starRoamDist / 24));
+      const stepPhase = p * steps * Math.PI;
+      const stepAbs = Math.abs(Math.sin(stepPhase));
+      const squash = Math.pow(1 - stepAbs, 3) * 0.1;
+      renderStarFrame(
+        starRoamX,
+        -2.8 * stepAbs,
+        12 * Math.sin(stepPhase) * -starRoamDir,
+        1 + squash,
+        1 - squash * 0.85,
+        0.25 * Math.sin(stepPhase),
+        0.22
+      );
+      if (p >= 1) {
+        starRoamPhase = "pauseFlip";
+        starRoamPhaseStart = now;
+      }
+    } else if (starRoamPhase === "pauseFlip") {
+      const elapsed = now - starRoamPhaseStart;
+      if (elapsed < 180) {
+        renderStarFrame(starRoamX, 0, 0, 1, 1, 0, 0.16);
+      } else {
+        const fp = Math.min(1, (elapsed - 180) / 670);
+        const f = sampleBackflip(fp);
+        renderStarFrame(starRoamX, f.yVb, f.rotDeg, f.sx, f.sy, f.armW, f.shadow);
+        if (fp >= 1) {
+          starRoamPhase = "returnHome";
+          starRoamPhaseStart = now;
+          starRoamFromX = starRoamX;
+        }
+      }
+    } else if (starRoamPhase === "returnHome") {
+      const p = Math.min(1, (now - starRoamPhaseStart) / starRoamReturnDur);
+      const eased = easeInOutSine(p);
+      starRoamX = starRoamFromX * (1 - eased);
+      const steps = Math.max(3, Math.round(Math.abs(starRoamFromX) / 24));
+      const stepPhase = p * steps * Math.PI;
+      const stepAbs = Math.abs(Math.sin(stepPhase));
+      const env = p > 0.86 ? (1 - p) / 0.14 : 1;
+      const squash = Math.pow(1 - stepAbs, 3) * 0.09 * env;
+      renderStarFrame(
+        starRoamX,
+        -2.6 * stepAbs * env,
+        11 * Math.sin(stepPhase) * starRoamDir * env,
+        1 + squash,
+        1 - squash * 0.85,
+        0.22 * Math.sin(stepPhase) * env,
+        0.2 * env
+      );
+      if (p >= 1) {
+        stopStarHard();
+        if (!starUserInteracted && starAutoRoamCount < 2) {
+          scheduleIdleRoamOnce(12000);
+        }
+        return;
+      }
+    }
+  }
+
+  starRaf = requestAnimationFrame(tickStarLoop);
+}
+
+function scheduleIdleRoamOnce(delayMs = 1500) {
+  if (!STAR_CAN_ROAM || starAutoRoamCount >= 2 || starUserInteracted || prefersReducedMotion()) return;
+  if (starIdleRoamTimer) clearTimeout(starIdleRoamTimer);
+  starIdleRoamTimer = setTimeout(() => {
+    starIdleRoamTimer = null;
+    if (starAutoRoamCount >= 2 || starUserInteracted || prefersReducedMotion()) return;
+    if (!rateWrap || !rateWrap.classList.contains("is-rated")) return;
+    if (starMode !== "idle") return;
+    starAutoRoamCount++;
+    startStarMove("roam", { fromHover: false });
+  }, delayMs);
+}
+
+function applyRateQuietState(rated, muted, opts = {}) {
   if (!rateWrap) return;
+  const wasRated = rateWrap.classList.contains("is-rated");
+  const isRated = Boolean(rated);
   rateWrap.classList.toggle("is-quiet", Boolean(rated || muted));
-  rateWrap.classList.toggle("is-rated", Boolean(rated));
+  rateWrap.classList.toggle("is-rated", isRated);
+  if (rated || muted) {
+    rateWrap.querySelectorAll(".rate-star-item.is-hovered").forEach((el) => el.classList.remove("is-hovered"));
+  }
+  if (!isRated) {
+    starAutoRoamCount = 0;
+    starUserInteracted = false;
+    stopStarHard();
+    return;
+  }
+  if (opts.wave) {
+    if (starGreetTimer) clearTimeout(starGreetTimer);
+    starGreetTimer = setTimeout(() => {
+      starGreetTimer = null;
+      startStarMove("backflip");
+    }, typeof opts.delayMs === "number" ? opts.delayMs : 80);
+  } else if (!wasRated) {
+    // Stay calm on quick opens; stroll automatically after 1.5s if user stays in popup
+    scheduleIdleRoamOnce(1500);
+  }
 }
 
 function initRateWidget() {
@@ -1161,6 +1633,10 @@ function initRateWidget() {
   const starLinks = [...rateStars.querySelectorAll(".rate-star-item")];
 
   const lightUpTo = (count, hoveredIndex = 0) => {
+    if (rateWrap.classList.contains("is-quiet")) {
+      starLinks.forEach((el) => el.classList.remove("is-hovered"));
+      return;
+    }
     starLinks.forEach((el, idx) => {
       const num = idx + 1;
       el.classList.toggle("is-lit", num <= count);
@@ -1174,18 +1650,74 @@ function initRateWidget() {
     const val = Number(starEl.dataset.star) || 5;
     starEl.href = REVIEW_URL;
     starEl.addEventListener("mouseenter", () => {
+      if (rateWrap.classList.contains("is-quiet")) return;
       lightUpTo(val, val);
     });
     starEl.addEventListener("focus", () => {
+      if (rateWrap.classList.contains("is-quiet")) return;
       lightUpTo(val, val);
     });
     starEl.addEventListener("click", () => {
-      applyRateQuietState(true, false);
+      applyRateQuietState(true, false, { wave: true, delayMs: 60 });
       if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.local) {
         chrome.storage.local.set({ rcRated: true });
       }
     });
   });
+
+  if (rateLink) {
+    const onEnterOrFocus = () => {
+      if (!rateWrap.classList.contains("is-rated")) return;
+      starUserInteracted = true;
+      if (starIdleRoamTimer) { clearTimeout(starIdleRoamTimer); starIdleRoamTimer = null; }
+      if (starResumeTimer) { clearTimeout(starResumeTimer); starResumeTimer = null; }
+
+      if (starMode === "roam") {
+        const elapsedSinceStart = performance.now() - starRoamStartTs;
+        // Grace period so hover #3 launching roam doesn't immediately brake while cursor sits at dock
+        if (starTriggeredFromHover && elapsedSinceStart < 380 && Math.abs(starRoamX) < 14) {
+          return;
+        }
+        if (!starRoamBraked) {
+          starRoamBraked = true;
+          starCatchHopStart = performance.now();
+          rateWrap.classList.add("is-star-caught");
+          if (!starRaf) starRaf = requestAnimationFrame(tickStarLoop);
+        }
+        return;
+      }
+
+      if (starMode === "idle") {
+        starHoverCount++;
+        const pick = starHoverCount % 3;
+        if (pick === 1) startStarMove("backflip");
+        else if (pick === 2) startStarMove("hopWave");
+        else startStarMove("roam", { fromHover: true });
+      }
+    };
+    const onLeaveOrBlur = () => {
+      if (!rateWrap.classList.contains("is-rated")) return;
+      if (starMode === "roam" && starRoamBraked) {
+        if (document.activeElement === rateLink) return;
+        if (starResumeTimer) clearTimeout(starResumeTimer);
+        starResumeTimer = setTimeout(() => {
+          starResumeTimer = null;
+          if (starMode !== "roam" || !starRoamBraked) return;
+          starRoamBraked = false;
+          rateWrap.classList.remove("is-star-caught");
+          starRoamPhase = "returnHome";
+          starRoamPhaseStart = performance.now();
+          starRoamFromX = starRoamX;
+          starRoamReturnDur = Math.max(450, Math.round(1300 * (Math.abs(starRoamFromX) / 160)));
+          if (!starRaf) starRaf = requestAnimationFrame(tickStarLoop);
+        }, 260);
+      }
+    };
+    rateLink.addEventListener("pointerenter", onEnterOrFocus);
+    rateLink.addEventListener("focus", onEnterOrFocus);
+    rateLink.addEventListener("pointerleave", onLeaveOrBlur);
+    rateLink.addEventListener("blur", onLeaveOrBlur);
+  }
 
   rateStars.addEventListener("mouseleave", () => {
     lightUpTo(5, 0);
@@ -1193,7 +1725,7 @@ function initRateWidget() {
 
   if (rateLabelLink) {
     rateLabelLink.addEventListener("click", () => {
-      applyRateQuietState(true, false);
+      applyRateQuietState(true, false, { wave: true, delayMs: 60 });
       if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.local) {
         chrome.storage.local.set({ rcRated: true });
       }
@@ -1228,7 +1760,7 @@ function initBoot() {
           currentState.sites[s.host] = true;
         }
       });
-      applyRateQuietState(Boolean(data.rcRated), Boolean(data.rcRateMuted));
+      applyRateQuietState(Boolean(data.rcRated), Boolean(data.rcRateMuted), { delayMs: 220 });
       applyTheme(currentState.theme || "auto");
       lang = resolveLang(currentState.lang || "auto");
       t = I18N[lang];
@@ -1260,6 +1792,7 @@ if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.onChanged)
       if (currentState) renderPrefs(currentState);
     }
     if (changes.state && changes.state.newValue) {
+      if (selfWriteCount > 0) return;
       currentState = changes.state.newValue;
       renderPrefs(currentState);
     }

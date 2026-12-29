@@ -17,14 +17,14 @@ source code is open under the MIT license.
 - **Minimal, transparent permissions:**
   - `storage`: stores your preferences (`font`, `fontSize`, `lineHeight`, `fontWeight`, `dirMode`, `theme`, `lang`, per-site toggles, and optional user-uploaded local font data) strictly on your device.
   - `activeTab`: lets the popup detect which supported site you're currently viewing, so it can show a live/paused status indicator. No conversation content is read for this.
-  - `scripting` & `optional_host_permissions`: enables RustChin to inject its RTL engine on opt-in AI/web platforms (such as Mistral, Lovable, Telegram Web, Miniapps.ai, PocketBot, Sybil, Venice AI, Free.ai, Hark, X, etc.) and Gemini's sandboxed interactive chart/widget frames (`https://*.scf.usercontent.goog/*`) **only** after you explicitly grant permission in the popup, keeping updates seamless for existing users without requesting broad access.
+  - `scripting` & `optional_host_permissions`: enables RustChin to inject its RTL engine on opt-in AI/web platforms (such as Mistral, Lovable, Telegram Web, Miniapps.ai, PocketBot, Sybil, Venice AI, Free.ai, Hark, X, Proton Lumo, ChatPDF, LinkedIn, DeepL, Cerebras, GitHub, Google Search, Gmail, YouTube, etc.) and Gemini's sandboxed interactive chart/widget frames (`https://*.scf.usercontent.goog/*`) **only** after you explicitly grant permission in the popup, keeping updates seamless for existing users without requesting broad access.
 - **Fully auditable.** Every line of code is public.
 
 ## What RustChin does
 
 RustChin fixes right-to-left (RTL) text rendering and applies high-quality
 Persian variable fonts (Estedad, Vazirmatn, Dastkhat, Sahel, Arad, Mikhak, or
-user-selected local font files) on supported AI chat websites. To do this it:
+user-selected local font files) on supported AI chat and web platforms. To do this it:
 
 1. **Reads the text of message elements in the page** (locally, in your
    browser) to decide whether each paragraph should be right- or
@@ -57,7 +57,7 @@ user-selected local font files) on supported AI chat websites. To do this it:
 |---|---|
 | `storage` | Remember your master on/off toggle, per-site toggles, typography settings, optional local font file, theme, and language preference locally. |
 | `activeTab` | When you open the popup, lets RustChin detect which supported site you're on so the UI can show whether the engine is live or paused on that tab (or pre-fill the domain if you click "Request Site"). No conversation content is read. |
-| `scripting` | Dynamically injects `core/engine.js` and the matching `sites/<id>.js` script on optional AI platforms after you click to grant permission. |
+| `scripting` | Dynamically injects `core/engine.js` and the matching `sites/<id>.js` script on optional AI and web platforms after you click to grant permission. |
 | `optional_host_permissions` | Lists optional opt-in AI/web platforms and Gemini chart widget frames (`*.scf.usercontent.goog`) so RustChin never requests blanket access to websites and only runs on sites you explicitly enable. |
 
 The extension does **not** request `tabs`, `history`, `cookies`,
