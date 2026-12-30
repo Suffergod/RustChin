@@ -72,22 +72,21 @@
 
 ---
 
-## تصاویر رابط کاربری و امکانات
+## رابط کاربری
 
 <p align="center">
-  <img src="screenshots/popup-ui.jpg" alt="رابط کاربری پاپ‌آپ راست‌چین و تنظیمات سریع بیش از ۵۰ پلتفرم" width="100%">
+  <img src="screenshots/popup-dark.png" alt="پاپ‌آپ راست‌چین در تم تیره" width="49%">
+  &nbsp;
+  <img src="screenshots/popup-fonts.png" alt="انتخاب فونت فارسی و فونت دلخواه در تم روشن" width="49%">
 </p>
 
-<table>
-  <tr>
-    <th align="center" width="50%">۶ فونت متغیر فارسی + آپلود فونت دلخواه</th>
-    <th align="center" width="50%">فونت فارسی در نمودارها و ویجت‌های تعاملی جمنای</th>
-  </tr>
-  <tr>
-    <td align="center"><img src="screenshots/fonts-showcase.jpg" alt="۶ فونت متغیر فارسی و آپلود فونت دلخواه در راست‌چین" width="100%"></td>
-    <td align="center"><img src="screenshots/gemini-charts.jpg" alt="پشتیبانی از فونت فارسی در نمودارها و ویجت‌های تعاملی جمنای" width="100%"></td>
-  </tr>
-</table>
+<p align="center">
+  <img src="screenshots/studio.png" alt="استودیو تایپوگرافی و تنظیمات پیشرفته راست‌چین" width="100%">
+</p>
+
+<p align="center">
+  <img src="screenshots/gemini-chart.png" alt="فونت فارسی در نمودارها و ویجت‌های تعاملی جمنای" width="100%">
+</p>
 
 ---
 
@@ -650,7 +649,7 @@ RustChin/
 ├── icons/                     # Official brand vectors & bespoke RustChin UI icons
 ├── popup/                     # Quick action popover with drag-toggles
 ├── options/                   # Full settings studio & typography sandbox
-├── screenshots/               # Showcase banner, UI slides & before/after comparisons
+├── screenshots/               # Banner, real UI screenshots & before/after comparisons
 ├── scripts/                   # Extension packaging script
 ├── background.js              # Extension service worker (MV3)
 └── manifest.json              # Extension manifest specifications
