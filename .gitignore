@@ -20,6 +20,10 @@ screenshots/*.png
 !screenshots/before.png
 !screenshots/after.png
 !screenshots/banner.png
+!screenshots/popup-dark.png
+!screenshots/popup-fonts.png
+!screenshots/studio.png
+!screenshots/gemini-chart.png
 
 # Dependencies
 node_modules/
