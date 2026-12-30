@@ -135,6 +135,12 @@ const I18N = {
     zeroDataTitle: "RustChin never reads, stores, or transmits your conversations.",
     reloadHint: "Reload this tab to activate RustChin on it.",
     pausedOnSite: "Paused here",
+    uploadCustomFont: "Upload custom font",
+    scopePersian: "Persian",
+    scopeAll: "All text",
+    changeCustomFontTitle: "Change or remove font in Studio",
+    scopePersianTitle: "Apply custom font to Persian characters only",
+    scopeAllTitle: "Apply custom font to both Persian and English text",
     dir: "ltr",
   },
   fa: {
@@ -183,6 +189,12 @@ const I18N = {
     reportTitle: "ارسال انتقاد و پیشنهاد",
     reloadHint: "برای فعال‌سازی راست‌چین، این تب رو رفرش کن.",
     pausedOnSite: "متوقف در این سایت",
+    uploadCustomFont: "آپلود فونت دلخواه",
+    scopePersian: "فقط فارسی",
+    scopeAll: "کل متن",
+    changeCustomFontTitle: "تغییر یا حذف فونت در استودیو",
+    scopePersianTitle: "اعمال فونت دلخواه فقط روی حروف فارسی",
+    scopeAllTitle: "اعمال فونت دلخواه روی کل متن فارسی و انگلیسی",
     dir: "rtl",
   },
 };
@@ -212,7 +224,7 @@ const REPORT_URL = "https://rust-chin.ir/feedback";
 function defaultState() {
   const sites = {};
   SITES.forEach((s) => { sites[s.host] = true; });
-  return { masterEnabled: true, sites, theme: "auto", lang: "auto", font: "estedad", fontSize: 15, lineHeight: 1.8, fontWeight: 400, customFont: "", dirMode: "smart" };
+  return { masterEnabled: true, sites, theme: "auto", lang: "auto", font: "estedad", fontSize: 15, lineHeight: 1.8, fontWeight: 400, customFont: "", customFontScope: "persian", dirMode: "smart" };
 }
 
 let currentState = defaultState();
@@ -230,6 +242,7 @@ function getStateFromUI() {
     lineHeight: currentState.lineHeight || 1.8,
     fontWeight: currentState.fontWeight || 400,
     customFont: currentState.customFont || "",
+    customFontScope: currentState.customFontScope === "all" ? "all" : "persian",
     dirMode: currentState.dirMode || "smart",
   };
   sitesList.querySelectorAll("input[data-host]").forEach((cb) => {
@@ -282,6 +295,9 @@ const fontPicker = document.getElementById("fontPicker");
 const fontPickerBtn = document.getElementById("fontPickerBtn");
 const fontPickerCurrent = document.getElementById("fontPickerCurrent");
 const fontDropdown = document.getElementById("fontDropdown");
+const customFontRow = document.getElementById("customFontRow");
+const customScopeSeg = document.getElementById("customScopeSeg");
+const customFontSwapBtn = document.getElementById("customFontSwapBtn");
 const fontDecBtn = document.getElementById("fontDecBtn");
 const fontIncBtn = document.getElementById("fontIncBtn");
 const fontSizeVal = document.getElementById("fontSizeVal");
@@ -692,6 +708,13 @@ function updateVersionBadge() {
   }
 }
 
+function openCustomFontStudio() {
+  if (typeof chrome !== "undefined" && chrome.tabs && chrome.runtime && chrome.runtime.getURL) {
+    chrome.tabs.create({ url: chrome.runtime.getURL("options/options.html#custom-font") });
+    window.close();
+  }
+}
+
 function applyI18n() {
   document.documentElement.lang = lang;
   document.documentElement.dir = t.dir;
@@ -727,6 +750,16 @@ function applyI18n() {
   const alwaysBtn = dirModeSeg ? dirModeSeg.querySelector('[data-value="always"]') : null;
   if (smartBtn) smartBtn.title = t.modeSmartTitle || "";
   if (alwaysBtn) alwaysBtn.title = t.modeAlwaysTitle || "";
+  if (customScopeSeg) {
+    const pBtn = customScopeSeg.querySelector('[data-value="persian"]');
+    const aBtn = customScopeSeg.querySelector('[data-value="all"]');
+    if (pBtn) pBtn.title = t.scopePersianTitle || "";
+    if (aBtn) aBtn.title = t.scopeAllTitle || "";
+  }
+  const customDisplay = document.getElementById("customFontNameDisplay");
+  if (customDisplay && !uploadedCustomFontName && !(currentState && currentState.customFont)) {
+    customDisplay.textContent = t.uploadCustomFont || "";
+  }
   updateVersionBadge();
   if (masterLabel && currentState) updateStatus(currentState);
 }
@@ -747,8 +780,6 @@ function renderPrefs(state) {
     btn.classList.toggle("active", btn.dataset.value === langPref);
   });
 
-  syncAllSegThumbs();
-
   const fontPref = state.font || "estedad";
   const customScope = state.customFontScope === "all" ? "all" : "persian";
   if (lastPopupFontFile && customScope !== lastPopupFontScope) {
@@ -766,21 +797,33 @@ function renderPrefs(state) {
     };
   }
   document.documentElement.style.setProperty("--rc-font", fontData.family || "'Estedad', sans-serif");
-  if (customDisplayName && fontDropdown) {
-    const customOptFa = document.getElementById("customFontNameDisplay");
-    if (customOptFa) {
-      customOptFa.style.fontFamily = uploadedCustomFontName
+  const hasCustom = Boolean(customDisplayName);
+  if (customFontRow) {
+    customFontRow.classList.toggle("is-empty", !hasCustom);
+  }
+  const customDisplay = document.getElementById("customFontNameDisplay");
+  if (customDisplay) {
+    if (hasCustom) {
+      customDisplay.textContent = customDisplayName;
+      customDisplay.style.fontFamily = uploadedCustomFontName
         ? "'RustChinCustomUploaded', 'Estedad', sans-serif"
         : `'${state.customFont}', 'Estedad', sans-serif`;
+    } else {
+      customDisplay.textContent = t.uploadCustomFont || "";
+      customDisplay.style.fontFamily = "";
     }
   }
+  if (customScopeSeg) {
+    customScopeSeg.querySelectorAll(".seg-btn").forEach((btn) => {
+      const active = btn.dataset.value === customScope;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  }
+  syncAllSegThumbs();
   if (fontPickerCurrent) {
     fontPickerCurrent.textContent = fontData.nameFa;
     fontPickerCurrent.className = "font-picker-current " + fontData.cls;
-  }
-  const customDisplay = document.getElementById("customFontNameDisplay");
-  if (customDisplay && customDisplayName) {
-    customDisplay.textContent = customDisplayName;
   }
   if (fontDropdown) {
     fontDropdown.querySelectorAll(".font-option").forEach((opt) => {
@@ -999,15 +1042,16 @@ function syncSegThumb(segEl) {
   const segRect = segEl.getBoundingClientRect();
   const btnRect = activeBtn.getBoundingClientRect();
   if (!btnRect.width) return;
-  thumb.style.width = `${btnRect.width}px`;
-  thumb.style.transform = `translateX(${btnRect.left - segRect.left}px)`;
+  const scaleX = segEl.offsetWidth ? segRect.width / segEl.offsetWidth : 1;
+  thumb.style.width = `${btnRect.width / scaleX}px`;
+  thumb.style.transform = `translateX(${(btnRect.left - segRect.left) / scaleX}px)`;
   if (!segEl.classList.contains("seg-ready")) {
     requestAnimationFrame(() => segEl.classList.add("seg-ready"));
   }
 }
 
 function syncAllSegThumbs() {
-  [themeSeg, dirModeSeg, langSeg].forEach(syncSegThumb);
+  [themeSeg, dirModeSeg, langSeg, customScopeSeg].forEach(syncSegThumb);
 }
 
 function setupSeg(segEl, onPick) {
@@ -1043,11 +1087,15 @@ setupSeg(dirModeSeg, (value) => {
 });
 
 setupSeg(langSeg, (value) => {
+  if (starMode === "roam") stopStarHard();
   currentState.lang = value;
   lang = resolveLang(value);
   t = I18N[lang];
   applyI18n();
   updateSiteLabels();
+  updateFontSizeUI(currentState.fontSize || 15);
+  updateLineHeightUI(currentState.lineHeight || 1.8);
+  updateFontWeightUI(currentState.fontWeight || 400);
   requestAnimationFrame(syncAllSegThumbs);
   saveState(currentState, { render: false, broadcast: false });
 });
@@ -1058,6 +1106,9 @@ if (fontPickerBtn && fontPicker) {
     e.stopPropagation();
     const isOpen = fontPicker.classList.toggle("open");
     fontPickerBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    if (isOpen && customScopeSeg) {
+      requestAnimationFrame(() => syncSegThumb(customScopeSeg));
+    }
   });
 
   document.addEventListener("click", (e) => {
@@ -1075,18 +1126,46 @@ if (fontPickerBtn && fontPicker) {
   });
 }
 
+if (customFontSwapBtn) {
+  customFontSwapBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    openCustomFontStudio();
+  });
+}
+
+if (customScopeSeg) {
+  ensureSegThumb(customScopeSeg);
+  customScopeSeg.querySelectorAll(".seg-btn").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const nextScope = btn.dataset.value === "all" ? "all" : "persian";
+      customScopeSeg.querySelectorAll(".seg-btn").forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      syncSegThumb(customScopeSeg);
+      currentState.customFontScope = nextScope;
+      if (uploadedCustomFontName || currentState.customFont) {
+        currentState.font = "custom";
+      }
+      syncPopupUploadedFont(lastPopupFontFile, nextScope);
+      renderPrefs(currentState);
+      saveState(currentState, { render: false });
+    });
+  });
+}
+
 if (fontDropdown) {
   fontDropdown.querySelectorAll(".font-option").forEach((opt) => {
-    opt.addEventListener("click", () => {
+    opt.addEventListener("click", (e) => {
       const val = opt.dataset.value;
       if (val === "custom") {
-        if (uploadedCustomFontName) {
+        if (e.target.closest(".fc-scope-seg, .fc-swap-btn")) return;
+        if (uploadedCustomFontName || currentState.customFont) {
           currentState.font = "custom";
         } else {
-          if (typeof chrome !== "undefined" && chrome.tabs && chrome.runtime && chrome.runtime.getURL) {
-            chrome.tabs.create({ url: chrome.runtime.getURL("options/options.html#custom-font") });
-            window.close();
-          }
+          openCustomFontStudio();
           return;
         }
       } else {
@@ -1479,6 +1558,13 @@ function tickStarLoop(now) {
   if (!rateWrap || !rateWrap.classList.contains("is-rated") || starMode === "idle") {
     stopStarHard();
     return;
+  }
+  if (starMode === "roam") {
+    const expectedDir = document.documentElement.dir === "rtl" ? 1 : -1;
+    if (starRoamDir !== expectedDir) {
+      stopStarHard();
+      return;
+    }
   }
 
   if (starMode === "backflip") {

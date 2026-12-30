@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.5.4] - 2026-12-30
+
+### Changed
+- **Compact `3×2` Horizontal Font Picker Popover (`popup/popup.html`, `popup/popup.css`, `popup/popup.js`)**: Replaced the tall vertical font dropdown with a balanced `3×2` horizontal grid matching the 3-column popup layout, zero redundant checkmarks on highlighted active tiles, and a jitter-free open transition (`translateY(-4px)` with exact integer icon centering and no redundant `backdrop-filter` or `scale`).
+- **Two-State Custom Font Footer Row**: Dashed upload bar (`آپلود فونت دلخواه ↗` / `Upload custom font ↗`) when no custom font is uploaded; solid selectable card with a live native sliding segmented toggle (`فقط فارسی | کل متن` / `Persian | All text`) and a quick Studio swap button when a custom font is loaded.
+
+### Fixed
+- **Zero Firefox AMO `innerHTML` Warnings (`popup/popup.js`, `options/options.js`)**: Replaced all 4 remaining static `innerHTML` assignments (`updateVersionBadge`, `weightProbeContainer`, and `renderDefaultDemoParagraph`) with safe DOM APIs (`createElement` + `replaceChildren`).
+- **Custom Font Scope Preservation (`popup/popup.js`)**: Added `customFontScope` to `defaultState()` and `getStateFromUI()` so toggling site switches or other controls never resets the selected scope (`persian` vs `all`).
+- **Star Mascot Mid-Stroll Language Switch & Popup Overflow (`popup/popup.js`, `popup/popup.css`)**: Stopped the roaming star mascot cleanly before flipping `dir` on `FA ↔ EN` switches, added a direction guard inside `tickStarLoop`, and added `overflow-x: clip` on `html, body` so transforms can never stretch the popup horizontally.
+- **Live Stepper Digit Localization (`popup/popup.js`)**: Updated font size, line height, and weight stepper numerals immediately when toggling between `فا` and `EN`.
+
 ## [1.5.3] - 2026-12-29
 
 ### Added
