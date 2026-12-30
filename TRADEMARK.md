@@ -23,7 +23,7 @@ The [LICENSE](LICENSE) covers the source code. This document covers names and vi
 
 ## Forks
 
-The [LICENSE](LICENSE) permits you to fork and distribute this code. If you do, you must rename your project, remove every reference to RustChin, and replace the icon. The code is free to use. The identity is not.
+The [LICENSE](LICENSE) (GNU GPL-3.0) permits you to fork and distribute this code under the same GPL-3.0 terms. If you do, you must rename your project, remove every reference to RustChin, and replace the icon. The code is licensed under GPL-3.0. The identity is not.
 
 ## Official source
 

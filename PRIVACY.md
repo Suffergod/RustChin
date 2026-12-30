@@ -5,7 +5,7 @@
 RustChin is built with one overriding principle: **your conversations never
 leave your device, and we never see them.** This page documents exactly what
 the extension does and does not touch, so you can verify it yourself: the
-source code is open under the MIT license.
+source code is open under the GNU GPL-3.0 license.
 
 ## Summary
 

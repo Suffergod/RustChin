@@ -31,7 +31,7 @@
   <img src="https://img.shields.io/badge/version-1.5.4-blue?style=flat-square" alt="Version 1.5.4">
   <img src="https://img.shields.io/badge/platforms-50%2B-0ea5e9?style=flat-square" alt="50+ Supported AI &amp; Web Platforms">
   <img src="https://img.shields.io/badge/manifest-v3-orange?style=flat-square" alt="Manifest V3">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="MIT License"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-green?style=flat-square" alt="GPL-3.0 License"></a>
   <a href="PRIVACY.md"><img src="https://img.shields.io/badge/privacy-zero%20data-brightgreen?style=flat-square" alt="Zero Data"></a>
   <a href="https://www.linkedin.com/in/mahancn/"><img src="https://img.shields.io/badge/🎨_logo-MahanCN-blue?style=flat-square&logo=linkedin&logoColor=white" alt="Logo by MahanCN"></a>
 </p>
@@ -668,13 +668,12 @@ RustChin/
   - **تیم دستیار** برای انتشار فونت متن‌باز دستخط
   - **مصطفی درویشی** برای طراحی فونت مدرن آراد
   - **فلوریان کارستن (Florian Karsten)** برای فونت لاتین Space Grotesk در رابط کاربری
-- **همکاران کد:** از تمامی توسعه‌دهندگان متن‌باز برای گزارش باگ‌ها و پیشنهاد قابلیت‌ها سپاسگزاریم.
 
 ---
 
 ## مجوز
 
-این پروژه تحت پروانه [MIT](LICENSE) به‌صورت آزاد و رایگان در دسترس است. با این حال، نام و نشان افزونه شرط جداگانه دارد: نام «راست‌چین»، لوگو و آیکون آن دارایی اختصاصی سازنده است و استفاده از آن‌ها در هر نسخه دیگری مجاز نیست. جزئیات در [TRADEMARK.md](TRADEMARK.md) آمده است.
+کد این پروژه تحت پروانه [GNU GPL-3.0](LICENSE) به‌صورت آزاد و متن‌باز در دسترس است (فونت‌های داخل پوشه `fonts/` تحت پروانه `SIL OFL 1.1` خود باقی می‌مانند). همچنین نام «راست‌چین»، لوگو و آیکون آن دارایی اختصاصی سازنده است و استفاده از آن‌ها در هر نسخه دیگری مجاز نیست؛ جزئیات در [TRADEMARK.md](TRADEMARK.md) آمده است.
 
 <p align="center">
   توسعه داده شده با ❤️ برای کاربران فارسی‌زبان هوش مصنوعی

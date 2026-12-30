@@ -5,6 +5,7 @@
 ### Changed
 - **Compact `3×2` Horizontal Font Picker Popover (`popup/popup.html`, `popup/popup.css`, `popup/popup.js`)**: Replaced the tall vertical font dropdown with a balanced `3×2` horizontal grid matching the 3-column popup layout, zero redundant checkmarks on highlighted active tiles, and a jitter-free open transition (`translateY(-4px)` with exact integer icon centering and no redundant `backdrop-filter` or `scale`).
 - **Two-State Custom Font Footer Row**: Dashed upload bar (`آپلود فونت دلخواه ↗` / `Upload custom font ↗`) when no custom font is uploaded; solid selectable card with a live native sliding segmented toggle (`فقط فارسی | کل متن` / `Persian | All text`) and a quick Studio swap button when a custom font is loaded.
+- **License Migration to GNU GPL-3.0 (`LICENSE`, `README.md`, `PRIVACY.md`, `TRADEMARK.md`, `options/`)**: Relicensed RustChin source code from MIT to GNU GPL-3.0 (strong copyleft) starting in v1.5.4 while preserving `SIL OFL 1.1` for bundled fonts and exclusive brand protection in `TRADEMARK.md`.
 
 ### Fixed
 - **Zero Firefox AMO `innerHTML` Warnings (`popup/popup.js`, `options/options.js`)**: Replaced all 4 remaining static `innerHTML` assignments (`updateVersionBadge`, `weightProbeContainer`, and `renderDefaultDemoParagraph`) with safe DOM APIs (`createElement` + `replaceChildren`).
