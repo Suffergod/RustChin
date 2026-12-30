@@ -44,7 +44,7 @@
 </p>
 
 <p align="center">
-  <img src="screenshots/banner.png" alt="راست‌چین | RustChin - چیدمان صحیح و راست‌چین‌سازی متون فارسی" width="100%">
+  <img src="screenshots/banner.png" alt="راست‌چین | RustChin - فونت دلخواه و چیدمان صحیح فارسی در بیش از ۵۰ پلتفرم" width="100%">
 </p>
 
 ---
@@ -67,6 +67,25 @@
   <tr>
     <td align="center"><img src="screenshots/before.png" alt="Without RustChin" width="100%"></td>
     <td align="center"><img src="screenshots/after.png" alt="With RustChin" width="100%"></td>
+  </tr>
+</table>
+
+---
+
+## تصاویر رابط کاربری و امکانات
+
+<p align="center">
+  <img src="screenshots/popup-ui.jpg" alt="رابط کاربری پاپ‌آپ راست‌چین و تنظیمات سریع بیش از ۵۰ پلتفرم" width="100%">
+</p>
+
+<table>
+  <tr>
+    <th align="center" width="50%">۶ فونت متغیر فارسی + آپلود فونت دلخواه</th>
+    <th align="center" width="50%">فونت فارسی در نمودارها و ویجت‌های تعاملی جمنای</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshots/fonts-showcase.jpg" alt="۶ فونت متغیر فارسی و آپلود فونت دلخواه در راست‌چین" width="100%"></td>
+    <td align="center"><img src="screenshots/gemini-charts.jpg" alt="پشتیبانی از فونت فارسی در نمودارها و ویجت‌های تعاملی جمنای" width="100%"></td>
   </tr>
 </table>
 
@@ -112,7 +131,7 @@
     </tr>
     <tr>
       <td align="right">🟢 <b>کلیدهای لمسی با هویت رنگی هر پلتفرم</b></td>
-      <td align="right">سوییچ‌های قابل درگ با انیمیشن فنری Apple HIG که هرکدام با رنگ یا گرادیانت اختصاصی برند خود چت‌بات روشن می‌شوند و در پاپ‌آپ فشرده ۳ ستونه (۴۸۸ پیکسل) همراه با لینک مستقیم باز کردن هر سایت قرار دارند.</td>
+      <td align="right">سوییچ‌های قابل درگ با انیمیشن فنری Apple HIG که هرکدام با رنگ یا گرادیانت اختصاصی برند خود چت‌بات روشن می‌شوند و در پاپ‌آپ فشرده ۳ ستونه (۵۲۴ پیکسل) همراه با لینک مستقیم باز کردن هر سایت قرار دارند.</td>
     </tr>
     <tr>
       <td align="right">✨ <b>رابط کاربری تایپوگرافیک و دکمه پیشنهاد سایت</b></td>
@@ -631,7 +650,7 @@ RustChin/
 ├── icons/                     # Official brand vectors & bespoke RustChin UI icons
 ├── popup/                     # Quick action popover with drag-toggles
 ├── options/                   # Full settings studio & typography sandbox
-├── screenshots/               # Showcase banner & before/after comparisons
+├── screenshots/               # Showcase banner, UI slides & before/after comparisons
 ├── scripts/                   # Extension packaging script
 ├── background.js              # Extension service worker (MV3)
 └── manifest.json              # Extension manifest specifications
