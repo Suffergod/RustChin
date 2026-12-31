@@ -104,23 +104,47 @@ RustChin.start({
       font-family: var(--rc-font) !important;
     }
 
-    /* Gentle readable line-height on Persian Markdown prose (never override heading sizes) */
+    /* Readable font-size, weight & line-height on Persian Markdown prose (never override heading sizes) */
     .markdown-body p.rc-done[dir="rtl"],
     .markdown-body li.rc-done[dir="rtl"],
     .markdown-body blockquote.rc-done[dir="rtl"] {
+      font-size: var(--rc-font-size) !important;
       line-height: calc(var(--rc-line-height) * 0.96) !important;
+      font-weight: var(--rc-font-weight, 400) !important;
     }
 
-    .bidi-scope [dir="rtl"],
-    .rc-done[dir="rtl"] {
+    .bidi-scope [dir="rtl"]:not([align="center"]):not([data-rc-align="center"]),
+    .rc-done[dir="rtl"]:not([align="center"]):not([data-rc-align="center"]) {
       direction: rtl !important;
       text-align: right !important;
     }
 
-    .markdown-body .markdown-heading:has([dir="rtl"]) {
+    .bidi-scope [dir="rtl"][align="center"],
+    .rc-done[dir="rtl"][align="center"],
+    .bidi-scope [dir="rtl"][data-rc-align="center"],
+    .rc-done[dir="rtl"][data-rc-align="center"],
+    .markdown-body div[align="center"] [dir="rtl"],
+    .markdown-body p[align="center"][dir="rtl"] {
+      direction: rtl !important;
+      text-align: center !important;
+    }
+
+    .markdown-body .markdown-heading:has([dir="rtl"]:not([align="center"]):not([data-rc-align="center"])) {
       direction: rtl !important;
       text-align: right !important;
       justify-content: flex-start !important;
+    }
+
+    .markdown-body .markdown-heading:has([dir="rtl"][align="center"]),
+    .markdown-body .markdown-heading:has([dir="rtl"][data-rc-align="center"]) {
+      direction: rtl !important;
+      text-align: center !important;
+      justify-content: center !important;
+    }
+    .markdown-body .markdown-heading:has([dir="ltr"][align="center"]),
+    .markdown-body .markdown-heading:has([dir="ltr"][data-rc-align="center"]) {
+      text-align: center !important;
+      justify-content: center !important;
     }
 
     .markdown-body ol[dir="rtl"] {
@@ -163,10 +187,10 @@ RustChin.start({
       direction: rtl !important;
       text-align: right !important;
     }
-    .markdown-body table[dir="rtl"] th:not([align="center"]):not([align="left"]),
-    .markdown-body table[dir="rtl"] td:not([align="center"]):not([align="left"]),
-    .markdown-body table:has([dir="rtl"]) th:not([align="center"]):not([align="left"]),
-    .markdown-body table:has([dir="rtl"]) td:not([align="center"]):not([align="left"]) {
+    .markdown-body table[dir="rtl"] th:not([align="center"]):not([data-rc-align="center"]):not([align="left"]),
+    .markdown-body table[dir="rtl"] td:not([align="center"]):not([data-rc-align="center"]):not([align="left"]),
+    .markdown-body table:has([dir="rtl"]) th:not([align="center"]):not([data-rc-align="center"]):not([align="left"]),
+    .markdown-body table:has([dir="rtl"]) td:not([align="center"]):not([data-rc-align="center"]):not([align="left"]) {
       text-align: right !important;
     }
     .markdown-body details:has([dir="rtl"]) summary {

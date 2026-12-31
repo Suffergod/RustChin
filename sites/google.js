@@ -116,12 +116,14 @@ RustChin.start({
       font-family: var(--rc-font) !important;
     }
 
-    /* Gentle readable line-height only on AI Overview / AI Mode prose */
+    /* Readable font-size, weight & line-height only on AI Overview / AI Mode prose */
     .mZJni .rc-done[dir="rtl"],
     .Zkbeff .rc-done[dir="rtl"],
     .n6owBd.rc-done[dir="rtl"],
     .iNqyIf.rc-done[dir="rtl"] {
+      font-size: var(--rc-font-size) !important;
       line-height: calc(var(--rc-line-height) * 0.95) !important;
+      font-weight: var(--rc-font-weight, 400) !important;
     }
 
     .bidi-scope [dir="rtl"],

@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.5.5] - 2027-01-01
+
+### Added
+- **Dynamic Native Latin Font Preservation (`core/engine.js`)**: Automatically captures each platform's real live computed English font (`data-rc-orig-font`) before stamping `.rc-done`, injects a shared `--rc-fa-font` variable, and sets both `--rc-font` and `font-family` so every descendant inherits the exact active native font (e.g., Perplexity `pplxSerif`/`pplxSans`, Claude `anthropic-serif`/`anthropic-sans`, ChatGPT `-apple-system-body`, X `XEmojiOverrides` + `TwitterChirp` via `fontPrefix`) without brittle hardcoded font names. Fully reversible on `stop()`.
+- **Per-Paragraph Direction for Mixed-Language Rich Editors (`core/engine.js`, `sites/linkedin.js`)**: Added opt-in `perParagraphInput` mode using `data-rc-dir` + `data-rc-mixed-input` so bilingual rich-text composers (e.g., LinkedIn's Tiptap ProseMirror) keep English paragraphs LTR and Persian paragraphs RTL independently on the same canvas.
+- **Centered Markdown Preservation (`core/engine.js`, `sites/github.js`)**: Added `getExplicitCenterAlign()` + `data-rc-align="center"` so author-centered headings and paragraphs (`<h1 align="center">`, `<p align="center">`, inline `text-align: center`) keep smart BiDi direction without getting slammed to the right edge.
+
+### Fixed
+- **Custom Font Fallback Swallowing Native English Fonts (`core/engine.js`)**: Removed the trailing `sans-serif` from `--rc-custom-font` so English/Latin characters always fall through to the platform's genuine native typeface even when a custom uploaded font is active.
+- **LinkedIn Font-Size Scaling & Bilingual Posts (`sites/linkedin.js`)**: Wired the previously unused `--rc-font-size` and `--rc-font-weight` variables onto Persian post/comment/message/composer text without altering profile headlines, and added explicit LTR alignment for standalone English paragraphs inside bilingual posts.
+- **Full Font-Size, Weight & Line-Height Slider Coverage (`sites/github.js`, `sites/gmail.js`, `sites/google.js`, `sites/telegram.js`, `sites/youtube.js`, `sites/x.js`)**: Connected `--rc-font-size` and `--rc-font-weight` to Persian prose across GitHub Markdown, Gmail emails/Compose, Google AI Overview/Mode, Telegram messages, YouTube comments/community posts/descriptions, and X tweets (keeping `deepl.js` and `translate.js` native multi-size translation boxes untouched).
+- **Gmail Compose Native Font & `.gmail_default` Override (`sites/gmail.js`)**: Kept Gmail's native English font (`Arial`, `Georgia`, `Verdana`, `Tahoma`, `Times New Roman`, `Garamond`, `Trebuchet MS`, `Comic Sans MS`, `monospace`) inside the Compose editor (`div.Am.Al.editable`) and received messages (`.a3s .gmail_default`) while always applying `--rc-fa-font` to Persian glyphs via pure CSS—without polluting outgoing email HTML.
+- **YouTube Community Posts RTL Alignment (`sites/youtube.js`)**: Added `ytd-backstage-post-renderer yt-formatted-string#content-text` to the `display: block; width: 100%` rule so channel community posts align cleanly to the right edge.
+- **Claude Dynamic Font Inheritance (`sites/claude.js`)**: Removed stale hardcoded `'Söhne'` and switched UI/prose rules to inherit Claude's live CSS font variables dynamically (`--font-anthropic-sans`, `--_prose-font-body`, `--font-claude-response`).
+
+### Changed
+- **Google AI Studio Four-Color Ribbon Icon (`icons/aistudio.svg`)**: Updated the icon to Google AI Studio's new 4-color S-ribbon mark as a crisp `2.3 KB` pure vector SVG matching both light and dark surfaces.
+
 ## [1.5.4] - 2026-12-30
 
 ### Changed

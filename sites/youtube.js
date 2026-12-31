@@ -101,10 +101,13 @@ RustChin.start({
       font-family: var(--rc-font) !important;
     }
 
-    /* Gentle readable line-height only on Persian comments & video descriptions */
+    /* Readable font-size, weight & line-height only on Persian comments, community posts & video descriptions */
     yt-attributed-string#content-text.rc-done[dir="rtl"],
+    ytd-backstage-post-renderer yt-formatted-string#content-text.rc-done[dir="rtl"],
     #description-inline-expander .rc-done[dir="rtl"] {
+      font-size: var(--rc-font-size) !important;
       line-height: calc(var(--rc-line-height) * 0.94) !important;
+      font-weight: var(--rc-font-weight, 400) !important;
     }
 
     /* Full-width flex expansion so short (<1-line) RTL video titles right-align cleanly */
@@ -123,6 +126,7 @@ RustChin.start({
     .bidi-scope [dir="rtl"],
     .rc-done[dir="rtl"],
     yt-attributed-string#content-text[dir="rtl"],
+    yt-formatted-string#content-text[dir="rtl"],
     ytd-watch-metadata h1 [dir="rtl"] {
       direction: rtl !important;
       text-align: right !important;
@@ -136,9 +140,11 @@ RustChin.start({
       text-align: start !important;
     }
 
-    /* YouTube comments render yt-attributed-string#content-text inline, ignoring text-align */
+    /* YouTube comments & community posts render #content-text inline, ignoring text-align */
     yt-attributed-string#content-text.rc-done[dir="rtl"],
-    yt-attributed-string#content-text[dir="rtl"] {
+    yt-attributed-string#content-text[dir="rtl"],
+    ytd-backstage-post-renderer yt-formatted-string#content-text.rc-done[dir="rtl"],
+    ytd-backstage-post-renderer yt-formatted-string#content-text[dir="rtl"] {
       display: block !important;
       width: 100% !important;
     }

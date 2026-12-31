@@ -145,8 +145,13 @@ RustChin.start({
     }
     .a3s p.rc-done[dir="rtl"],
     .a3s li.rc-done[dir="rtl"],
-    .a3s blockquote.rc-done[dir="rtl"] {
+    .a3s blockquote.rc-done[dir="rtl"],
+    .a3s div.rc-done[dir="rtl"]:not(:has(strong)):not(:has(b)),
+    div.Am.Al.editable.rc-input[dir="rtl"],
+    div.Am.Al.editable.rc-input[dir="rtl"] .gmail_default {
+      font-size: var(--rc-font-size) !important;
       line-height: calc(var(--rc-line-height) * 0.96) !important;
+      font-weight: var(--rc-font-weight, 400) !important;
     }
 
     .a3s ol[dir="rtl"] {
@@ -173,13 +178,78 @@ RustChin.start({
       text-align: right !important;
     }
 
+    /* Live Compose box keeps Gmail's native English font (including default inline
+       styles like Georgia, Verdana, Tahoma, etc.) while ALWAYS rendering Persian
+       glyphs in --rc-fa-font — pure CSS so outgoing email HTML stays 100% clean! */
+    div.Am.Al.editable,
+    div.Am.Al.editable .rc-done,
+    div.Am.Al.editable .gmail_default {
+      font-family: var(--rc-fa-font), Arial, Helvetica, sans-serif !important;
+    }
+    div.Am.Al.editable .gmail_default[style*="georgia" i],
+    div.Am.Al.editable [style*="font-family:georgia" i],
+    div.Am.Al.editable [style*="font-family: georgia" i],
+    .a3s .gmail_default[style*="georgia" i] {
+      font-family: var(--rc-fa-font), Georgia, serif !important;
+    }
+    div.Am.Al.editable .gmail_default[style*="times" i],
+    div.Am.Al.editable [style*="font-family:times" i],
+    div.Am.Al.editable [style*="font-family: times" i],
+    .a3s .gmail_default[style*="times" i] {
+      font-family: var(--rc-fa-font), "Times New Roman", serif !important;
+    }
+    div.Am.Al.editable .gmail_default[style*="garamond" i],
+    div.Am.Al.editable [style*="font-family:garamond" i],
+    div.Am.Al.editable [style*="font-family: garamond" i],
+    .a3s .gmail_default[style*="garamond" i] {
+      font-family: var(--rc-fa-font), Garamond, serif !important;
+    }
+    div.Am.Al.editable .gmail_default[style*="verdana" i],
+    div.Am.Al.editable [style*="font-family:verdana" i],
+    div.Am.Al.editable [style*="font-family: verdana" i],
+    .a3s .gmail_default[style*="verdana" i] {
+      font-family: var(--rc-fa-font), Verdana, sans-serif !important;
+    }
+    div.Am.Al.editable .gmail_default[style*="tahoma" i],
+    div.Am.Al.editable [style*="font-family:tahoma" i],
+    div.Am.Al.editable [style*="font-family: tahoma" i],
+    .a3s .gmail_default[style*="tahoma" i] {
+      font-family: var(--rc-fa-font), Tahoma, sans-serif !important;
+    }
+    div.Am.Al.editable .gmail_default[style*="trebuchet" i],
+    div.Am.Al.editable [style*="font-family:trebuchet" i],
+    div.Am.Al.editable [style*="font-family: trebuchet" i],
+    .a3s .gmail_default[style*="trebuchet" i] {
+      font-family: var(--rc-fa-font), "Trebuchet MS", sans-serif !important;
+    }
+    div.Am.Al.editable .gmail_default[style*="comic" i],
+    div.Am.Al.editable [style*="font-family:comic" i],
+    div.Am.Al.editable [style*="font-family: comic" i],
+    .a3s .gmail_default[style*="comic" i] {
+      font-family: var(--rc-fa-font), "Comic Sans MS", sans-serif !important;
+    }
+    div.Am.Al.editable .gmail_default[style*="monospace" i],
+    div.Am.Al.editable [style*="font-family:monospace" i],
+    div.Am.Al.editable [style*="font-family: monospace" i],
+    .a3s .gmail_default[style*="monospace" i] {
+      font-family: var(--rc-fa-font), monospace !important;
+    }
+    div.Am.Al.editable .gmail_default[style*="arial" i],
+    div.Am.Al.editable [style*="font-family:arial" i],
+    div.Am.Al.editable [style*="font-family: arial" i],
+    .a3s .gmail_default[style*="arial" i] {
+      font-family: var(--rc-fa-font), Arial, Helvetica, sans-serif !important;
+    }
+
     /* Live Compose box, subject input, and Gmail search bar */
     .rc-input[dir="rtl"],
     .rc-input[dir="rtl"] > div:not(.gmail_signature):not(.gmail_signature_prefix),
     .rc-input[dir="rtl"] > p {
-      font-family: var(--rc-font) !important;
       direction: rtl !important;
       text-align: right !important;
+    }
+    .rc-input[dir="rtl"]:not(.Am) {
+      font-family: var(--rc-font) !important;
     }
     .rc-input .gmail_signature_prefix {
       display: block !important;

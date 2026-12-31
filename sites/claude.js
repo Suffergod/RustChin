@@ -81,29 +81,21 @@ RustChin.start({
     }
 
     :root {
-      --rc-font: 'Estedad', 'Söhne', 'ui-sans-serif', system-ui, sans-serif;
+      --rc-fa-font: 'Estedad';
+      /* Dynamically inherits Claude's own active UI and response fonts via CSS vars
+         instead of hardcoding a stale font name — survives future rebrands & user font settings. */
+      --rc-font: var(--rc-fa-font), var(--font-anthropic-sans, 'anthropic-sans', ui-sans-serif, system-ui, sans-serif);
+      --rc-font-prose: var(--rc-fa-font), var(--_prose-font-body, var(--font-claude-response, var(--cds-font-voice, var(--font-anthropic-serif, 'anthropic-serif', Georgia, serif))));
       --rc-font-size: 15px;
       --rc-line-height: 1.8;
     }
-    :root[data-rc-font="vazirmatn"] { --rc-font: 'Vazirmatn', 'Söhne', 'ui-sans-serif', system-ui, sans-serif; }
-    :root[data-rc-font="estedad"] {
-      --rc-font: 'Estedad', 'Söhne', 'ui-sans-serif', system-ui, sans-serif;
-    }
-    :root[data-rc-font="sahel"] {
-      --rc-font: 'Sahel', 'Söhne', 'ui-sans-serif', system-ui, sans-serif;
-    }
-    :root[data-rc-font="arad"] {
-      --rc-font: 'Arad', 'Söhne', 'ui-sans-serif', system-ui, sans-serif;
-    }
-    :root[data-rc-font="mikhak"] {
-      --rc-font: 'Mikhak', 'Söhne', 'ui-sans-serif', system-ui, sans-serif;
-    }
-    :root[data-rc-font="dastkhat"] {
-      --rc-font: 'Dastkhat', 'Söhne', 'ui-sans-serif', system-ui, sans-serif;
-    }
-    :root[data-rc-font="custom"] {
-      --rc-font: var(--rc-custom-font, 'Estedad'), 'Söhne', 'ui-sans-serif', system-ui, sans-serif;
-    }
+    :root[data-rc-font="vazirmatn"] { --rc-fa-font: 'Vazirmatn'; }
+    :root[data-rc-font="estedad"]   { --rc-fa-font: 'Estedad'; }
+    :root[data-rc-font="sahel"]     { --rc-fa-font: 'Sahel'; }
+    :root[data-rc-font="arad"]      { --rc-fa-font: 'Arad'; }
+    :root[data-rc-font="mikhak"]    { --rc-fa-font: 'Mikhak'; }
+    :root[data-rc-font="dastkhat"]  { --rc-fa-font: 'Dastkhat'; }
+    :root[data-rc-font="custom"]    { --rc-fa-font: var(--rc-custom-font, 'Estedad'); }
 
     .bidi-scope code:not(pre code) {
       direction: ltr !important;
@@ -111,14 +103,26 @@ RustChin.start({
       display: inline-block;
     }
 
-    /* Active font on all processed content. English paragraphs, headings, UI
-       chrome, and sidebar titles keep Claude's native font ('Söhne' / system)
-       via unicode-range fallthrough. Preserves Claude's icon font (Anthropicons), code, and math. */
+    /* Active font on all processed content. Because --rc-fa-font is unicode-range
+       scoped to Persian/Arabic, Latin text falls through to Claude's own active
+       font (UI/user messages -> anthropic-sans; assistant prose -> --font-claude-response).
+       Preserves Claude's icon font (Anthropicons), code, and math. */
     .rc-done:not(svg):not(code):not(pre):not(pre *):not(code *):not([data-cds="Icon"]):not([data-cds="Icon"] *):not(.katex):not(.katex *):not(.math):not(math),
     .rc-done :not(svg):not(code):not(pre):not(pre *):not(code *):not([data-cds="Icon"]):not([data-cds="Icon"] *):not(.katex):not(.katex *):not(.math):not(math),
     .bidi-scope .rc-done:not(svg):not(code):not(pre):not(pre *):not(code *):not([data-cds="Icon"]):not([data-cds="Icon"] *):not(.katex):not(.katex *):not(.math):not(math),
     .bidi-scope .rc-done :not(svg):not(code):not(pre):not(pre *):not(code *):not([data-cds="Icon"]):not([data-cds="Icon"] *):not(.katex):not(.katex *):not(.math):not(math) {
       font-family: var(--rc-font) !important;
+    }
+
+    /* Preserve Claude's native assistant response font (e.g. anthropic-serif, or
+       whatever font the user/Claude picks in settings) for English text in replies. */
+    .prose.bidi-scope .rc-done:not(svg):not(code):not(pre):not(pre *):not(code *):not([data-cds="Icon"]):not([data-cds="Icon"] *):not(.katex):not(.katex *):not(.math):not(math),
+    .prose.bidi-scope .rc-done :not(svg):not(code):not(pre):not(pre *):not(code *):not([data-cds="Icon"]):not([data-cds="Icon"] *):not(.katex):not(.katex *):not(.math):not(math),
+    .standard-markdown .rc-done:not(svg):not(code):not(pre):not(pre *):not(code *):not([data-cds="Icon"]):not([data-cds="Icon"] *):not(.katex):not(.katex *):not(.math):not(math),
+    .standard-markdown .rc-done :not(svg):not(code):not(pre):not(pre *):not(code *):not([data-cds="Icon"]):not([data-cds="Icon"] *):not(.katex):not(.katex *):not(.math):not(math),
+    [class*="font-claude-response"] .rc-done:not(svg):not(code):not(pre):not(pre *):not(code *):not([data-cds="Icon"]):not([data-cds="Icon"] *):not(.katex):not(.katex *):not(.math):not(math),
+    [class*="font-claude-response"] .rc-done :not(svg):not(code):not(pre):not(pre *):not(code *):not([data-cds="Icon"]):not([data-cds="Icon"] *):not(.katex):not(.katex *):not(.math):not(math) {
+      font-family: var(--rc-font-prose) !important;
     }
 
     .bidi-scope [dir="rtl"],

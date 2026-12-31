@@ -142,12 +142,123 @@
 
     /* ---------- CSS injection ---------- */
 
+    var RUSTCHIN_FONT_NAMES = {
+      vazirmatn: 1,
+      estedad: 1,
+      sahel: 1,
+      arad: 1,
+      mikhak: 1,
+      dastkhat: 1,
+      rustchincustomuploaded: 1,
+    };
+
+    function splitFontFamilies(str) {
+      if (!str) return [];
+      var out = [];
+      var cur = "";
+      var quote = "";
+      for (var i = 0; i < str.length; i++) {
+        var ch = str[i];
+        if (quote) {
+          cur += ch;
+          if (ch === quote && str[i - 1] !== "\\") quote = "";
+        } else if (ch === '"' || ch === "'") {
+          quote = ch;
+          cur += ch;
+        } else if (ch === ",") {
+          var t = cur.trim();
+          if (t) out.push(t);
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      var last = cur.trim();
+      if (last) out.push(last);
+      return out;
+    }
+
+    function normalizeFontToken(tok) {
+      return tok.replace(/^['"]|['"]$/g, "").trim().toLowerCase();
+    }
+
+    function stripRustChinFonts(fontFamilyStr, prefixTokens) {
+      var customName = (latestState && latestState.customFont)
+        ? String(latestState.customFont).replace(/['";\\]/g, "").trim().toLowerCase()
+        : "";
+      var tokens = splitFontFamilies(fontFamilyStr);
+      var cleaned = [];
+      var startedNonRc = false;
+      for (var i = 0; i < tokens.length; i++) {
+        var norm = normalizeFontToken(tokens[i]);
+        if (!norm) continue;
+        if (RUSTCHIN_FONT_NAMES[norm]) continue;
+        if (customName && norm === customName) continue;
+        if (prefixTokens && prefixTokens[norm]) continue;
+        // Skip duplicate "sans-serif" inserted before native fallback stacks
+        if (!startedNonRc && norm === "sans-serif" && i < tokens.length - 1) continue;
+        startedNonRc = true;
+        cleaned.push(tokens[i]);
+      }
+      return cleaned.join(", ");
+    }
+
+    function applyPreservedFont(el) {
+      if (!el || el.nodeType !== 1 || config.preserveNativeFont === false) return;
+      var tag = el.tagName;
+      if (tag === "CODE" || tag === "PRE" || tag === "SVG" || tag === "MATH" || tag === "I") return;
+      if (el.closest && el.closest("pre, code, .katex, .math, [data-cds='Icon']")) return;
+
+      var prefixStr = config.fontPrefix ? String(config.fontPrefix).trim() : "";
+      var prefixTokens = null;
+      if (prefixStr) {
+        prefixTokens = {};
+        splitFontFamilies(prefixStr).forEach(function (t) {
+          var n = normalizeFontToken(t);
+          if (n) prefixTokens[n] = 1;
+        });
+      }
+
+      var orig = el.dataset.rcOrigFont;
+      if (!orig) {
+        var raw = "";
+        try { raw = getComputedStyle(el).fontFamily || ""; } catch (e) { raw = ""; }
+        orig = stripRustChinFonts(raw, prefixTokens);
+        if (!orig) return;
+        el.dataset.rcOrigFont = orig;
+      }
+
+      var stack = prefixStr
+        ? (prefixStr + ", var(--rc-fa-font), " + orig)
+        : ("var(--rc-fa-font), " + orig);
+      el.style.setProperty("--rc-font", stack, "important");
+      el.style.setProperty("font-family", stack, "important");
+    }
+
     function injectCSS() {
       if (styleEl || !cssText) return;
       styleEl = document.createElement("style");
       styleEl.id = "rustchin-style-" + config.siteId;
       styleEl.textContent = cssText + `
-        :root { --rc-font-weight: 400; }
+        :root { --rc-fa-font: 'Estedad'; --rc-font-weight: 400; }
+        :root[data-rc-font="vazirmatn"] { --rc-fa-font: 'Vazirmatn'; }
+        :root[data-rc-font="estedad"]   { --rc-fa-font: 'Estedad'; }
+        :root[data-rc-font="sahel"]     { --rc-fa-font: 'Sahel'; }
+        :root[data-rc-font="arad"]      { --rc-fa-font: 'Arad'; }
+        :root[data-rc-font="mikhak"]    { --rc-fa-font: 'Mikhak'; }
+        :root[data-rc-font="dastkhat"]  { --rc-fa-font: 'Dastkhat'; }
+        :root[data-rc-font="custom"]    { --rc-fa-font: var(--rc-custom-font, 'Estedad'); }
+        .rc-input[data-rc-mixed-input="true"] [data-rc-dir="rtl"] {
+          direction: rtl !important;
+          text-align: right !important;
+          unicode-bidi: plaintext !important;
+          font-family: var(--rc-font) !important;
+        }
+        .rc-input[data-rc-mixed-input="true"] [data-rc-dir="ltr"] {
+          direction: ltr !important;
+          text-align: left !important;
+          unicode-bidi: plaintext !important;
+        }
         .bidi-scope .rc-done p:not(pre *):not(code *),
         .bidi-scope .rc-done li:not(pre *):not(code *),
         .bidi-scope .rc-done blockquote:not(pre *):not(code *),
@@ -200,6 +311,28 @@
      * so toggling off is clean without a reload. This hybrid preserves both
      * parity and the revert contract.
      */
+    function getExplicitCenterAlign(el, scopeRoot) {
+      if (!el || !el.closest) return false;
+      var cur = el;
+      var depth = 0;
+      while (cur && cur.nodeType === 1 && depth < 6) {
+        if (scopeRoot && scopeRoot.nodeType === 1 && cur !== scopeRoot && !scopeRoot.contains(cur)) {
+          break;
+        }
+        var alignAttr = (cur.getAttribute && cur.getAttribute("align") || "").toLowerCase();
+        if (alignAttr === "center") return true;
+        if (cur.getAttribute && cur.getAttribute("data-rc-align") === "center") return true;
+        var inlineStyle = cur.getAttribute ? (cur.getAttribute("style") || "") : "";
+        if (!cur.classList.contains("rc-done") && /text-align\s*:\s*center\b/i.test(inlineStyle)) {
+          return true;
+        }
+        if (cur === scopeRoot) break;
+        cur = cur.parentElement;
+        depth++;
+      }
+      return false;
+    }
+
     function fixElement(el, scopeRoot) {
       // Never touch editable elements or their descendants (ProseMirror, textarea, input, contenteditable).
       // Editable fields are handled exclusively at the root container level by handleDynamicInput.
@@ -259,7 +392,17 @@
       if (parentTable && tableDir) {
         textAlign = tableDir === "rtl" ? "right" : "left";
       }
+      // Preserve intentional author-centered elements (e.g. GitHub README <h1 align="center">
+      // or <div align="center">), keeping smart RTL direction for BiDi punctuation without
+      // slamming centered titles/intros to the right edge.
+      if (getExplicitCenterAlign(el, scopeRoot)) {
+        textAlign = "center";
+        el.setAttribute("data-rc-align", "center");
+      } else if (el.getAttribute && el.getAttribute("data-rc-align") === "center") {
+        el.removeAttribute("data-rc-align");
+      }
       el.style.setProperty("text-align", textAlign, "important");
+      applyPreservedFont(el);
       el.classList.add("rc-done");
 
       // NotebookLM-specific: expand ancestors so RTL content has width.
@@ -692,9 +835,14 @@
         inputEl.style.setProperty("text-align", dir === "rtl" ? "right" : "left", "important");
         inputEl.style.setProperty("direction", dir, "important");
         if (dir === "rtl") {
-          inputEl.style.setProperty("font-family", "var(--rc-font)", "important");
+          if (config.preserveNativeFont !== false) {
+            applyPreservedFont(inputEl);
+          } else {
+            inputEl.style.setProperty("font-family", "var(--rc-font)", "important");
+          }
         } else {
           inputEl.style.removeProperty("font-family");
+          inputEl.style.removeProperty("--rc-font");
         }
         if (!inputEl.classList.contains("rc-input")) {
           inputEl.classList.add("rc-input");
@@ -715,6 +863,42 @@
       }
     }
 
+    function syncEditableParagraphs(inputEl) {
+      if (!config.perParagraphInput || !inputEl) return false;
+      var blocks = inputEl.querySelectorAll(":scope > p, :scope > div, :scope > li, :scope > h1, :scope > h2, :scope > h3, :scope > h4, :scope > h5, :scope > h6, :scope > blockquote");
+      if (!blocks || !blocks.length) {
+        delete inputEl.dataset.rcMixedInput;
+        return false;
+      }
+      var hasRtl = false;
+      var hasLtr = false;
+      for (var i = 0; i < blocks.length; i++) {
+        var b = blocks[i];
+        if (b.classList && (b.classList.contains("gmail_signature") || b.classList.contains("gmail_signature_prefix"))) continue;
+        var bt = (b.textContent || "").trim();
+        if (!bt) {
+          if (b.hasAttribute("data-rc-dir")) b.removeAttribute("data-rc-dir");
+          continue;
+        }
+        var bDir = getDirection(bt, currentDirMode);
+        if (bDir === "rtl") hasRtl = true;
+        else hasLtr = true;
+        if (b.getAttribute("data-rc-dir") !== bDir) {
+          b.setAttribute("data-rc-dir", bDir);
+        }
+      }
+      if (hasRtl && hasLtr) {
+        if (inputEl.getAttribute("data-rc-mixed-input") !== "true") {
+          inputEl.setAttribute("data-rc-mixed-input", "true");
+        }
+        return true;
+      }
+      if (inputEl.hasAttribute("data-rc-mixed-input")) {
+        inputEl.removeAttribute("data-rc-mixed-input");
+      }
+      return false;
+    }
+
     function syncEditable(inputEl) {
       if (!inputEl || !active) return;
       var isFormControl = inputEl.tagName === "TEXTAREA" || inputEl.tagName === "INPUT";
@@ -722,12 +906,14 @@
 
       if (!text.trim()) {
         delete inputEl.dataset.rcManualDir;
+        if (inputEl.hasAttribute("data-rc-mixed-input")) inputEl.removeAttribute("data-rc-mixed-input");
       }
+      var isMixed = !isFormControl && syncEditableParagraphs(inputEl);
       var manualDir = inputEl.dataset.rcManualDir;
       var sample = text.length > 400 ? text.slice(0, 400) : text;
       var dir = (manualDir === "rtl" || manualDir === "ltr")
         ? manualDir
-        : getDirection(sample, currentDirMode);
+        : (isMixed && !manualDir ? "ltr" : getDirection(sample, currentDirMode));
 
       applyInputDirection(inputEl, dir);
     }
@@ -979,7 +1165,11 @@
       document.querySelectorAll(".rc-done").forEach(function (el) {
         el.classList.remove("rc-done");
         el.removeAttribute("dir");
+        el.removeAttribute("data-rc-align");
         el.style.removeProperty("text-align");
+        el.style.removeProperty("font-family");
+        el.style.removeProperty("--rc-font");
+        delete el.dataset.rcOrigFont;
         // NotebookLM-specific inline styles.
         el.style.removeProperty("direction");
         el.style.removeProperty("display");
@@ -990,11 +1180,17 @@
       document.querySelectorAll(".rc-input").forEach(function (el) {
         el.classList.remove("rc-input");
         el.removeAttribute("dir");
+        el.removeAttribute("data-rc-mixed-input");
         el.style.removeProperty("text-align");
         el.style.removeProperty("direction");
         el.style.removeProperty("font-family");
+        el.style.removeProperty("--rc-font");
+        delete el.dataset.rcOrigFont;
         delete el.dataset.rcManualDir;
         delete el.dataset.rcAppliedDir;
+      });
+      document.querySelectorAll("[data-rc-dir]").forEach(function (el) {
+        el.removeAttribute("data-rc-dir");
       });
 
       // 4. Revert tables, lists, and inline RTL code chips where dir was set.
@@ -1093,7 +1289,7 @@
         var parts = [];
         if (hasUploadedFont) parts.push("'RustChinCustomUploaded'");
         if (customFont) parts.push("'" + customFont.replace(/['";\\]/g, "") + "'");
-        parts.push("'Estedad'", "'Vazirmatn'", "sans-serif");
+        parts.push("'Estedad'", "'Vazirmatn'");
         document.documentElement.style.setProperty("--rc-custom-font", parts.join(", "));
       } else {
         document.documentElement.style.removeProperty("--rc-custom-font");
@@ -1237,15 +1433,23 @@
         line-height: var(--rc-line-height) !important;
         font-weight: var(--rc-font-weight) !important;
       }
-      .bidi-scope .rc-done[dir="rtl"],
-      .rc-done[dir="rtl"],
+      .bidi-scope .rc-done[dir="rtl"]:not([align="center"]):not([data-rc-align="center"]),
+      .rc-done[dir="rtl"]:not([align="center"]):not([data-rc-align="center"]),
       .rc-input[dir="rtl"] {
         direction: rtl !important;
         text-align: right !important;
         unicode-bidi: normal !important;
       }
-      .bidi-scope .rc-done[dir="ltr"],
-      .rc-done[dir="ltr"],
+      .bidi-scope .rc-done[dir="rtl"][align="center"],
+      .rc-done[dir="rtl"][align="center"],
+      .bidi-scope .rc-done[dir="rtl"][data-rc-align="center"],
+      .rc-done[dir="rtl"][data-rc-align="center"] {
+        direction: rtl !important;
+        text-align: center !important;
+        unicode-bidi: normal !important;
+      }
+      .bidi-scope .rc-done[dir="ltr"]:not([align="center"]):not([data-rc-align="center"]),
+      .rc-done[dir="ltr"]:not([align="center"]):not([data-rc-align="center"]),
       .rc-input[dir="ltr"] {
         direction: ltr !important;
         text-align: left !important;
@@ -1280,10 +1484,10 @@
         margin-right: 0 !important;
         margin-left: auto !important;
       }
-      .bidi-scope table[dir="rtl"] th,
-      .bidi-scope table[dir="rtl"] td { text-align: right !important; }
-      .bidi-scope table[dir="ltr"] th.rc-done[dir="ltr"],
-      .bidi-scope table[dir="ltr"] td.rc-done[dir="ltr"] { text-align: left !important; }
+      .bidi-scope table[dir="rtl"] th:not([align="center"]):not([data-rc-align="center"]):not([align="left"]),
+      .bidi-scope table[dir="rtl"] td:not([align="center"]):not([data-rc-align="center"]):not([align="left"]) { text-align: right !important; }
+      .bidi-scope table[dir="ltr"] th.rc-done[dir="ltr"]:not([align="center"]):not([data-rc-align="center"]),
+      .bidi-scope table[dir="ltr"] td.rc-done[dir="ltr"]:not([align="center"]):not([data-rc-align="center"]) { text-align: left !important; }
       .bidi-scope pre,
       .bidi-scope code,
       .bidi-scope .katex,

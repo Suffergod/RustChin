@@ -25,6 +25,7 @@ RustChin.start({
   // Left profile-card sidebar (`<aside aria-label="Sidebar">`): the bio headline
   // `<p>` lives in `<a><div>` outside main/listitem, so containers never see it.
   extraSelector: "aside[aria-label='Sidebar'] p",
+  perParagraphInput: true,
   numberedLists: true,
   css: `
     @font-face {
@@ -111,15 +112,20 @@ RustChin.start({
       font-family: var(--rc-font) !important;
     }
 
-    /* Gentle readable line-height on Persian post/comment/article paragraphs without overriding headline sizes */
+    /* Gentle readable font-size, weight & line-height on Persian post/comment/article paragraphs without overriding headline sizes */
     .bidi-scope p.rc-done[dir="rtl"],
     .bidi-scope li.rc-done[dir="rtl"],
     .bidi-scope blockquote.rc-done[dir="rtl"],
     .feed-shared-update-v2__description .rc-done[dir="rtl"],
     .update-components-text .rc-done[dir="rtl"],
     .comments-comment-item__main-content .rc-done[dir="rtl"],
-    .msg-s-event-listitem__body .rc-done[dir="rtl"] {
+    .msg-s-event-listitem__body .rc-done[dir="rtl"],
+    .rc-input[dir="rtl"],
+    .rc-input[dir="rtl"] p,
+    .rc-input [data-rc-dir="rtl"] {
+      font-size: var(--rc-font-size) !important;
       line-height: calc(var(--rc-line-height) * 0.95) !important;
+      font-weight: var(--rc-font-weight, 400) !important;
     }
 
     .bidi-scope [dir="rtl"],
@@ -127,13 +133,27 @@ RustChin.start({
       direction: rtl !important;
       text-align: right !important;
     }
+    .bidi-scope p.rc-done[dir="ltr"],
+    .bidi-scope li.rc-done[dir="ltr"],
+    .bidi-scope blockquote.rc-done[dir="ltr"],
+    .rc-done[dir="ltr"] {
+      direction: ltr !important;
+      text-align: left !important;
+      unicode-bidi: isolate !important;
+    }
 
     /* Live composer (Tiptap ProseMirror, Quill, comments, Messaging) */
     .rc-input[dir="rtl"],
-    .rc-input[dir="rtl"] p {
+    .rc-input[dir="rtl"] p,
+    .rc-input [data-rc-dir="rtl"] {
       font-family: var(--rc-font) !important;
       direction: rtl !important;
       text-align: right !important;
+    }
+    .rc-input[data-rc-mixed-input="true"] [data-rc-dir="ltr"] {
+      direction: ltr !important;
+      text-align: left !important;
+      unicode-bidi: plaintext !important;
     }
 
     .bidi-scope ol[dir="rtl"],

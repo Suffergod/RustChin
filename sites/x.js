@@ -21,6 +21,7 @@ RustChin.start({
     "nav, time, [role='tablist'], [data-testid='User-Name'], pre, code, .hljs, .katex, .math, svg, button",
   editableSelector:
     "[data-testid='tweetTextarea_0'], [data-testid='dmComposerTextInput'], [contenteditable='true'][role='textbox'], textarea:not([aria-hidden='true'])",
+  fontPrefix: "XEmojiOverrides",
   numberedLists: true,
   css: `
     @font-face {
@@ -119,6 +120,7 @@ RustChin.start({
     [data-testid="longformRichTextComponent"] li.rc-done[dir="rtl"] {
       font-size: var(--rc-font-size) !important;
       line-height: calc(var(--rc-line-height) * 0.92) !important;
+      font-weight: var(--rc-font-weight, 400) !important;
     }
 
     .bidi-scope [dir="rtl"],

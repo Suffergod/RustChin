@@ -145,7 +145,9 @@ RustChin.start({
     .message.bidi-scope[dir="rtl"],
     .Message .text-content.rc-done[dir="rtl"],
     .bidi-scope blockquote.rc-done[dir="rtl"] {
+      font-size: var(--rc-font-size) !important;
       line-height: var(--rc-line-height, 1.75) !important;
+      font-weight: var(--rc-font-weight, 400) !important;
     }
 
     /* Preserve Telegram timestamps, views, and reactions LTR so floats never overlap text */
