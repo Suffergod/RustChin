@@ -7,7 +7,7 @@ RustChin.start({
   siteId: "perplexity",
   host: "perplexity.ai",
   containers:
-    ".prose, [class*='prose']:not([class*='not-prose']):not(pre):not(code), [class*='text-content'], [class*='query'], [class*='answer'], [data-testid*='thread']",
+    ".prose, [class*='prose']:not([class*='not-prose']):not(pre):not(code), [class*='text-content'], [class*='query'], [class*='answer'], [class*='user-bubble'], [data-testid*='thread']",
   extraSelector:
     "#ask-input, [id='ask-input'], a[href*='/session/'] span, [class*='title' i], [class*='history' i] span, nav a span, button.interactable + label",
   exclude:
