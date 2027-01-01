@@ -263,9 +263,16 @@
         .bidi-scope .rc-done li:not(pre *):not(code *),
         .bidi-scope .rc-done blockquote:not(pre *):not(code *),
         .bidi-scope .rc-done td:not(pre *):not(code *),
+        .bidi-scope .rc-done div:not(pre *):not(code *):not(.katex):not(.katex *):not(.math):not(.math *),
         .bidi-scope p.rc-done:not(pre *):not(code *),
         .bidi-scope li.rc-done:not(pre *):not(code *),
         .bidi-scope blockquote.rc-done:not(pre *):not(code *),
+        .bidi-scope td.rc-done:not(pre *):not(code *),
+        .bidi-scope div.rc-done:not(pre *):not(code *):not(.katex):not(.katex *):not(.math):not(.math *),
+        .bidi-scope p.rc-done span:not(pre *):not(code *):not(.katex *):not(.math *):not([class*="icon"]):not([class*="symbol"]):not(.google-symbols),
+        .bidi-scope li.rc-done span:not(pre *):not(code *):not(.katex *):not(.math *):not([class*="icon"]):not([class*="symbol"]):not(.google-symbols),
+        .bidi-scope blockquote.rc-done span:not(pre *):not(code *):not(.katex *):not(.math *):not([class*="icon"]):not([class*="symbol"]):not(.google-symbols),
+        .bidi-scope td.rc-done span:not(pre *):not(code *):not(.katex *):not(.math *):not([class*="icon"]):not([class*="symbol"]):not(.google-symbols),
         .rc-input[dir="rtl"],
         .ProseMirror[dir="rtl"],
         [contenteditable="true"][dir="rtl"],
@@ -274,8 +281,25 @@
         }
         .bidi-scope .rc-done strong,
         .bidi-scope .rc-done b,
-        .bidi-scope .rc-done th {
-          font-weight: clamp(600, calc(var(--rc-font-weight, 400) + 250), 900) !important;
+        .bidi-scope .rc-done th,
+        .bidi-scope th.rc-done,
+        .bidi-scope p.rc-done strong,
+        .bidi-scope p.rc-done b,
+        .bidi-scope li.rc-done strong,
+        .bidi-scope li.rc-done b,
+        .bidi-scope blockquote.rc-done strong,
+        .bidi-scope blockquote.rc-done b,
+        .bidi-scope td.rc-done strong,
+        .bidi-scope td.rc-done b {
+          font-weight: clamp(400, calc(var(--rc-font-weight, 400) + 200), 900) !important;
+        }
+        .bidi-scope h1.rc-done:not(pre *):not(code *),
+        .bidi-scope h2.rc-done:not(pre *):not(code *),
+        .bidi-scope h3.rc-done:not(pre *):not(code *),
+        .bidi-scope h4.rc-done:not(pre *):not(code *),
+        .bidi-scope h5.rc-done:not(pre *):not(code *),
+        .bidi-scope h6.rc-done:not(pre *):not(code *) {
+          font-weight: clamp(500, calc(var(--rc-font-weight, 400) + 250), 900) !important;
         }
         .bidi-scope pre {
           direction: ltr !important;
@@ -290,6 +314,13 @@
           line-height: 1.75 !important;
           padding-block: 2px !important;
           display: inline-block;
+        }
+        .bidi-scope .rc-bidi-num,
+        .rc-bidi-num {
+          direction: ltr !important;
+          unicode-bidi: isolate !important;
+          display: inline !important;
+          white-space: nowrap !important;
         }
       `;
       (document.head || document.documentElement).appendChild(styleEl);
@@ -490,6 +521,105 @@
       }
     }
 
+    // Isolate leading-sign numbers (+۱۶۵۵, -۵۲۰, −۱۲.۵٪, ±۵, +1655) inside RTL blocks
+    // so Unicode BiDi never flips the sign to the right edge (e.g. ۱۶۵۵+).
+    // Strictly skips dates (۱۴۰۵-۰۱-۰۱), ranges (۱۰-۲۰), binary ops (۵۰۰ - ۲۰۰), and suffix plus (۵۰+).
+    var SIGNED_NUM_RE = /(^|[\s(\[{«:،؛])([+\-−±][0-9\u0660-\u0669\u06F0-\u06F9]+(?:[.,٬٫][0-9\u0660-\u0669\u06F0-\u06F9]+)*[%٪]?)(?=$|[\s)\]}».,،؛:!؟])/g;
+    var SIGNED_NUM_TEST_RE = /[+\-−±][0-9\u0660-\u0669\u06F0-\u06F9]/;
+    var SIGNED_SKIP_SEL = "pre, code, .katex, .math, [class*='math' i], [contenteditable], input, textarea, select, svg, script, style, .rc-bidi-num";
+    var signedNumStable = new WeakMap();
+    var wrappingSignedNums = false;
+    var signedNumTimer = null;
+
+    function wrapSignedNumbersInEl(el) {
+      if (!el || el.nodeType !== 1 || !el.isConnected) return;
+      if (el.getAttribute("dir") !== "rtl") return;
+      if (el.closest && el.closest(SIGNED_SKIP_SEL)) return;
+
+      var txt = el.textContent || "";
+      if (!SIGNED_NUM_TEST_RE.test(txt)) return;
+
+      var len = txt.length;
+      var now = Date.now();
+      var st = signedNumStable.get(el);
+      if (!st || st.len !== len) {
+        signedNumStable.set(el, { len: len, since: now, done: false });
+        if (!signedNumTimer) {
+          signedNumTimer = setTimeout(function () {
+            signedNumTimer = null;
+            if (active) scanSignedNumbers();
+          }, 480);
+        }
+        return;
+      }
+      if (st.done) return;
+      // Wait >= 400ms after last length change so live Angular/React streaming text nodes
+      // are never detached mid-stream.
+      if (now - st.since < 400) return;
+
+      var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+      var targets = [];
+      var node;
+      while ((node = walker.nextNode())) {
+        var val = node.nodeValue;
+        if (!val || !SIGNED_NUM_TEST_RE.test(val)) continue;
+        var parent = node.parentElement;
+        if (!parent || parent.closest(SIGNED_SKIP_SEL)) continue;
+        targets.push(node);
+      }
+
+      if (targets.length) {
+        wrappingSignedNums = true;
+        try {
+          for (var i = 0; i < targets.length; i++) {
+            var tn = targets[i];
+            var raw = tn.nodeValue || "";
+            SIGNED_NUM_RE.lastIndex = 0;
+            if (!SIGNED_NUM_RE.test(raw)) continue;
+            SIGNED_NUM_RE.lastIndex = 0;
+            var frag = document.createDocumentFragment();
+            var lastIdx = 0;
+            var match;
+            var changed = false;
+            while ((match = SIGNED_NUM_RE.exec(raw)) !== null) {
+              var prefix = match[1];
+              var numStr = match[2];
+              var numStart = match.index + prefix.length;
+              if (numStart > lastIdx) {
+                frag.appendChild(document.createTextNode(raw.slice(lastIdx, numStart)));
+              }
+              var span = document.createElement("span");
+              span.className = "rc-bidi-num";
+              span.setAttribute("dir", "ltr");
+              span.textContent = numStr;
+              frag.appendChild(span);
+              lastIdx = numStart + numStr.length;
+              changed = true;
+            }
+            if (changed && tn.parentNode) {
+              if (lastIdx < raw.length) {
+                frag.appendChild(document.createTextNode(raw.slice(lastIdx)));
+              }
+              tn.parentNode.replaceChild(frag, tn);
+            }
+          }
+        } finally {
+          wrappingSignedNums = false;
+        }
+      }
+      st.done = true;
+    }
+
+    function scanSignedNumbers() {
+      if (!active || config.fixSignedNumbers === false) return;
+      var els = document.querySelectorAll(
+        ".bidi-scope td.rc-done[dir='rtl'], .bidi-scope th.rc-done[dir='rtl'], .bidi-scope p.rc-done[dir='rtl'], .bidi-scope li.rc-done[dir='rtl'], .bidi-scope blockquote.rc-done[dir='rtl'], .bidi-scope h1.rc-done[dir='rtl'], .bidi-scope h2.rc-done[dir='rtl'], .bidi-scope h3.rc-done[dir='rtl'], .bidi-scope h4.rc-done[dir='rtl'], .bidi-scope h5.rc-done[dir='rtl'], .bidi-scope h6.rc-done[dir='rtl']"
+      );
+      for (var i = 0; i < els.length; i++) {
+        wrapSignedNumbersInEl(els[i]);
+      }
+    }
+
     function markPersianListMarkers(root) {
       if (!config.gridListMarkerSelector || !root || !root.querySelectorAll) return;
       var markers = root.querySelectorAll(config.gridListMarkerSelector);
@@ -677,6 +807,9 @@
       // Keep active prompt boxes synchronized even if text was pasted before
       // boot or the SPA swapped the input element after submitting a prompt.
       scanEditables();
+
+      // Isolate signed numbers (+۱۶۵۵, -۵۲۰, etc.) in settled RTL blocks.
+      scanSignedNumbers();
     }
 
     /**
@@ -1020,6 +1153,7 @@
     }
 
     function onMutation(mutations) {
+      if (wrappingSignedNums) return;
       if (bailIfExtensionGone()) return;
       for (var i = 0; i < mutations.length; i++) {
         var m = mutations[i];
@@ -1064,6 +1198,11 @@
       var runFirst = function () {
         if (!active) return;
         scanAll();
+        if (signedNumTimer) clearTimeout(signedNumTimer);
+        signedNumTimer = setTimeout(function () {
+          signedNumTimer = null;
+          if (active) scanSignedNumbers();
+        }, 480);
       };
       if (global.requestIdleCallback) {
         requestIdleCallback(runFirst, { timeout: 500 });
@@ -1130,6 +1269,10 @@
         clearInterval(intervalId);
         intervalId = null;
       }
+      if (signedNumTimer) {
+        clearTimeout(signedNumTimer);
+        signedNumTimer = null;
+      }
       document.removeEventListener("beforeinput", handleDynamicInput, true);
       document.removeEventListener("input", handleDynamicInput, true);
       document.removeEventListener("keyup", handleDynamicInput, true);
@@ -1146,7 +1289,21 @@
       processedLen = new WeakMap();
       processedContainers = new WeakMap();
       tableDirCache = new WeakMap();
+      signedNumStable = new WeakMap();
       rafQueued = false;
+
+      // 0. Unwrap isolated signed-number spans back into original single Text nodes.
+      wrappingSignedNums = true;
+      try {
+        document.querySelectorAll(".rc-bidi-num").forEach(function (span) {
+          var parent = span.parentNode;
+          if (!parent) return;
+          parent.replaceChild(document.createTextNode(span.textContent || ""), span);
+          parent.normalize();
+        });
+      } finally {
+        wrappingSignedNums = false;
+      }
 
       // 1. Remove marker classes from containers and ancestors (no inline styles).
       var classSelectors = [

@@ -123,10 +123,21 @@ RustChin.start({
       display: inline-block;
     }
 
-    /* [PERF] Fast inherited font rule instead of 14-clause :not(*) descendant selector.
+    /* [PERF] Fast targeted font rule covering inline children (strong/b/em/i/span/a/mark)
+       so Gemini's own rules can never leave bold words or callouts in a fallback font.
        Icon fonts, code blocks, and KaTeX math are explicitly preserved below. */
     .bidi-scope .rc-done,
-    .rc-done {
+    .rc-done,
+    .bidi-scope .rc-done strong,
+    .bidi-scope .rc-done b,
+    .bidi-scope .rc-done em,
+    .bidi-scope .rc-done i,
+    .bidi-scope .rc-done a,
+    .bidi-scope .rc-done mark,
+    .bidi-scope .rc-done small,
+    .bidi-scope .rc-done sub,
+    .bidi-scope .rc-done sup,
+    .bidi-scope .rc-done span:not(.google-symbols):not(.material-symbols-outlined):not(.material-icons):not([class*="icon"]):not(.katex):not(.katex *):not(.math):not(.math *) {
       font-family: var(--rc-font) !important;
     }
     .bidi-scope .rc-done mat-icon,
@@ -187,6 +198,18 @@ RustChin.start({
     .rc-input[dir="rtl"] {
       font-size: var(--rc-font-size) !important;
       line-height: var(--rc-line-height) !important;
+    }
+    .bidi-scope p.rc-done[dir="rtl"],
+    .bidi-scope li.rc-done[dir="rtl"],
+    .bidi-scope blockquote.rc-done[dir="rtl"],
+    .bidi-scope td.rc-done[dir="rtl"],
+    .rc-input[dir="rtl"] {
+      font-weight: var(--rc-font-weight, 400) !important;
+    }
+    .bidi-scope th.rc-done[dir="rtl"],
+    .bidi-scope .rc-done[dir="rtl"] strong,
+    .bidi-scope .rc-done[dir="rtl"] b {
+      font-weight: clamp(400, calc(var(--rc-font-weight, 400) + 200), 900) !important;
     }
     .bidi-scope h1.rc-done[dir="rtl"] {
       font-size: calc(var(--rc-font-size) * 1.55) !important;
@@ -318,11 +341,17 @@ RustChin.start({
     }
 
     /* Gemini blockquotes: keep native dotted ::before border and centered margins intact.
-       Only apply direction and alignment to content based on detected direction. */
+       Disable faux-italic on Persian RTL text so bold/normal glyphs stay upright and crisp
+       (bundled Persian variable fonts have no true italic design). */
     .bidi-scope blockquote.rc-done[dir="rtl"],
-    blockquote.rc-done[dir="rtl"] {
+    blockquote.rc-done[dir="rtl"],
+    .bidi-scope blockquote.rc-done[dir="rtl"] p,
+    .bidi-scope blockquote.rc-done[dir="rtl"] strong,
+    .bidi-scope blockquote.rc-done[dir="rtl"] b,
+    .bidi-scope blockquote.rc-done[dir="rtl"] span:not(.google-symbols):not(.material-symbols-outlined):not(.material-icons) {
       direction: rtl !important;
       text-align: right !important;
+      font-style: normal !important;
     }
     .bidi-scope blockquote.rc-done[dir="ltr"],
     blockquote.rc-done[dir="ltr"] {
